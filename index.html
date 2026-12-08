@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popote — Cuisine de Segrais (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototype/popote.css">
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="nav" id="nav" aria-label="Écrans de Popote"></nav>
+  <div class="colonne">
+    <div class="bandeau-demo" role="note">
+      <span>Prototype de démonstration — données fictives, rien n'est enregistré ni envoyé.</span>
+      <button type="button" data-global="reinit">Remettre la démo à zéro</button>
+    </div>
+    <div class="barre-forme" id="barre-forme" hidden></div>
+    <main class="ecran" id="ecran" tabindex="-1"></main>
+  </div>
+</div>
+<script src="prototype/donnees.js"></script>
+<script src="prototype/app.js"></script>
+<script src="prototype/ecrans/semaine.js"></script>
+<script src="prototype/ecrans/menu.js"></script>
+<script src="prototype/ecrans/repas.js"></script>
+<script src="prototype/ecrans/menus-types.js"></script>
+<script src="prototype/ecrans/inventaire.js"></script>
+<script src="prototype/ecrans/besoins.js"></script>
+<script src="prototype/ecrans/commandes.js"></script>
+<script src="prototype/ecrans/fournisseurs.js"></script>
+<script src="prototype/ecrans/comptage.js"></script>
+<script src="prototype/ecrans/impressions.js"></script>
+<script src="prototype/ecrans/recettes.js"></script>
+<script src="prototype/ecrans/recette.js"></script>
+<script src="prototype/ecrans/ingredients.js"></script>
+<script src="prototype/ecrans/sante.js"></script>
+<script src="prototype/ecrans/maintenance.js"></script>
+<script>Popote.demarrer();</script>
+</body>
+</html>
