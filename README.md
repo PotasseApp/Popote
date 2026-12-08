@@ -87,7 +87,7 @@ index.html, prototype/      Prototype cliquable Popote (style « Ardoise »), pu
   canvas claude.ai « Restauration Segrais — maquettes de l'outil cible » — tableau de bord de
   la semaine, menu, besoins et courses, appli de comptage (téléphone), fiche cuisine A4.
 - **Prototype cliquable Popote** (données fictives, tout se passe dans le navigateur, rien n'est
-  envoyé) : <https://responsable-inscription-web.github.io/App_Restauration/> — les 15 écrans,
+  envoyé) : <https://potasseapp.github.io/Popote/> — les 15 écrans,
   le choix de la semaine travaillée et le choix d'affichage (« Affichage » en haut à droite).
 
 ## Démarrer (quand le squelette sera complété)
