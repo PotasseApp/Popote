@@ -12,6 +12,236 @@
  *   source    : onglet et gid d'origine dans la bibliothèque
  */
 window.POPOTE_FICHES = {
+ "Brunch": {
+  "type": "Repas complet",
+  "regime": "Végétarien",
+  "origine": "",
+  "valide": false,
+  "ing": [
+   [
+    "Farine de blé",
+    85,
+    "g",
+    "S",
+    "Gluten",
+    "Pancakes (T55)"
+   ],
+   [
+    "Œufs",
+    0.7,
+    "pièce",
+    "S",
+    "Œufs",
+    "Pancakes"
+   ],
+   [
+    "Lait",
+    65,
+    "ml",
+    "S",
+    "Lait",
+    "Pancakes"
+   ],
+   [
+    "Sucre",
+    7,
+    "g",
+    "S",
+    "",
+    "Pancakes"
+   ],
+   [
+    "Huile de tournesol",
+    7,
+    "ml",
+    "S",
+    "",
+    "Pancakes (« beurre fondu / huile »)"
+   ],
+   [
+    "Levure chimique",
+    2,
+    "g",
+    "S",
+    "",
+    "Pancakes"
+   ],
+   [
+    "Sel fin",
+    0.5,
+    "g",
+    "S",
+    "",
+    "Pancakes"
+   ],
+   [
+    "Farine de riz",
+    25,
+    "g",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Farine de sarrasin",
+    15,
+    "g",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Fécule de maïs",
+    5,
+    "g",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Œufs",
+    0.8,
+    "pièce",
+    "G",
+    "Œufs",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Lait",
+    65,
+    "ml",
+    "G",
+    "Lait",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Sucre",
+    7,
+    "g",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Huile de tournesol",
+    7,
+    "ml",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Levure chimique",
+    2,
+    "g",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Sel fin",
+    1,
+    "g",
+    "G",
+    "",
+    "Pancakes sans gluten"
+   ],
+   [
+    "Pâte à tartiner noisette-cacao",
+    16.7,
+    "g",
+    "S",
+    "Lait, Fruits à coque, Soja",
+    "Nutella : 1 pot de 1 kg pour 60"
+   ],
+   [
+    "Noix de coco râpée",
+    3.3,
+    "g",
+    "T",
+    "",
+    "200 pour 60"
+   ],
+   [
+    "Compote de fruits en morceaux",
+    33.3,
+    "g",
+    "T",
+    "",
+    "2,0 pour 60"
+   ],
+   [
+    "Fromage frais",
+    20,
+    "g",
+    "S",
+    "Lait",
+    "1,2 pour 60"
+   ],
+   [
+    "Ratatouille",
+    38.3,
+    "g",
+    "T",
+    "",
+    "2,3 pour 60"
+   ],
+   [
+    "Œufs",
+    0.42,
+    "pièce",
+    "S",
+    "Œufs",
+    "Œufs brouillés : 25 pour 60"
+   ],
+   [
+    "Fromage râpé",
+    11.7,
+    "g",
+    "S",
+    "Lait",
+    "700 pour 60"
+   ],
+   [
+    "Crème fraîche épaisse",
+    8.3,
+    "g",
+    "S",
+    "Lait",
+    "0,5 pour 60"
+   ]
+  ],
+  "phases": [],
+  "conseils": [
+   "Pancakes (pâte classique et pâte sans gluten), garnitures sucrées, fromage frais, ratatouille, œufs brouillés."
+  ],
+  "problemes": [
+   [
+    "bloquant",
+    "Aucune phase de préparation : le brunch du 25/12 (Semaine 51 (19-25/12), onglet JeM et Brunch JeM) ne donne que les ingrédients."
+   ],
+   [
+    "bloquant",
+    "La pâte à pancakes sans gluten contient œufs et lait : elle ne convient pas aux VSG (vegan sans gluten). Prévoir une version vegan (lait végétal, sans œuf)."
+   ],
+   [
+    "à vérifier",
+    "Garnitures (Nutella, coco, compote, fromage frais, ratatouille, œufs brouillés, fromage râpé, crème fraîche) : le menu donne des totaux pour 60 sans unité ; kg ou g supposés selon le produit, à confirmer."
+   ],
+   [
+    "à vérifier",
+    "Le menu calcule les deux pâtes à pancakes pour 60 personnes ; ici la pâte sans gluten est comptée par personne VSG seulement. Levure 129 g et sel 51 g dans le menu (2 g et 1 g par personne)."
+   ],
+   [
+    "à vérifier",
+    "Ratatouille : préparée maison (voir la recette Ratatouille) ou restes ? Huile retenue au lieu du beurre fondu."
+   ]
+  ],
+  "source": {
+   "onglet": "Brunch",
+   "gid": null
+  }
+ },
  "Burger végétarien et Frites": {
   "type": "Repas complet",
   "regime": "Végétarien",
@@ -5639,6 +5869,180 @@ window.POPOTE_FICHES = {
   "source": {
    "onglet": "Ratatouille",
    "gid": 552954308
+  }
+ },
+ "Repas de fêtes": {
+  "type": "Repas complet",
+  "regime": "Végétarien",
+  "origine": "France",
+  "valide": false,
+  "ing": [
+   [
+    "Potimarron",
+    160,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Châtaignes cuites",
+    50,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Oignons",
+    60,
+    "g",
+    "T",
+    "",
+    "30 g pour le velouté + 30 g pour la farce du feuilleté"
+   ],
+   [
+    "Bouillon de légumes (cubes)",
+    260,
+    "ml",
+    "T",
+    "Céleri",
+    "Bouillon préparé : 180 ml pour le velouté + 80 ml pour la sauce"
+   ],
+   [
+    "Crème de soja",
+    30,
+    "ml",
+    "T",
+    "Soja"
+   ],
+   [
+    "Huile de tournesol",
+    5,
+    "ml",
+    "T",
+    ""
+   ],
+   [
+    "Noisettes concassées",
+    8,
+    "g",
+    "T",
+    "Fruits à coque",
+    "Facultatif, pour le velouté"
+   ],
+   [
+    "Champignons de Paris frais",
+    150,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Lentilles vertes",
+    35,
+    "g",
+    "T",
+    "",
+    "35 g crues = 100 g cuites par personne"
+   ],
+   [
+    "Ail",
+    5,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Cerneaux de noix",
+    25,
+    "g",
+    "T",
+    "Fruits à coque",
+    "Concassés"
+   ],
+   [
+    "Pâte feuilletée",
+    1,
+    "pièce",
+    "S",
+    "Gluten, Lait",
+    "Une part par personne"
+   ],
+   [
+    "Moutarde",
+    20,
+    "g",
+    "T",
+    "Moutarde, Sulfites"
+   ],
+   [
+    "Parmesan râpé",
+    5,
+    "g",
+    "S",
+    "Lait"
+   ],
+   [
+    "Échalotes",
+    20,
+    "g",
+    "T",
+    "",
+    "Sauce"
+   ],
+   [
+    "Margarine végétale",
+    9,
+    "g",
+    "T",
+    "",
+    "Sauce (« beurre ou margarine » dans le menu)"
+   ],
+   [
+    "Fécule de maïs",
+    3,
+    "g",
+    "T",
+    "",
+    "Sauce (Maïzena)"
+   ]
+  ],
+  "phases": [],
+  "conseils": [
+   "Velouté de potimarron aux châtaignes, puis feuilleté champignons, lentilles et noix, sauce à l'échalote."
+  ],
+  "problemes": [
+   [
+    "bloquant",
+    "Aucune phase de préparation : le menu du 24/12 au soir (Semaine 51 (19-25/12), onglet MeS) ne donne que les ingrédients."
+   ],
+   [
+    "à vérifier",
+    "Pâte feuilletée (gluten, souvent pur beurre) sans remplaçant VSG : prévoir une pâte sans gluten et vegan, ou servir la farce seule aux VSG."
+   ],
+   [
+    "à vérifier",
+    "Noix : 25 g × 60 = 1,5 kg, mais 2 kg dans le menu. Échalotes : 20 g × 60 = 1,2 kg, mais 1 kg. Oignons du feuilleté : 1,8 kg calculés, 2 kg dans le menu."
+   ],
+   [
+    "à vérifier",
+    "Moutarde : 20 g par personne (1,2 kg pour 60), quantité élevée à confirmer."
+   ],
+   [
+    "à vérifier",
+    "Bouillon : le menu donne des litres de bouillon (10,8 L + 5 L pour 60) ; nombre de cubes à déduire de l'étiquette, à acheter sans gluten."
+   ],
+   [
+    "à vérifier",
+    "« Beurre ou margarine » : margarine végétale retenue pour que la sauce convienne aux VSG ; vérifier l'étiquette (soja, lait)."
+   ],
+   [
+    "à vérifier",
+    "Parmesan : présure animale en général, pas strictement végétarien ; type d'huile et de lentilles non précisés (tournesol, vertes retenues)."
+   ]
+  ],
+  "source": {
+   "onglet": "Repas de fêtes",
+   "gid": null
   }
  },
  "Risotto crémeux aux tomates séchées": {

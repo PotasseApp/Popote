@@ -1,13 +1,16 @@
 # Reprise de la Bibliothèque de recettes (09/12/2026)
 
-77 recettes reprises de la « Bibliothèque de recettes » (Google Sheets), vérifiées deux fois ligne par ligne (une équipe d'agents, puis une vérification indépendante). **42 validées, 35 en brouillon.**
+79 recettes reprises de la « Bibliothèque de recettes » (Google Sheets), vérifiées deux fois ligne par ligne (une équipe d'agents, puis une vérification indépendante). **42 validées, 37 en brouillon.**
 
 Règles appliquées : colonne Portion = par personne (g, ou cl pour les lignes en L, converties en ml) ; quantité totale à 0 = formule cassée, la portion fait foi ; allergènes cachés ajoutés par précaution (« à vérifier ») ; bouillon en cube = Céleri, à acheter étiqueté sans gluten ; pâte de curry = à acheter étiquetée vegan.
 
 Chaque fiche de l'appli affiche ses points « à corriger » et « à vérifier ».
 
+Ajout du 09/12/2026 (soir) : « Repas de fêtes » (menu du 24/12 au soir) et « Brunch » (25/12), créées depuis le menu Semaine 51, dans la bibliothèque Google Sheets et dans Popote.
+
 ## Recettes en brouillon : ce qui bloque
 
+- **Brunch** : Aucune phase de préparation : le brunch du 25/12 (Semaine 51 (19-25/12), onglet JeM et Brunch JeM) ne donne que les ingrédients ; La pâte à pancakes sans gluten contient œufs et lait : elle ne convient pas aux VSG (vegan sans gluten). Prévoir une version vegan (lait végétal, sans œuf).
 - **Burritos végétariens** : Phase 3 (ligne 28) : « jus de citron vert » indispensable au guacamole, absent de la liste d'ingrédients (aucune quantité) ; aussi cité en phase 1 (« si souhaité ») ; Phase 1 (ligne 28) : « piment de Cayenne » cité mais absent de la liste (seuls des piments verts, ligne 21, y figurent ; aucune quantité).
 - **Caviar d'aubergines** : Aucune phase de préparation dans le Sheets (ligne 15 « PHASES DE PREPARATION » vide).
 - **Curry vert** : Phase 2 (ligne 25) : « Faire revenir les poireaux » mais aucun poireau dans la liste d'ingrédients ; quantité impossible à deviner.
@@ -32,6 +35,7 @@ Chaque fiche de l'appli affiche ses points « à corriger » et « à vérifier 
 - **Pâtes bolognaises** : Phases 3, 5 et 6 (lignes 24, 26, 27) : curcuma, harissa, ail moulu, piment rouge, origan et basilic sont cités mais absents de la liste : quantités inconnues (ne pas deviner). Ajouter les lignes dans le Sheets.
 - **Quiche vegan au tofu soyeux** : Phase 1 cite le thym, absent de la liste d’ingrédients : quantité inconnue.
 - **Ratatouille** : Phase 4 (ligne 24) : thym, laurier et herbes de Provence cités mais absents de la liste.
+- **Repas de fêtes** : Aucune phase de préparation : le menu du 24/12 au soir (Semaine 51 (19-25/12), onglet MeS) ne donne que les ingrédients.
 - **Riz cantonnais** : Phase 4 (ligne 20) cite « carottes » alors qu'elles sont absentes de la liste : quantité inconnue. Ajouter la ligne dans le Sheets ou retirer la mention.
 - **Rouleaux de printemps** : Ligne 23 : aucune phase de préparation (seul l'intitulé « PHASES DE PREPARATION »).
 - **Râpée de carottes, orange-cumin** : Phase 3 (C23) : « zestes » cités mais aucun zeste/orange dans la liste d'ingrédients ; quantité inconnue, à ajouter (ou retirer de la phase).

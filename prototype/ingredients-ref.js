@@ -64,7 +64,8 @@ window.POPOTE_INGREDIENTS = [
    "Salade de concombre à la menthe",
    "Soupe mexicaine de maïs et aux légumes",
    "Velouté de courgettes",
-   "Velouté de panais et céleri-rave"
+   "Velouté de panais et céleri-rave",
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -190,29 +191,6 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Béchamel",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [
-   "Gluten",
-   "Lait"
-  ],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Lasagnes végétariennes d'été"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : béchamel en sachet (« 1 sachet pour 5 personnes ») = farine de blé + lait ; vérifier l'étiquette.",
-   "BLOQUANT : aucun remplaçant VSG dans Lasagnes végétariennes d'été (fiche sans phases ni dérivation VSG)."
-  ]
- },
- {
   "nom": "Betteraves cuites",
   "unite": "kg",
   "synonymes": [],
@@ -277,7 +255,8 @@ window.POPOTE_INGREDIENTS = [
    "Velouté de panais et céleri-rave",
    "Velouté de petits pois",
    "Velouté de poireaux",
-   "Velouté de potimarron au lait de coco et 4 épices"
+   "Velouté de potimarron au lait de coco et 4 épices",
+   "Repas de fêtes"
   ],
   "problemes": [
    "Unité Sheets « cubes » convertie en « pièce » (1 cube = 1 pièce).",
@@ -325,6 +304,29 @@ window.POPOTE_INGREDIENTS = [
   "problemes": []
  },
  {
+  "nom": "Béchamel",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Gluten",
+   "Lait"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Lasagnes végétariennes d'été"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : béchamel en sachet (« 1 sachet pour 5 personnes ») = farine de blé + lait ; vérifier l'étiquette.",
+   "BLOQUANT : aucun remplaçant VSG dans Lasagnes végétariennes d'été (fiche sans phases ni dérivation VSG)."
+  ]
+ },
+ {
   "nom": "Cacahuètes",
   "unite": "kg",
   "synonymes": [],
@@ -361,27 +363,6 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Câpres",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": "",
-  "allergenes": [
-   "Sulfites"
-  ],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Céleri rémoulade",
-   "Salade lentilles, câpres et échalotes"
-  ],
-  "problemes": [
-   "À vérifier : câpres au vinaigre → sulfites possibles."
-  ]
- },
- {
   "nom": "Carottes",
   "unite": "kg",
   "synonymes": [],
@@ -414,42 +395,43 @@ window.POPOTE_INGREDIENTS = [
   "problemes": []
  },
  {
-  "nom": "Céleri branche",
+  "nom": "Cerneaux de noix",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "Mme Ledru",
+  "fournisseur": "Drive - Hyper U",
   "conditionnement": "",
   "allergenes": [
-   "Céleri"
+   "Fruits à coque"
   ],
   "remplacant_vsg": "",
   "recettes": [
-   "Chili sin Carne, riz",
-   "Fajitas aux haricots rouges"
+   "Hachis parmentier aux lentilles",
+   "Salade de betteraves",
+   "Repas de fêtes"
   ],
   "problemes": []
  },
  {
-  "nom": "Céleri-rave",
+  "nom": "Champignons de Paris frais",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "Mme Ledru",
+  "fournisseur": "",
   "conditionnement": "",
-  "allergenes": [
-   "Céleri"
-  ],
+  "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Céleri rémoulade",
-   "Velouté de panais et céleri-rave"
+   "Curry vert",
+   "Repas de fêtes"
   ],
-  "problemes": []
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets."
+  ]
  },
  {
   "nom": "Champignons surgelés",
@@ -509,6 +491,24 @@ window.POPOTE_INGREDIENTS = [
   "problemes": []
  },
  {
+  "nom": "Chou rouge",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Salade de chou rouge"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets."
+  ]
+ },
+ {
   "nom": "Chou-fleur",
   "unite": "kg",
   "synonymes": [],
@@ -527,6 +527,22 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Châtaignes cuites",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Repas de fêtes"
+  ],
+  "problemes": []
+ },
+ {
   "nom": "Ciboulette",
   "unite": "pièce",
   "synonymes": [],
@@ -543,6 +559,25 @@ window.POPOTE_INGREDIENTS = [
   "problemes": [
    "Unité Sheets « bottes » convertie en « pièce » (1 botte = 1 pièce).",
    "Existe aussi « Ciboulette surgelée » (kg) : même plante, format et unité différents (bottes)."
+  ]
+ },
+ {
+  "nom": "Ciboulette surgelée",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Haricots blancs mijotés à la tomate"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "Même plante que « Ciboulette » (en bottes) : garder séparé (format surgelé, unité kg) ou fusionner sous « Ciboulette » avec conversion."
   ]
  },
  {
@@ -596,6 +631,22 @@ window.POPOTE_INGREDIENTS = [
   "problemes": [
    "Fournisseur non renseigné dans le Sheets."
   ]
+ },
+ {
+  "nom": "Compote de fruits en morceaux",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": []
  },
  {
   "nom": "Concentré de tomate",
@@ -790,7 +841,26 @@ window.POPOTE_INGREDIENTS = [
    "Pâtes gratinées aux légumes du soleil",
    "Quiche vegan au tofu soyeux",
    "Risotto crémeux aux tomates séchées",
-   "Velouté de petits pois"
+   "Velouté de petits pois",
+   "Repas de fêtes"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Crème fraîche épaisse",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Lait"
+  ],
+  "remplacant_vsg": "Crème de soja",
+  "recettes": [
+   "Brunch"
   ],
   "problemes": []
  },
@@ -873,7 +943,28 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Échalotes",
+  "nom": "Câpres",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": "",
+  "allergenes": [
+   "Sulfites"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Céleri rémoulade",
+   "Salade lentilles, câpres et échalotes"
+  ],
+  "problemes": [
+   "À vérifier : câpres au vinaigre → sulfites possibles."
+  ]
+ },
+ {
+  "nom": "Céleri branche",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
@@ -881,15 +972,32 @@ window.POPOTE_INGREDIENTS = [
   "zone": "",
   "fournisseur": "Mme Ledru",
   "conditionnement": "",
-  "allergenes": [],
+  "allergenes": [
+   "Céleri"
+  ],
   "remplacant_vsg": "",
   "recettes": [
-   "Macédoine de légumes",
-   "Râpée de carottes, orange-cumin",
-   "Salade de haricots verts et maïs",
-   "Salade de haricots verts et tomates",
-   "Salade de lentilles vertes aux tomates séchées",
-   "Salade lentilles, câpres et échalotes"
+   "Chili sin Carne, riz",
+   "Fajitas aux haricots rouges"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Céleri-rave",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Mme Ledru",
+  "conditionnement": "",
+  "allergenes": [
+   "Céleri"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Céleri rémoulade",
+   "Velouté de panais et céleri-rave"
   ],
   "problemes": []
  },
@@ -915,23 +1023,6 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Épinards",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Dahl de lentilles corail aux épinards",
-   "Lasagnes aux épinards et à la ricotta"
-  ],
-  "problemes": []
- },
- {
   "nom": "Farine de blé",
   "unite": "kg",
   "synonymes": [],
@@ -945,7 +1036,8 @@ window.POPOTE_INGREDIENTS = [
   ],
   "remplacant_vsg": "",
   "recettes": [
-   "Gratin végan pommes de terre, poireaux, protéines de soja"
+   "Gratin végan pommes de terre, poireaux, protéines de soja",
+   "Brunch"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -990,7 +1082,8 @@ window.POPOTE_INGREDIENTS = [
    "Cake printanier petits pois-menthe",
    "Clafoutis d'automne",
    "Lasagnes d'aubergines",
-   "Velouté de champignons végan"
+   "Velouté de champignons végan",
+   "Brunch"
   ],
   "problemes": []
  },
@@ -1008,33 +1101,12 @@ window.POPOTE_INGREDIENTS = [
   "recettes": [
    "Cake méditerranéen poivron-tomate",
    "Cake printanier petits pois-menthe",
-   "Galettes de millet"
+   "Galettes de millet",
+   "Brunch"
   ],
   "problemes": [
    "À vérifier : risque de contamination au blé ; les fiches exigent la mention « sans gluten »."
   ]
- },
- {
-  "nom": "Fécule de maïs",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Cake méditerranéen poivron-tomate",
-   "Cake printanier petits pois-menthe",
-   "Clafoutis d'automne",
-   "Flan de Courgettes et de Patate douce",
-   "Flan de semoule et courgettes",
-   "Gratin de sarrasin aux poireaux",
-   "Quiche vegan au tofu soyeux"
-  ],
-  "problemes": []
  },
  {
   "nom": "Feta",
@@ -1059,24 +1131,6 @@ window.POPOTE_INGREDIENTS = [
   ],
   "problemes": [
    "Remplaçant VSG : Remplaçant uniquement dans Pains pita garnis (pois chiches « Option VSG », « SANS feta ») ; simplement supprimée pour les VSG dans Cake printanier petits pois-menthe, Moussaka végétarienne, Salade de betteraves, Salade de pois chiches au concombre et à la feta, Salade grecque."
-  ]
- },
- {
-  "nom": "Feuilles de riz",
-  "unite": "pièce",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Rouleaux de printemps"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets."
   ]
  },
  {
@@ -1124,20 +1178,22 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Fèves",
-  "unite": "kg",
+  "nom": "Feuilles de riz",
+  "unite": "pièce",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "Drive - Hyper U",
+  "fournisseur": "",
   "conditionnement": "",
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Curry vert"
+   "Rouleaux de printemps"
   ],
-  "problemes": []
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets."
+  ]
  },
  {
   "nom": "Figues sèches",
@@ -1175,6 +1231,25 @@ window.POPOTE_INGREDIENTS = [
    "Taboulé aux flageolets"
   ],
   "problemes": []
+ },
+ {
+  "nom": "Flocons de pomme de terre",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Hachis parmentier aux lentilles"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : certaines purées en flocons contiennent du lait ; la fiche Hachis parmentier demande « sans lait, sans gluten »."
+  ]
  },
  {
   "nom": "Frites surgelées",
@@ -1217,6 +1292,24 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Fromage frais",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Lait"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": []
+ },
+ {
   "nom": "Fromage râpé",
   "unite": "kg",
   "synonymes": [],
@@ -1239,10 +1332,70 @@ window.POPOTE_INGREDIENTS = [
    "Lasagnes végétariennes d'été",
    "Pâtes au pesto",
    "Pâtes bolognaises",
-   "Pâtes gratinées aux légumes du soleil"
+   "Pâtes gratinées aux légumes du soleil",
+   "Brunch"
   ],
   "problemes": [
    "Remplaçant VSG : Remplaçant uniquement dans Hachis parmentier aux lentilles (Flocons de pomme de terre en topping) ; supprimé ailleurs (Fajitas, Flans de semoule, Gratin de sarrasin, Lasagnes d'aubergines, Pâtes au pesto, Pâtes bolognaises, Pâtes gratinées) ; Lasagnes végétariennes d'été : aucune dérivation VSG (fiche sans phases)."
+  ]
+ },
+ {
+  "nom": "Fèves",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Curry vert"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Fécule de maïs",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Cake méditerranéen poivron-tomate",
+   "Cake printanier petits pois-menthe",
+   "Clafoutis d'automne",
+   "Flan de Courgettes et de Patate douce",
+   "Flan de semoule et courgettes",
+   "Gratin de sarrasin aux poireaux",
+   "Quiche vegan au tofu soyeux",
+   "Repas de fêtes",
+   "Brunch"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Galette végétale vegan sans gluten",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Burger végétarien et Frites"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : composition selon la marque (souvent soja) ; la fiche exige l'étiquette vegan + sans gluten."
   ]
  },
  {
@@ -1550,7 +1703,9 @@ window.POPOTE_INGREDIENTS = [
    "Curry de butternut, pois chiches et épices douces",
    "Dahl de lentilles corail au lait de coco",
    "Dahl de lentilles corail aux épinards",
-   "Dahl de pois cassés aux carottes et lait de coco"
+   "Dahl de pois cassés aux carottes et lait de coco",
+   "Repas de fêtes",
+   "Brunch"
   ],
   "problemes": []
  },
@@ -1624,6 +1779,24 @@ window.POPOTE_INGREDIENTS = [
    "Fournisseur non renseigné dans le Sheets.",
    "À vérifier : étiquette (céleri ou moutarde possibles selon la marque)."
   ]
+ },
+ {
+  "nom": "Lait",
+  "unite": "L",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Lait"
+  ],
+  "remplacant_vsg": "Lait de soja",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": []
  },
  {
   "nom": "Lait de coco",
@@ -1725,7 +1898,8 @@ window.POPOTE_INGREDIENTS = [
   "recettes": [
    "Hachis parmentier aux lentilles",
    "Salade de lentilles vertes aux tomates séchées",
-   "Salade lentilles, câpres et échalotes"
+   "Salade lentilles, câpres et échalotes",
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -1742,7 +1916,8 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Cake méditerranéen poivron-tomate",
-   "Cake printanier petits pois-menthe"
+   "Cake printanier petits pois-menthe",
+   "Brunch"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -1768,24 +1943,22 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Maïs",
+  "nom": "Margarine végétale",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": 285,
+  "fournisseur": "",
+  "conditionnement": "",
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Chili sin Carne, riz",
-   "Fajitas aux haricots rouges",
-   "Salade complète de printemps",
-   "Salade de haricots verts et maïs",
-   "Soupe mexicaine de maïs et aux légumes"
+   "Repas de fêtes"
   ],
-  "problemes": []
+  "problemes": [
+   "À vérifier : étiquette (soja, lait)."
+  ]
  },
  {
   "nom": "Mayonnaise",
@@ -1811,22 +1984,47 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Mélange 4 épices",
+  "nom": "Mayonnaise vegan",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "Promocash",
+  "fournisseur": "",
   "conditionnement": "",
+  "allergenes": [
+   "Soja",
+   "Moutarde"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Burger végétarien et Frites",
+   "Macédoine de légumes"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : mayonnaise vegan = souvent protéines de soja ou aquafaba, moutarde ; les fiches exigent la mention « sans gluten »."
+  ]
+ },
+ {
+  "nom": "Maïs",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": 285,
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Velouté de potimarron au lait de coco et 4 épices"
+   "Chili sin Carne, riz",
+   "Fajitas aux haricots rouges",
+   "Salade complète de printemps",
+   "Salade de haricots verts et maïs",
+   "Soupe mexicaine de maïs et aux légumes"
   ],
-  "problemes": [
-   "À vérifier : mélange d'épices, traces possibles selon la marque."
-  ]
+  "problemes": []
  },
  {
   "nom": "Menthe",
@@ -1849,6 +2047,25 @@ window.POPOTE_INGREDIENTS = [
   "problemes": [
    "Unité Sheets « bottes » convertie en « pièce » (1 botte = 1 pièce).",
    "Existe aussi « Menthe surgelée » (kg) : même plante, format et unité différents (bottes)."
+  ]
+ },
+ {
+  "nom": "Menthe surgelée",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Haricots blancs mijotés à la tomate"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "Même plante que « Menthe » (en bottes) : garder séparé (format surgelé, unité kg) ou fusionner sous « Menthe » avec conversion."
   ]
  },
  {
@@ -1910,7 +2127,8 @@ window.POPOTE_INGREDIENTS = [
    "Râpée de carottes, orange-cumin",
    "Salade complète de printemps",
    "Salade de chou blanc, pommes, raisins, graines",
-   "Salade de chou rouge"
+   "Salade de chou rouge",
+   "Repas de fêtes"
   ],
   "problemes": [
    "Moutarde de Dijon : contient généralement du disulfite (Sulfites)."
@@ -1958,21 +2176,38 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Cerneaux de noix",
+  "nom": "Mélange 4 épices",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "Drive - Hyper U",
+  "fournisseur": "Promocash",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Velouté de potimarron au lait de coco et 4 épices"
+  ],
+  "problemes": [
+   "À vérifier : mélange d'épices, traces possibles selon la marque."
+  ]
+ },
+ {
+  "nom": "Noisettes concassées",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
   "conditionnement": "",
   "allergenes": [
    "Fruits à coque"
   ],
   "remplacant_vsg": "",
   "recettes": [
-   "Hachis parmentier aux lentilles",
-   "Salade de betteraves"
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -1997,6 +2232,22 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Noix de coco râpée",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": []
+ },
+ {
   "nom": "Nouilles de riz",
   "unite": "kg",
   "synonymes": [],
@@ -2014,38 +2265,6 @@ window.POPOTE_INGREDIENTS = [
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
    "Proche de « Vermicelles de riz » (Rouleaux de printemps) : à garder séparé si le calibre acheté diffère."
-  ]
- },
- {
-  "nom": "Œufs",
-  "unite": "pièce",
-  "synonymes": [],
-  "stock_securite": 120,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [
-   "Œufs"
-  ],
-  "remplacant_vsg": "Tofu soyeux",
-  "recettes": [
-   "Flan de semoule et courgettes",
-   "Flan de semoule et potimarron",
-   "Frittata de haricots verts",
-   "Gaspacho",
-   "Gratin de sarrasin aux poireaux",
-   "Lasagnes aux épinards et à la ricotta",
-   "Pâtes gratinées aux légumes du soleil",
-   "Riz cantonnais",
-   "Salade complète de printemps",
-   "Tortilla de pommes de terre",
-   "Velouté de courgettes"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "Remplaçant VSG : Remplaçant variable selon la recette : Tofu soyeux (Flan de semoule et courgettes, Flan de semoule et potimarron, Gratin de sarrasin aux poireaux), Farine de pois chiche + eau (Frittata de haricots verts, Tortilla de pommes de terre), Tofu fumé (Velouté de courgettes), Pois chiches en conserve (Salade complète de printemps) ; supprimés sans remplaçant (Gaspacho, Lasagnes aux épinards et à la ricotta, Pâtes gratinées aux légumes du soleil) ; AUCUNE dérivation VSG dans Riz cantonnais (bloquant pour les VSG).",
-   "Stock de sécurité = 120 (seul ingrédient avec un stock non nul)."
   ]
  },
  {
@@ -2092,7 +2311,8 @@ window.POPOTE_INGREDIENTS = [
    "Velouté de courgettes",
    "Velouté de panais et céleri-rave",
    "Velouté de petits pois",
-   "Velouté de poireaux"
+   "Velouté de poireaux",
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -2157,6 +2377,47 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Pain de mie (tranches)",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Gluten"
+  ],
+  "remplacant_vsg": "Pain de mie sans gluten (tranches)",
+  "recettes": [
+   "Gaspacho"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : pain de mie = blé ; lait, soja ou sésame possibles selon la marque.",
+   "Remplaçant VSG : Gaspacho : dérivation VSG avec le pain sans gluten."
+  ]
+ },
+ {
+  "nom": "Pain de mie sans gluten (tranches)",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Gaspacho"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : les pains de mie sans gluten contiennent souvent œufs ou lait ; exiger vegan (étiquette)."
+  ]
+ },
+ {
   "nom": "Pains burger",
   "unite": "pièce",
   "synonymes": [],
@@ -2199,47 +2460,6 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Pain de mie (tranches)",
-  "unite": "pièce",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [
-   "Gluten"
-  ],
-  "remplacant_vsg": "Pain de mie sans gluten (tranches)",
-  "recettes": [
-   "Gaspacho"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : pain de mie = blé ; lait, soja ou sésame possibles selon la marque.",
-   "Remplaçant VSG : Gaspacho : dérivation VSG avec le pain sans gluten."
-  ]
- },
- {
-  "nom": "Pain de mie sans gluten (tranches)",
-  "unite": "pièce",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Gaspacho"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : les pains de mie sans gluten contiennent souvent œufs ou lait ; exiger vegan (étiquette)."
-  ]
- },
- {
   "nom": "Pains pita",
   "unite": "pièce",
   "synonymes": [],
@@ -2259,6 +2479,25 @@ window.POPOTE_INGREDIENTS = [
    "Fournisseur non renseigné dans le Sheets.",
    "À vérifier : pain pita = blé ; sésame possible selon la marque.",
    "Remplaçant VSG : Pains pita garnis : « Version VSG »."
+  ]
+ },
+ {
+  "nom": "Pains pita sans gluten",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Pains pita garnis"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : la fiche exige « vegan et sans gluten vérifiés (sinon galette 100 % maïs) »."
   ]
  },
  {
@@ -2329,7 +2568,8 @@ window.POPOTE_INGREDIENTS = [
    "Frittata de haricots verts",
    "Lasagnes d'aubergines",
    "Risotto crémeux aux tomates séchées",
-   "Salade de lentilles vertes aux tomates séchées"
+   "Salade de lentilles vertes aux tomates séchées",
+   "Repas de fêtes"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -2354,97 +2594,6 @@ window.POPOTE_INGREDIENTS = [
    "Flan de Courgettes et de Patate douce"
   ],
   "problemes": []
- },
- {
-  "nom": "Pâte de curry",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": 120,
-  "allergenes": [
-   "Crustacés",
-   "Poissons",
-   "Moutarde"
-  ],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Curry de butternut, pois chiches et épices douces",
-   "Dahl de lentilles corail aux épinards",
-   "Tofu fumé grillé et potatoes"
-  ],
-  "problemes": [
-   "À signaler : selon la marque, crevettes/pâte de crevette ou sauce poisson (pâtes thaïes), moutarde ou céleri (pâtes indiennes) ; la fiche Tofu fumé grillé exige « étiquette vérifiée : vegan, sans gluten ». Allergènes mis par précaution.",
-   "Contient gluten ou produit animal (possible) : aucun remplaçant VSG défini dans les recettes."
-  ]
- },
- {
-  "nom": "Pâte de curry vert",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [
-   "Crustacés",
-   "Poissons"
-  ],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Curry vert"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À signaler : les pâtes de curry vert thaï contiennent souvent pâte de crevette (Crustacés) ou sauce poisson (Poissons) : exiger une pâte vegan. Allergènes mis par précaution.",
-   "Contient gluten ou produit animal (possible) : aucun remplaçant VSG défini dans les recettes."
-  ]
- },
- {
-  "nom": "Pâtes",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": "",
-  "allergenes": [
-   "Gluten"
-  ],
-  "remplacant_vsg": "Pâtes sans gluten",
-  "recettes": [
-   "Pâtes au pesto",
-   "Pâtes bolognaises",
-   "Pâtes gratinées aux légumes du soleil"
-  ],
-  "problemes": [
-   "À vérifier : pâtes de blé dur ; les pâtes « aux œufs » contiennent des œufs.",
-   "Remplaçant VSG : Pâtes au pesto, Pâtes bolognaises, Pâtes gratinées aux légumes du soleil."
-  ]
- },
- {
-  "nom": "Pâtes sans gluten",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": 400,
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Pâtes au pesto",
-   "Pâtes bolognaises",
-   "Pâtes gratinées aux légumes du soleil"
-  ],
-  "problemes": [
-   "À vérifier : certaines pâtes sans gluten contiennent des œufs (la fiche Pâtes gratinées demande « sans œuf »)."
-  ]
  },
  {
   "nom": "Persil",
@@ -2477,6 +2626,25 @@ window.POPOTE_INGREDIENTS = [
   "problemes": [
    "Unité Sheets « bottes » convertie en « pièce » (1 botte = 1 pièce).",
    "Existe aussi « Persil surgelé » (kg) : même plante, format et unité différents (bottes)."
+  ]
+ },
+ {
+  "nom": "Persil surgelé",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Haricots blancs mijotés à la tomate"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "Même plante que « Persil » (en bottes) : garder séparé (format surgelé, unité kg) ou fusionner sous « Persil » avec conversion."
   ]
  },
  {
@@ -2576,24 +2744,6 @@ window.POPOTE_INGREDIENTS = [
   "problemes": []
  },
  {
-  "nom": "Poêlée paysanne surgelée",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "Drive - Hyper U",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Poêlée paysanne vegan aux pois chiches"
-  ],
-  "problemes": [
-   "À vérifier : les poêlées paysannes du commerce contiennent souvent lardons, beurre ou crème : la fiche est vegan, exiger une poêlée sans produit animal."
-  ]
- },
- {
   "nom": "Poireaux",
   "unite": "kg",
   "synonymes": [],
@@ -2655,6 +2805,24 @@ window.POPOTE_INGREDIENTS = [
    "Taboulé à la figue"
   ],
   "problemes": []
+ },
+ {
+  "nom": "Pois chiches secs",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Falafels maison et houmous"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets."
+  ]
  },
  {
   "nom": "Poivrons jaunes",
@@ -2780,9 +2948,28 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Velouté de potimarron au lait de coco et 4 épices"
+   "Velouté de potimarron au lait de coco et 4 épices",
+   "Repas de fêtes"
   ],
   "problemes": []
+ },
+ {
+  "nom": "Poêlée paysanne surgelée",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Poêlée paysanne vegan aux pois chiches"
+  ],
+  "problemes": [
+   "À vérifier : les poêlées paysannes du commerce contiennent souvent lardons, beurre ou crème : la fiche est vegan, exiger une poêlée sans produit animal."
+  ]
  },
  {
   "nom": "Protéines de soja",
@@ -2806,6 +2993,140 @@ window.POPOTE_INGREDIENTS = [
   ],
   "problemes": [
    "À vérifier : les fiches exigent l'étiquette « sans gluten » (contamination possible)."
+  ]
+ },
+ {
+  "nom": "Pâte de curry",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": 120,
+  "allergenes": [
+   "Crustacés",
+   "Poissons",
+   "Moutarde"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Curry de butternut, pois chiches et épices douces",
+   "Dahl de lentilles corail aux épinards",
+   "Tofu fumé grillé et potatoes"
+  ],
+  "problemes": [
+   "À signaler : selon la marque, crevettes/pâte de crevette ou sauce poisson (pâtes thaïes), moutarde ou céleri (pâtes indiennes) ; la fiche Tofu fumé grillé exige « étiquette vérifiée : vegan, sans gluten ». Allergènes mis par précaution.",
+   "Contient gluten ou produit animal (possible) : aucun remplaçant VSG défini dans les recettes."
+  ]
+ },
+ {
+  "nom": "Pâte de curry vert",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Crustacés",
+   "Poissons"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Curry vert"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À signaler : les pâtes de curry vert thaï contiennent souvent pâte de crevette (Crustacés) ou sauce poisson (Poissons) : exiger une pâte vegan. Allergènes mis par précaution.",
+   "Contient gluten ou produit animal (possible) : aucun remplaçant VSG défini dans les recettes."
+  ]
+ },
+ {
+  "nom": "Pâte feuilletée",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Gluten",
+   "Lait"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Repas de fêtes"
+  ],
+  "problemes": [
+   "À vérifier : remplaçant sans gluten et vegan pour les VSG."
+  ]
+ },
+ {
+  "nom": "Pâte à tartiner noisette-cacao",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Lait",
+   "Fruits à coque",
+   "Soja"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": [
+   "Nutella dans le menu du brunch."
+  ]
+ },
+ {
+  "nom": "Pâtes",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": "",
+  "allergenes": [
+   "Gluten"
+  ],
+  "remplacant_vsg": "Pâtes sans gluten",
+  "recettes": [
+   "Pâtes au pesto",
+   "Pâtes bolognaises",
+   "Pâtes gratinées aux légumes du soleil"
+  ],
+  "problemes": [
+   "À vérifier : pâtes de blé dur ; les pâtes « aux œufs » contiennent des œufs.",
+   "Remplaçant VSG : Pâtes au pesto, Pâtes bolognaises, Pâtes gratinées aux légumes du soleil."
+  ]
+ },
+ {
+  "nom": "Pâtes sans gluten",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "Drive - Hyper U",
+  "conditionnement": 400,
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Pâtes au pesto",
+   "Pâtes bolognaises",
+   "Pâtes gratinées aux légumes du soleil"
+  ],
+  "problemes": [
+   "À vérifier : certaines pâtes sans gluten contiennent des œufs (la fiche Pâtes gratinées demande « sans œuf »)."
   ]
  },
  {
@@ -2887,6 +3208,24 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Ratatouille",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": [
+   "À vérifier : préparation maison (recette Ratatouille) ou achetée."
+  ]
+ },
+ {
   "nom": "Ricotta",
   "unite": "kg",
   "synonymes": [],
@@ -2931,6 +3270,24 @@ window.POPOTE_INGREDIENTS = [
    "Salade complète de printemps"
   ],
   "problemes": []
+ },
+ {
+  "nom": "Riz arborio",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Risotto crémeux aux tomates séchées"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets."
+  ]
  },
  {
   "nom": "Romarin",
@@ -3033,6 +3390,24 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Sel fin",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
+  ],
+  "problemes": [
+   "Était dans les courses permanentes, absent du référentiel."
+  ]
+ },
+ {
   "nom": "Semoule de couscous",
   "unite": "kg",
   "synonymes": [],
@@ -3094,6 +3469,47 @@ window.POPOTE_INGREDIENTS = [
    "Coleslaw vegan",
    "Salade de chou rouge",
    "Tofu fumé grillé et potatoes"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Steaks végétaux (veggie burger)",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Gluten",
+   "Œufs",
+   "Soja",
+   "Lait"
+  ],
+  "remplacant_vsg": "Galette végétale vegan sans gluten",
+  "recettes": [
+   "Burger végétarien et Frites"
+  ],
+  "problemes": [
+   "Fournisseur non renseigné dans le Sheets.",
+   "À vérifier : composition très variable selon la marque (blé/gluten, soja, souvent œufs et lait pour les steaks végétariens, parfois céleri/moutarde) : allergènes mis par précaution.",
+   "Remplaçant VSG : Burger végétarien et Frites : remplacé par Galette végétale vegan sans gluten (« Version VSG — remplace le veggie burger »)."
+  ]
+ },
+ {
+  "nom": "Sucre",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
   ],
   "problemes": []
  },
@@ -3365,31 +3781,6 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Steaks végétaux (veggie burger)",
-  "unite": "pièce",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [
-   "Gluten",
-   "Œufs",
-   "Soja",
-   "Lait"
-  ],
-  "remplacant_vsg": "Galette végétale vegan sans gluten",
-  "recettes": [
-   "Burger végétarien et Frites"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : composition très variable selon la marque (blé/gluten, soja, souvent œufs et lait pour les steaks végétariens, parfois céleri/moutarde) : allergènes mis par précaution.",
-   "Remplaçant VSG : Burger végétarien et Frites : remplacé par Galette végétale vegan sans gluten (« Version VSG — remplace le veggie burger »)."
-  ]
- },
- {
   "nom": "Vermicelles de riz",
   "unite": "kg",
   "synonymes": [],
@@ -3548,212 +3939,75 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Champignons de Paris frais",
+  "nom": "Échalotes",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "",
+  "fournisseur": "Mme Ledru",
   "conditionnement": "",
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Curry vert"
+   "Macédoine de légumes",
+   "Râpée de carottes, orange-cumin",
+   "Salade de haricots verts et maïs",
+   "Salade de haricots verts et tomates",
+   "Salade de lentilles vertes aux tomates séchées",
+   "Salade lentilles, câpres et échalotes",
+   "Repas de fêtes"
   ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets."
-  ]
+  "problemes": []
  },
  {
-  "nom": "Chou rouge",
+  "nom": "Épinards",
   "unite": "kg",
   "synonymes": [],
   "stock_securite": 0,
   "prix": "",
   "zone": "",
-  "fournisseur": "",
+  "fournisseur": "Drive - Hyper U",
   "conditionnement": "",
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Salade de chou rouge"
+   "Dahl de lentilles corail aux épinards",
+   "Lasagnes aux épinards et à la ricotta"
   ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets."
-  ]
+  "problemes": []
  },
  {
-  "nom": "Ciboulette surgelée",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Haricots blancs mijotés à la tomate"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "Même plante que « Ciboulette » (en bottes) : garder séparé (format surgelé, unité kg) ou fusionner sous « Ciboulette » avec conversion."
-  ]
- },
- {
-  "nom": "Menthe surgelée",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Haricots blancs mijotés à la tomate"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "Même plante que « Menthe » (en bottes) : garder séparé (format surgelé, unité kg) ou fusionner sous « Menthe » avec conversion."
-  ]
- },
- {
-  "nom": "Persil surgelé",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Haricots blancs mijotés à la tomate"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "Même plante que « Persil » (en bottes) : garder séparé (format surgelé, unité kg) ou fusionner sous « Persil » avec conversion."
-  ]
- },
- {
-  "nom": "Pois chiches secs",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Falafels maison et houmous"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets."
-  ]
- },
- {
-  "nom": "Riz arborio",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Risotto crémeux aux tomates séchées"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets."
-  ]
- },
- {
-  "nom": "Flocons de pomme de terre",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Hachis parmentier aux lentilles"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : certaines purées en flocons contiennent du lait ; la fiche Hachis parmentier demande « sans lait, sans gluten »."
-  ]
- },
- {
-  "nom": "Galette végétale vegan sans gluten",
+  "nom": "Œufs",
   "unite": "pièce",
   "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Burger végétarien et Frites"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : composition selon la marque (souvent soja) ; la fiche exige l'étiquette vegan + sans gluten."
-  ]
- },
- {
-  "nom": "Mayonnaise vegan",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
+  "stock_securite": 120,
   "prix": "",
   "zone": "",
   "fournisseur": "",
   "conditionnement": "",
   "allergenes": [
-   "Soja",
-   "Moutarde"
+   "Œufs"
   ],
-  "remplacant_vsg": "",
+  "remplacant_vsg": "Tofu soyeux",
   "recettes": [
-   "Burger végétarien et Frites",
-   "Macédoine de légumes"
+   "Flan de semoule et courgettes",
+   "Flan de semoule et potimarron",
+   "Frittata de haricots verts",
+   "Gaspacho",
+   "Gratin de sarrasin aux poireaux",
+   "Lasagnes aux épinards et à la ricotta",
+   "Pâtes gratinées aux légumes du soleil",
+   "Riz cantonnais",
+   "Salade complète de printemps",
+   "Tortilla de pommes de terre",
+   "Velouté de courgettes",
+   "Brunch"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : mayonnaise vegan = souvent protéines de soja ou aquafaba, moutarde ; les fiches exigent la mention « sans gluten »."
-  ]
- },
- {
-  "nom": "Pains pita sans gluten",
-  "unite": "pièce",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Pains pita garnis"
-  ],
-  "problemes": [
-   "Fournisseur non renseigné dans le Sheets.",
-   "À vérifier : la fiche exige « vegan et sans gluten vérifiés (sinon galette 100 % maïs) »."
+   "Remplaçant VSG : Remplaçant variable selon la recette : Tofu soyeux (Flan de semoule et courgettes, Flan de semoule et potimarron, Gratin de sarrasin aux poireaux), Farine de pois chiche + eau (Frittata de haricots verts, Tortilla de pommes de terre), Tofu fumé (Velouté de courgettes), Pois chiches en conserve (Salade complète de printemps) ; supprimés sans remplaçant (Gaspacho, Lasagnes aux épinards et à la ricotta, Pâtes gratinées aux légumes du soleil) ; AUCUNE dérivation VSG dans Riz cantonnais (bloquant pour les VSG).",
+   "Stock de sécurité = 120 (seul ingrédient avec un stock non nul)."
   ]
  }
 ];

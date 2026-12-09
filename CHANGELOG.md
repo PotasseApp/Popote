@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 2026-12-09 (nuit) — Repas de fêtes et Brunch
+
+- Deux recettes « Repas complet » créées depuis le menu de Noël (Semaine 51) : **Repas de fêtes** (velouté de
+  potimarron aux châtaignes, feuilleté champignons-lentilles-noix, sauce à l'échalote) et **Brunch** (pancakes
+  classiques et sans gluten, garnitures). En brouillon : pas de phases dans le menu, pâte sans gluten du brunch non vegan.
+- 13 ingrédients ajoutés au référentiel (châtaignes, pâte feuilletée, lait, sucre, sel fin, Nutella, etc.).
+- Même ajout dans la « Bibliothèque de recettes » Google Sheets (onglets, index, référentiel).
+
 ## 2026-12-09 (soir, 7) — Vraies recettes et vrai référentiel
 
 - **Bibliothèque** : les 77 recettes réelles de la « Bibliothèque de recettes » (Google Sheets) remplacent les
