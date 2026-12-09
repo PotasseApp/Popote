@@ -80,25 +80,27 @@
     const c = x.m ? P.couverts(sem, x.m, x.i) : null;
     const chef = x.m ? sem.chefs[x.m][x.i] : '';
     const nStd = c ? c.std : null, nVsg = c ? c.vsg : null;
+    const tousAll = f ? [...new Set(allergenesDe(f, 'S').concat(allergenesDe(f, 'G')))].sort((p, q) => (P.D.allergenes || []).indexOf(p) - (P.D.allergenes || []).indexOf(q)) : [];
     const tete = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:5mm;padding-bottom:3mm;border-bottom:1mm solid #2B1D17">
         <div style="display:flex;flex-direction:column;gap:1mm;min-width:0">
           <span style="font-size:9.5pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7E3424">${h(x.service || 'Hors menu')}${x.role ? ' · ' + h(x.role) : ''}</span>
           <h1>${h(x.nom)}</h1>
-          <span style="font-size:9pt;color:#5A4A41">Semaine ${h(sem.num)} · ${f && f.valide ? 'recette validée' : '<b style="color:#B42318">recette non validée</b>'} · imprimée le ${h(auj())}</span>
+          ${f ? `<div style="display:flex;flex-wrap:wrap;gap:1.5mm 2mm;align-items:center"><b>Allergènes :</b>${tousAll.length ? tousAll.map(a => `<span class="pastille">${h(a)}</span>`).join('') : '<span>aucun</span>'}</div>` : ''}
         </div>
-        <div style="border:.6mm solid #2B1D17;border-radius:2mm;padding:2mm 3mm;display:flex;flex-direction:column;align-items:flex-end;min-width:46mm;flex:none">
-          ${c ? `<span style="font-family:var(--titre);font-weight:700;font-size:18pt">${c.total} couverts</span>
-            <span>${nStd == null ? '<span class="inconnu">VSG inconnu</span>' : `${nStd} standard · ${nVsg} VSG`}</span>`
-            : `<span style="font-family:var(--titre);font-weight:700;font-size:15pt" class="inconnu">couverts inconnus</span><span style="font-size:8.5pt">à saisir dans Repas et chefs</span>`}
-          <span>Chef : ${chef ? h(chef) : (x.m ? '<span class="inconnu">manquant</span>' : '—')}</span>
+        <div style="border:.8mm solid #2B1D17;border-radius:2mm;padding:2mm 3mm;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:3mm;flex:none">
+          ${c ? `<span style="grid-row:span 3;font-family:var(--titre);font-weight:700;font-size:32pt;line-height:1">${c.total}</span>
+            <span style="font-size:12pt;font-weight:700">couverts</span>
+            <span style="font-size:12pt;font-weight:700">${nStd == null ? '<span class="inconnu">VSG inconnu</span>' : `${nStd} std · ${nVsg} VSG`}</span>`
+            : `<span style="grid-row:span 3;font-family:var(--titre);font-weight:700;font-size:20pt" class="inconnu">?</span><span style="font-size:11pt;font-weight:700" class="inconnu">couverts inconnus</span><span style="font-size:8.5pt">à saisir dans Repas et chefs</span>`}
+          <span style="font-size:12pt;font-weight:700">Chef : ${chef ? h(chef) : (x.m ? '<span class="inconnu">manquant</span>' : '—')}</span>
         </div>
       </div>`;
     if (!f) return `<article class="feuille">${tete}<div class="alerte">Fiche absente de la bibliothèque : pas d'ingrédients ni d'allergènes à imprimer.</div></article>`;
 
-    const aS = allergenesDe(f, 'S'), aG = allergenesDe(f, 'G');
     /* Salade et œufs : une seule fois par service, sur la fiche du plat. */
     const acc = x.m && x.role && x.role.toLowerCase() === 'plat' ? P.accompagnements(sem, x.m, x.i) : {};
+    const oeufs = acc.oeufs !== undefined ? `<div style="border:.6mm solid #7E3424;border-radius:2mm;padding:2mm 3.5mm"><b style="color:#7E3424">Pour le petit-déjeuner de demain :</b> ${acc.oeufs == null ? '<span class="inconnu">œufs durs : végétariens inconnus</span>' : `<b>${acc.oeufs}</b> œufs durs`}</div>` : '';
     const sansVsg = f.ing.some(l => l[3] === 'S') && !f.ing.some(l => l[3] === 'G');
     const cell = (v, gras) => v == null ? '<td class="nb"><span class="inconnu">inconnu</span></td>' : `<td class="nb" style="${gras && v !== '—' ? 'font-weight:700' : 'color:#7A6A62'}">${h(v)}</td>`;
     const lignes = f.ing.map(l => {
@@ -112,13 +114,10 @@
       ${tete}
       ${f.valide ? '' : '<div class="alerte">Recette en brouillon : allergènes ou quantités pas encore vérifiés par le responsable recettes.</div>'}
       ${sansVsg ? '<div class="alerte">Aucune ligne VSG dans cette recette : prévoir à part la version VSG pour les végétaliens sans gluten.</div>' : ''}
-      <div style="display:flex;flex-wrap:wrap;gap:1.5mm 2mm;align-items:center">
-        <b>Allergènes standard</b>${aS.length ? aS.map(a => `<span class="pastille">${h(a)}</span>`).join('') : '<span>aucun</span>'}
-        <b style="margin-left:4mm">Version VSG</b>${aG.length ? aG.map(a => `<span class="pastille">${h(a)}</span>`).join('') : '<span>aucun</span>'}
-      </div>
-      <table class="tb">
-        <thead><tr><th scope="col" style="width:46%">Ingrédient</th><th scope="col" class="nb" style="width:18%">Par personne</th>
-          <th scope="col" class="nb" style="width:18%">Standard (${nStd == null ? '?' : nStd})</th><th scope="col" class="nb" style="width:18%">VSG (${nVsg == null ? '?' : nVsg})</th></tr></thead>
+${oeufs}
+      <table class="tb" style="font-size:12pt">
+        <thead><tr><th scope="col" style="width:46%;font-size:10pt">Ingrédient</th><th scope="col" class="nb" style="width:18%;font-size:10pt">Par personne</th>
+          <th scope="col" class="nb" style="width:18%;font-size:10pt">Standard (${nStd == null ? '?' : nStd})</th><th scope="col" class="nb" style="width:18%;font-size:10pt">VSG (${nVsg == null ? '?' : nVsg})</th></tr></thead>
         <tbody>${lignes}</tbody>
       </table>
       ${acc.salade !== undefined ? `<div style="border:.5mm solid #2B1D17;border-radius:2mm;padding:2mm 3.5mm"><b>Accompagnement :</b> ${acc.salade == null ? '<span class="inconnu">salades vertes : couverts inconnus</span>' : `<b>${acc.salade}</b> salade${acc.salade > 1 ? 's' : ''} verte${acc.salade > 1 ? 's' : ''}`} <span style="color:#7A6A62">(1 pour 12 personnes)</span></div>` : ''}
@@ -126,8 +125,7 @@
         ${f.phases.map((p, i) => `<span><b>${i + 1}.</b> ${h(p)}</span>`).join('')}
       </div>
       <div style="margin-top:auto;display:flex;flex-direction:column;gap:2.5mm">
-        ${acc.oeufs !== undefined ? `<div style="border:.6mm solid #7E3424;background:#FDF3DC;border-radius:2mm;padding:2mm 3.5mm"><b style="color:#7E3424">Pour le petit-déjeuner de demain :</b> ${acc.oeufs == null ? '<span class="inconnu">œufs durs : végétariens inconnus</span>' : `<b>${acc.oeufs}</b> œufs durs`} <span style="color:#7A6A62">(0,7 par végétarien) · à garder au frigo</span></div>` : ''}
-        <div style="border:.5mm solid #2B1D17;border-radius:2mm;padding:2mm 3.5mm;min-height:32mm;display:flex;flex-direction:column;gap:5mm;background:repeating-linear-gradient(#fff 0 6.5mm,#CFC3B8 6.5mm 6.8mm)"><b style="background:#fff;align-self:flex-start;padding-right:2mm">Retour cuisinier :</b></div>
+        <div style="border:.5mm solid #2B1D17;border-radius:2mm;padding:2mm 3.5mm;min-height:26mm;display:flex;flex-direction:column;gap:5mm;background:repeating-linear-gradient(#fff 0 6.5mm,#CFC3B8 6.5mm 6.8mm)"><b style="background:#fff;align-self:flex-start;padding-right:2mm">Retour cuisinier :</b></div>
         ${hygiene ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 4mm;border-top:.6mm solid #2B1D17;padding-top:2mm">
           <span>Plat témoin ☐</span><span>T° à cœur : ___ °C</span><span>Sortie four : ___ h ___</span><span>Refroid. : ______</span><span>Initiales : ____</span></div>` : ''}
       </div>
@@ -151,27 +149,51 @@
     </article>`;
   }
 
+  /* Tableau des allergènes, sur le modèle du fichier semaine : une ligne par plat, groupées par jour,
+     croix si l'allergène est présent (version standard ou VSG), vinaigrette en fin de tableau. */
+  const VINAIGRETTE = ['Moutarde', 'Sulfites'];
   function pagesAllergenes(sem, P) {
     const h = P.h, A = P.D.allergenes || [];
-    const lignes = fichesSemaine(sem, P);
-    const PAR_PAGE = 16, pages = [];
-    for (let k = 0; k < Math.max(1, lignes.length); k += PAR_PAGE) pages.push(lignes.slice(k, k + PAR_PAGE));
-    return pages.map((bloc, n) => `<article class="feuille paysage" aria-label="Tableau des allergènes">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1mm solid #2B1D17;padding-bottom:2.5mm">
-        <h1 style="font-size:20pt">Allergènes · semaine ${h(sem.num)}</h1>
-        <span style="font-size:8.5pt;text-align:right"><b>S</b> = présent dans la version standard · <b>V</b> = présent dans la version VSG${pages.length > 1 ? ` · page ${n + 1}/${pages.length}` : ''}</span>
+    const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+    const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const dateLongue = i => { const d = new Date(sem.debut + 'T12:00:00'); d.setDate(d.getDate() + i); return JOURS[d.getDay()].toLowerCase() + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; };
+    const nomJour = i => { const d = new Date(sem.debut + 'T12:00:00'); d.setDate(d.getDate() + i); return JOURS[d.getDay()]; };
+    const lignes = [];
+    for (let i = 0; i < 7; i++) {
+      const plats = [];
+      ['midi', 'soir'].forEach(m => (sem.menu[m][i] || []).forEach(n => { if (n) plats.push(n); }));
+      plats.forEach((nom, k) => {
+        const f = P.fiche(nom);
+        const pres = f ? new Set(allergenesDe(f, 'S').concat(allergenesDe(f, 'G'))) : null;
+        lignes.push({ jour: k === 0 ? nomJour(i) : '', premier: k === 0, nom, pres, nonValide: f && !f.valide });
+      });
+    }
+    lignes.push({ jour: '', premier: true, nom: 'Vinaigrette', pres: new Set(VINAIGRETTE) });
+    const fin = new Date(sem.debut + 'T12:00:00'); fin.setDate(fin.getDate() + 6);
+    const PAR_PAGE = 30, pages = [];
+    for (let k = 0; k < lignes.length; k += PAR_PAGE) pages.push(lignes.slice(k, k + PAR_PAGE));
+    return pages.map((bloc, n) => `<article class="feuille paysage" aria-label="Tableau des allergènes" style="padding:8mm 10mm;gap:2mm">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:.6mm">
+        <h1 style="font-size:15pt;line-height:1.15">Tableau* d'information sur la présence d'allergènes (INCO)<br><span style="font-size:12pt">à destination des personnes ayant des allergies ou des intolérances alimentaires</span></h1>
+        <span style="font-size:9pt;font-style:italic">Selon le Règlement UE N°1169/2011</span>
+        <span style="font-size:11pt;font-weight:700">Menus du ${h(dateLongue(0))} au ${h(dateLongue(6))} ${fin.getFullYear()}${pages.length > 1 ? ` · page ${n + 1}/${pages.length}` : ''}</span>
       </div>
-      <table class="tb" style="table-layout:fixed;font-size:9pt">
-        <thead><tr><th style="width:32mm;vertical-align:bottom">Service</th><th style="width:46mm;vertical-align:bottom">Recette</th>${A.map(a => `<th style="font-size:6.8pt;line-height:1.15;text-align:center;padding:1mm 0;vertical-align:bottom;text-transform:none;letter-spacing:0">${h(a)}</th>`).join('')}</tr></thead>
-        <tbody>${bloc.length ? bloc.map(x => {
-          const f = P.fiche(x.nom);
-          const s = f ? allergenesDe(f, 'S') : [], v = f ? allergenesDe(f, 'G') : [];
-          return `<tr><td style="font-size:8.5pt">${h(x.service)}</td><th scope="row">${h(x.nom)}${f && !f.valide ? ' <span class="inconnu">(à vérifier)</span>' : ''}${!f ? ' <span class="inconnu">(fiche absente)</span>' : ''}</th>${A.map(a => {
-            const t = (s.includes(a) ? 'S' : '') + (v.includes(a) ? (s.includes(a) ? ' ' : '') + 'V' : '');
-            return `<td style="text-align:center;font-weight:700;padding:1mm 0;${t ? 'background:#FDF3DC' : ''}">${t}</td>`;
-          }).join('')}</tr>`;
-        }).join('') : `<tr><td colspan="${A.length + 2}" class="inconnu">Menu vide.</td></tr>`}</tbody>
+      <table style="border-collapse:collapse;width:100%;table-layout:fixed;font-size:8pt">
+        <thead>
+          <tr><th rowspan="2" style="width:20mm;border:.3mm solid #2B1D17"></th><th rowspan="2" style="width:72mm;border:.3mm solid #2B1D17;text-align:left;padding:1mm 2mm;vertical-align:bottom">Produits et Plats du menu du jour</th>
+            <th colspan="${A.length}" style="border:.3mm solid #2B1D17;padding:1mm;background:#9F4431;color:#fff">Liste des 14 allergènes à déclaration obligatoire</th></tr>
+          <tr>${A.map(a => `<th style="border:.3mm solid #2B1D17;font-size:6.4pt;line-height:1.1;padding:1mm .3mm;text-align:center;overflow-wrap:anywhere;vertical-align:middle;background:#F7F1E8">${h(a)}</th>`).join('')}</tr>
+        </thead>
+        <tbody>${bloc.map(x => `<tr style="${x.premier ? 'border-top:.6mm solid #2B1D17' : ''}">
+          <th scope="row" style="border-left:.3mm solid #2B1D17;border-right:.3mm solid #2B1D17;text-align:left;padding:.35mm 1.5mm;font-weight:700">${h(x.jour)}</th>
+          <td style="border:.3mm solid #B9A99C;padding:.35mm 2mm;${x.nom === 'Vinaigrette' ? 'font-style:italic;' : ''}">${h(x.nom)}${x.nonValide ? ' <span class="inconnu">(à vérifier)</span>' : ''}${!x.pres ? ' <span class="inconnu">(fiche absente)</span>' : ''}</td>
+          ${A.map(a => `<td style="border:.3mm solid #B9A99C;text-align:center;font-weight:700;font-size:9pt">${x.pres && x.pres.has(a) ? 'X' : ''}</td>`).join('')}
+        </tr>`).join('')}</tbody>
       </table>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:1mm;font-size:7.8pt;line-height:1.25">
+        <span>* Tableau réalisé à partir des matières premières intentionnellement mises en œuvre dans nos recettes. Des allergènes majeurs étant manipulés dans l'établissement, nous ne pouvons pas garantir l'absence de traces dans l'ensemble de nos préparations.</span>
+        <span style="font-weight:700">En cas d'allergie ou d'intolérance avérée à l'un ou l'autre des produits indiqués ci-dessus, n'hésitez pas à vous rapprocher des Responsables de la Restauration pour toute question.</span>
+      </div>
     </article>`);
   }
 
@@ -249,10 +271,11 @@
 
   Popote.ecran('impressions', {
     titre: 'Impressions',
+    nav: 'menu',
     etat: () => ({ cases: { menu: true, allergenes: true, fiches: true, hygiene: true }, mode: 'toutes', jour: 0, choisies: {}, page: 0 }),
     rendu(e, P, param) {
       const sem = P.semaine();
-      if (param === 'apercu') return vueApercu(e, P, pages(e, sem, P), '#/impressions');
+      if (param === 'apercu') return vueApercu(e, P, pages(e, sem, P), '#/menu');
       if (param && param.startsWith('fiche')) {
         const s = param.split('/')[1] || 'lasagnes-aux-epinards';
         const x = fichesSemaine(sem, P).find(f => slug(f.nom) === s)

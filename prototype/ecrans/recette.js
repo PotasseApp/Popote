@@ -68,6 +68,64 @@
     return e.fiches[r.slug];
   }
 
+  /* Référentiel des ingrédients connus (une seule unité par ingrédient, R19) : nom → unité. */
+  function referentiel(e) {
+    const ref = {};
+    Object.values(window.POPOTE_FICHES || {}).forEach(f => f.ing.forEach(l => { if (!ref[l[0]]) ref[l[0]] = l[2]; }));
+    LASAGNES.forEach(l => { if (!ref[l[0]]) ref[l[0]] = l[2]; });
+    Object.assign(ref, e.nouveaux || {});
+    return ref;
+  }
+  /* Forme comparable : sans accents, sans majuscules, sans espaces en trop, sans « s » final. */
+  const norme = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe')
+    .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(m => m.replace(/(s|x)$/, '')).join(' ');
+  function distance(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  /* Ingrédients existants qui ressemblent au nom saisi : même nom écrit autrement, faute de frappe, ou nom contenu dans l'autre. */
+  function proches(nom, ref) {
+    const n = norme(nom); if (!n) return { exact: null, proches: [] };
+    let exact = null; const out = [];
+    Object.keys(ref).forEach(k => {
+      const m = norme(k);
+      if (m === n) { exact = k; return; }
+      const court = Math.min(m.length, n.length);
+      if (distance(m, n) <= (court > 8 ? 2 : 1) || (court >= 4 && (m.startsWith(n + ' ') || n.startsWith(m + ' ')))) out.push(k);
+    });
+    return { exact, proches: out.slice(0, 4) };
+  }
+
+  const UNITES = ['g', 'ml', 'pièce', 'botte', 'gousse', 'cube'];
+  function formAjout(e, P) {
+    const a = e.ajout; if (!a) return '';
+    const h = P.h, ref = referentiel(e), t = proches(a.nom, ref);
+    const uniteFixe = t.exact ? ref[t.exact] : null;
+    const alerte = !t.exact && t.proches.length && a.choix !== 'nouveau' ? `<div role="alert" style="background:#FDE7D3;border:1px solid var(--orange);border-radius:6px;padding:8px 12px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-weight:600;color:#7A3D00">Cet ingrédient existe peut-être déjà :</span>
+        <span style="display:flex;flex-wrap:wrap;gap:6px">${t.proches.map(k => `<button type="button" class="btn" style="padding:5px 10px" data-action="ajoutUtiliser" data-nom="${h(k)}">Utiliser « ${h(k)} » (${h(ref[k])})</button>`).join('')}
+          <button type="button" class="btn" style="padding:5px 10px;border-style:dashed" data-action="ajoutNouveau">Non, c'est un nouvel ingrédient</button></span>
+      </div>` : '';
+    return `<div style="background:var(--fond);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--gris);flex:2 1 200px">Ingrédient
+          <input id="ajout-nom" class="saisie" list="liste-ingredients" value="${h(a.nom)}" data-change="ajoutNom" placeholder="ex. Haricots blancs" style="background:#fff"></label>
+        <datalist id="liste-ingredients">${Object.keys(ref).sort((x, y) => x.localeCompare(y, 'fr')).map(k => `<option value="${h(k)}">`).join('')}</datalist>
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--gris);width:90px">Pour 1 pers.
+          <input id="ajout-q" class="saisie" inputmode="decimal" value="${h(a.q)}" data-change="ajoutQ" style="background:#fff;text-align:right"></label>
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--gris);width:100px">Unité
+          ${uniteFixe ? `<span class="saisie" style="background:#F1E9DF;display:block" title="Une seule unité par ingrédient">${h(uniteFixe)}</span>` : `<select class="saisie" data-change="ajoutU" style="background:#fff">${UNITES.map(u => `<option${u === a.u ? ' selected' : ''}>${u}</option>`).join('')}</select>`}</label>
+        <button type="button" class="btn btn-accent" data-action="ajoutValider">Ajouter</button>
+        <button type="button" class="btn" data-action="ajoutAnnuler">Annuler</button>
+      </div>
+      ${t.exact && t.exact !== a.nom.trim() ? `<span style="font-size:12px;color:var(--gris)">Reconnu : « ${h(t.exact)} »</span>` : ''}
+      ${alerte}
+    </div>`;
+  }
+
   const sel = (id, lib, cle, val, opts) => `<div style="display:flex;flex-direction:column;gap:4px"><label for="${id}" style="font-size:12px;color:var(--gris)">${lib}</label>
     <select id="${id}" class="saisie" data-change="champ" data-cle="${cle}">${opts.map(o => `<option${o === val ? ' selected' : ''}>${o}</option>`).join('')}</select></div>`;
 
@@ -75,7 +133,7 @@
     titre: 'Fiche recette',
     nav: 'recettes',
     formes: [['droite', 'Allergènes à droite'], ['dessous', 'Allergènes en dessous']],
-    etat: () => ({ fiches: {}, courante: '' }),
+    etat: () => ({ fiches: {}, courante: '', ajout: null, nouveaux: {} }),
     rendu(e, P, param) {
       const r = source(P, param);
       e.courante = r.slug;
@@ -138,6 +196,7 @@
               <h2>Ingrédients pour 1 personne</h2>
               <button type="button" class="btn" style="border:0;padding:6px 0;background:none" data-action="ajouter">+ Ajouter un ingrédient</button>
             </div>
+            ${formAjout(e, P)}
             <div class="defile"><table class="t" style="min-width:560px">
               <thead><tr><th scope="col" style="width:40%">Ingrédient</th><th scope="col" class="nb" style="width:16%">Quantité</th><th scope="col" style="width:12%">Unité</th><th scope="col" style="width:32%">Base</th></tr></thead>
               <tbody>${lignes}</tbody></table></div>
@@ -170,7 +229,29 @@
         if ((P.D.allergenes || []).some(a => !f.reponses[a])) { P.message('Réponds d’abord aux 14 allergènes.'); return false; }
         f.statut = 'Validée'; P.message('Recette validée : elle peut entrer dans les menus.');
       },
-      ajouter(e, d, el, ev, P) { P.message('Démo : l’ajout d’un ingrédient ouvre la liste du référentiel.'); return false; }
+      ajouter(e) { e.ajout = { nom: '', q: '', u: 'g', choix: null }; },
+      ajoutNom(e, d, el) { e.ajout.nom = el.value; e.ajout.choix = null; },
+      ajoutQ(e, d, el) { e.ajout.q = el.value; return false; },
+      ajoutU(e, d, el) { e.ajout.u = el.value; },
+      ajoutUtiliser(e, d) { e.ajout.nom = d.nom; e.ajout.choix = 'existant'; },
+      ajoutNouveau(e) { e.ajout.choix = 'nouveau'; },
+      ajoutAnnuler(e) { e.ajout = null; },
+      ajoutValider(e, d, el, ev, P) {
+        const a = e.ajout, ref = referentiel(e);
+        const q = document.getElementById('ajout-q'); if (q) a.q = q.value;
+        if (!a.nom.trim() || !a.q.trim()) { P.message('Indique l’ingrédient et la quantité pour 1 personne.'); return false; }
+        const t = proches(a.nom, ref);
+        const nom = t.exact || a.nom.trim();
+        if (!t.exact && t.proches.length && a.choix !== 'nouveau') { P.message('Choisis d’abord : ingrédient existant ou nouvel ingrédient.'); return false; }
+        const u = ref[nom] || a.u;
+        if (!ref[nom]) { e.nouveaux = Object.assign(e.nouveaux || {}, { [nom]: u }); }
+        const f = e.fiches[e.courante];
+        if (f.lignes.some(l => norme(l[0]) === norme(nom))) { P.message('« ' + nom + ' » est déjà dans la recette.'); return false; }
+        f.lignes.push([nom, a.q.trim(), u, 'Tous']);
+        if (f.statut === 'Validée') f.statut = 'Brouillon';
+        e.ajout = null;
+        P.message('« ' + nom + ' » ajouté' + (ref[nom] ? ' (ingrédient existant, unité ' + u + ').' : ' comme nouvel ingrédient.'));
+      }
     }
   });
 })();

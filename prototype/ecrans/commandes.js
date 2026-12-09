@@ -4,16 +4,57 @@
   const SMS = 'Bonjour Madame Ledru,\npour la livraison du vendredi 18/12 :\n- Epinards 7,1 kg\n- Pommes de terre 10,5 kg\n- Poireaux 6 kg\nMerci ! Prénom — Centre de Méditation Kadampa';
   /* Ingrédients des Besoins rattachés à aucun fournisseur. */
   const SANS = [['Fécule de maïs', '1,2 kg'], ['Tahini', '0,9 kg'], ['Pignons de pin', '0,3 kg'], ['Abricots secs', '0,8 kg']];
-  const CADENCIER = [['Lait de coco 400 ml', 'carton de 12', 4], ['Oignons jaunes', 'filet de 12 kg', 1], ['Carottes vrac', 'colis de 10 kg', 2]];
   const QR = '<svg width="112" height="112" viewBox="0 0 21 21" role="img" aria-label="QR code SMS à scanner" style="background: var(--carte); border: 1px solid var(--trait)"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#2B1D17"/><rect x="3" y="3" width="2" height="2" fill="#2B1D17"/><rect x="14" y="1" width="6" height="6" fill="none" stroke="#2B1D17"/><rect x="16" y="3" width="2" height="2" fill="#2B1D17"/><rect x="1" y="14" width="6" height="6" fill="none" stroke="#2B1D17"/><rect x="3" y="16" width="2" height="2" fill="#2B1D17"/><path d="M9 2h2v2H9zM10 6h2v2h-2zM9 9h3v1H9zM13 9h2v3h-2zM16 10h3v2h-3zM9 12h2v3H9zM12 14h3v2h-3zM16 14h2v4h-2zM10 17h4v2h-4zM18 18h2v2h-2z" fill="#2B1D17"/></svg>';
 
   const chip = (txt, fond, coul) => `<span style="background: ${fond}; color: ${coul}; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap">${txt}</span>`;
   const section = contenu => `<section style="background: var(--carte); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">${contenu}</section>`;
   const entete = (titre, badge) => `<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2>${titre}</h2>${badge}</div>`;
 
+  /* Cadencier Fruits & Légumes Hyper U : même présentation que la feuille du fichier semaine, envoyée en PDF au magasin. */
+  const CAD = () => window.POPOTE_CADENCIER || [];
+  function lignesCadencier(e) {
+    const out = [];
+    CAD().forEach((sec, si) => {
+      out.push({ titre: sec.titre });
+      sec.lignes.forEach((l, li) => { const cle = si + '-' + li; out.push({ cle, des: l[0], cond: l[1], q: e.cadQ[cle] != null ? e.cadQ[cle] : l[2], ing: l[3] }); });
+    });
+    return out;
+  }
+  function pagesCadencier(e, P) {
+    const h = P.h, toutes = lignesCadencier(e), PAR_PAGE = [52, 64], pages = [];
+    let k = 0, n = 0;
+    while (k < toutes.length) { const t = PAR_PAGE[Math.min(n, 1)]; pages.push(toutes.slice(k, k + t)); k += t; n++; }
+    const sem = P.semaine();
+    const livr = new Date(sem.debut + 'T12:00:00'); livr.setDate(livr.getDate() - 1);
+    const dateLivr = livr.toLocaleDateString('fr-FR');
+    const td = 'border:.25mm solid #B9A99C;padding:.45mm 1.5mm';
+    return pages.map((bloc, i) => `<article class="feuille" aria-label="Cadencier Hyper U" style="padding:9mm 12mm;gap:2mm;font-size:8.6pt">
+      ${i === 0 ? `<div style="display:flex;justify-content:space-between;gap:6mm;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:1mm">
+          <b style="font-size:14pt;font-family:var(--titre)">Fiche de Commande</b>
+          <span style="font-size:8pt">(en fonction des saisons certains fruits et légumes ne seront pas disponibles)</span>
+          <span style="margin-top:2mm">À envoyer à l'adresse mail suivante : <b>[adresse du rayon fruits et légumes]</b></span>
+        </div>
+        <div style="display:grid;grid-template-columns:auto auto;gap:.6mm 3mm;border:.4mm solid #2B1D17;padding:2mm 3mm;flex:none">
+          <b style="grid-column:span 2">Centre de Méditation Kadampa</b>
+          <span>Tél. :</span><span>[téléphone]</span>
+          <span>Contact :</span><span>[responsable restauration]</span>
+          <span>N° compte :</span><span>[n° client]</span>
+          <span>Livraison pour le :</span><b>${h(dateLivr)}</b>
+          <span>Heure :</span><b>10h30</b>
+        </div>
+      </div>` : `<span style="font-size:8pt;color:#5A4A41">Fiche de commande Hyper U · suite (page ${i + 1}/${pages.length})</span>`}
+      <table style="border-collapse:collapse;width:100%;table-layout:fixed">
+        <thead><tr><th style="${td};width:52%;text-align:left">Désignation Produits</th><th style="${td};width:26%;text-align:left">Conditionnement</th><th style="${td};width:22%;text-align:right">Quantité</th></tr></thead>
+        <tbody>${bloc.map(l => l.titre ? `<tr><td colspan="3" style="${td};background:#9F4431;color:#fff;font-weight:700;font-size:9.5pt">${h(l.titre)}</td></tr>`
+          : `<tr><td style="${td};${l.q ? 'font-weight:700' : ''}">${h(l.des)}</td><td style="${td}">${h(l.cond)}</td><td style="${td};text-align:right;font-weight:700;${l.q ? 'background:#FDF3DC' : ''}">${h(l.q)}</td></tr>`).join('')}</tbody>
+      </table>
+    </article>`);
+  }
+
   Popote.ecran('commandes', {
     titre: 'Commandes',
-    etat: () => ({ choisi: 'drive', drive: DRIVE.map(d => d[1]), smsCopie: false, gmail: false, ventile: {}, choix: {}, retenir: true, ajoutes: [], nouveau: '' }),
+    etat: () => ({ cadQ: {}, choisi: 'drive', drive: DRIVE.map(d => d[1]), smsCopie: false, gmail: false, ventile: {}, choix: {}, retenir: true, ajoutes: [], nouveau: '' }),
     actions: {
       choisir(e, d) { e.choisi = d.id; },
       ouvrir(e) { e.choisi = 'nouveau'; e.nouveau = ''; },
@@ -30,6 +71,16 @@
       copier(e, d, el, ev, P) {
         try { navigator.clipboard && navigator.clipboard.writeText(SMS); } catch (err) { /* sans presse-papiers */ }
         e.smsCopie = true; P.message('Texte du SMS copié : colle-le dans un SMS à Mme Ledru.');
+      },
+      cadQ(e, d, el) { e.cadQ[d.cle] = el.value.trim(); return false; },
+      cadPDF(e, d, el, ev, P) {
+        const I = Popote.imprimables;
+        if (!I || !I.telechargerPDF) { P.message('Téléchargement indisponible.'); return false; }
+        P.message('Préparation du PDF du cadencier…');
+        I.telechargerPDF(pagesCadencier(e, P).map(html => ({ html })), 'Cadencier Hyper U ' + P.semaine().num.replace('/', '-') + '.pdf')
+          .then(n => P.message('Cadencier téléchargé en PDF (' + n + ' pages) : à joindre au mail du magasin.'))
+          .catch(() => P.message('Le PDF n’a pas pu être créé.'));
+        return false;
       },
       gmail(e, d, el, ev, P) { e.gmail = true; P.message('Démo : le brouillon Gmail serait créé, à relire puis envoyer soi-même.'); },
       fourn(e, d) { e.choix[d.nom] = d.valeur; },
@@ -50,7 +101,7 @@
       const liste = [
         ['drive', 'Drive Hyper U', 'étape 5 · ' + (3 + ajout('Drive Hyper U')) + ' lignes', 'Passée', 'var(--vert)'],
         ['ledru', 'Mme Ledru', 'étape 6 · SMS', e.smsCopie ? 'Copié' : 'À envoyer', e.smsCopie ? 'var(--vert)' : 'var(--orange)'],
-        ['cadencier', 'Cadencier Hyper U', 'étape 7 · ' + (3 + ajout('Cadencier Hyper U')) + ' lignes', e.gmail ? 'Brouillon créé' : 'Brouillon', e.gmail ? 'var(--vert)' : '#4A3A32'],
+        ['cadencier', 'Cadencier Hyper U', 'étape 7 · ' + (lignesCadencier(e).filter(x => x.des && x.q).length + ajout('Cadencier Hyper U')) + ' produits', e.gmail ? 'Brouillon créé' : 'Brouillon', e.gmail ? 'var(--vert)' : '#4A3A32'],
         ['promocash', 'Promocash', (6 + ajout('Promocash')) + ' lignes · à la main', 'À faire', '#4A3A32'],
         ['biocoop', 'Biocoop', (2 + ajout('Biocoop')) + ' lignes', 'À faire', '#4A3A32'],
         ...e.ajoutes.map(f => [f.id, f.nom, (ajout(f.nom)) + ' ligne(s)', 'Nouveau', '#4A3A32']),
@@ -79,12 +130,19 @@
             <div style="flex: 0 0 120px; display: flex; flex-direction: column; align-items: center; gap: 6px">${QR}<span style="font-size: 12px; color: var(--gris); text-align: center">Scanner pour ouvrir le SMS</span></div>
           </div>
           <div class="actions"><button type="button" class="btn btn-sombre" data-action="copier">Copier le texte</button><span style="font-size: 12px; color: var(--gris)">2 SMS (caractères simples)</span></div>`),
-        cadencier: () => section(entete('7 · Cadencier Hyper U', e.gmail ? chip('Brouillon créé · à envoyer', 'var(--vert-fond)', 'var(--vert)') : neutre('Brouillon à préparer')) + `
-          <table class="t">
-            <thead><tr><th scope="col" style="width: 50%">Désignation</th><th scope="col" style="width: 30%">Conditionnement</th><th scope="col" class="nb" style="width: 20%">Qté</th></tr></thead>
-            <tbody>${CADENCIER.map(c => `<tr><th scope="row" style="font-weight: 500">${h(c[0])}</th><td>${h(c[1])}</td><td class="nb" style="font-weight: 700">${c[2]}</td></tr>`).join('')}</tbody>
-          </table>
-          <div class="actions"><button type="button" class="btn btn-sombre" data-action="gmail">Créer le brouillon Gmail</button><button type="button" class="btn" data-action="pdf" data-quoi="bon du cadencier">Voir le bon PDF</button></div>`),
+        cadencier: () => {
+          const l = lignesCadencier(e), rempli = l.filter(x => x.des && x.q);
+          return section(entete('7 · Cadencier Hyper U', e.gmail ? chip('Brouillon créé · à envoyer', 'var(--vert-fond)', 'var(--vert)') : neutre(rempli.length + ' produits'))
+          + `<span style="font-size:13px;color:var(--gris)">Fiche de commande fruits et légumes, comme dans le fichier semaine. Les quantités viennent de la liste de courses ; tu peux les corriger avant d'envoyer le PDF.</span>
+          <div style="max-height: 460px; overflow: auto; border: 1px solid var(--trait); border-radius: 6px">
+            <table class="t" style="margin: 0">
+              <thead style="position: sticky; top: 0; background: var(--carte); z-index: 1"><tr><th scope="col" style="width: 44%">Désignation produits</th><th scope="col" style="width: 22%">Conditionnement</th><th scope="col" class="nb" style="width: 16%">Quantité</th><th scope="col" style="width: 18%">Ingrédient</th></tr></thead>
+              <tbody>${l.map(x => x.titre ? `<tr><th colspan="4" scope="rowgroup" style="background: var(--terre); color: #fff; font-weight: 700">${h(x.titre)}</th></tr>`
+                : `<tr><th scope="row" style="font-weight: ${x.q ? 700 : 500}">${h(x.des)}</th><td>${h(x.cond)}</td><td class="nb"><input aria-label="Quantité ${h(x.des)}" value="${h(x.q)}" data-change="cadQ" data-cle="${x.cle}" style="width: 84px; padding: 4px 6px; border: 1px solid #D9CBBE; border-radius: 6px; text-align: right; ${x.q ? 'background: var(--safran-pale); font-weight: 700' : 'background: #fff'}"></td><td class="muet" style="font-size: 12px">${h(x.ing)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <div class="actions"><button type="button" class="btn btn-accent" data-action="cadPDF">Télécharger le PDF</button><button type="button" class="btn btn-sombre" data-action="gmail">Créer le brouillon Gmail</button></div>`);
+        },
         promocash: () => simple('Promocash', (6 + ajout('Promocash')) + ' lignes · bon PDF · commande à la main'),
         biocoop: () => simple('Biocoop', (2 + ajout('Biocoop')) + ' lignes · bon PDF'),
         sans: () => section(entete('Sans fournisseur', restants.length ? chip(restants.length + ' à ventiler', '#FDE7D3', 'var(--orange)') : chip('Tout est ventilé', 'var(--vert-fond)', 'var(--vert)')) + (restants.length ? `

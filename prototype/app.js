@@ -182,7 +182,7 @@
 
   /* Menu latéral : liens de la semaine, puis deux menus dépliants. La page Semaines s'ouvre par le logo. */
   const MENU = [
-    ['', [['menu', 'Menu'], ['repas', 'Repas et chefs'], ['besoins', 'Besoins'], ['commandes', 'Commandes'], ['impressions', 'Impressions']]],
+    ['', [['menu', 'Menu'], ['repas', 'Repas et chefs'], ['besoins', 'Besoins'], ['commandes', 'Commandes']]],
     ['Bibliothèque', [['recettes', 'Recettes'], ['ingredients', 'Ingrédients'], ['menus-types', 'Menus types']]],
     ['Système', [['sante', 'Santé du système'], ['maintenance', 'Maintenance / Dev']]]
   ];
@@ -212,7 +212,7 @@
       </div>
       <div class="liens">
         ${groupes}
-        <div class="pied">Connecté : responsable restauration</div>
+        <div class="pied" title="Utilisateur connecté"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Utilisateur"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>responsable restauration</div>
       </div>`;
   }
 

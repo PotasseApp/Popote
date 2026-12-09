@@ -1,5 +1,22 @@
 # Journal des changements
 
+## 2026-12-09 (fin de matinée, 3) — Cadencier, allergènes et fiche repris du fichier semaine
+
+- **Cadencier Hyper U (fruits et légumes)** repris tel quel du fichier semaine : 80 légumes et
+  21 fruits avec leur conditionnement, quantités modifiables, PDF « Fiche de commande » à envoyer au
+  magasin. Coordonnées (téléphone, n° client, responsable, adresse du rayon) en emplacements à
+  remplir : jamais dans ce dépôt public.
+- **Tableau des allergènes** sur le modèle du fichier : titre INCO, règlement UE 1169/2011, plats
+  groupés par jour, croix, ligne Vinaigrette, mentions de bas de page ; une page A4 paysage.
+- **Fiche cuisine** : allergènes sous le nom du plat ; cadre couverts compact (nombre en grand) ;
+  œufs du petit-déjeuner sous l'en-tête ; tableau des ingrédients plus gros ; plus de ligne
+  « semaine · validée · imprimée le ».
+- **Fiche recette** : « + Ajouter un ingrédient » propose les ingrédients existants et signale les
+  doublons probables (« Haricot blanc » → « Haricots blancs cuits », « tomate concasee » → « Tomates
+  concassées ») ; l'unité d'un ingrédient existant est imposée (R19).
+- **Menu latéral** : lien Impressions retiré (on imprime depuis le Menu) ; icône utilisateur au lieu
+  de « Connecté : » ; le choix de semaine n'est plus tronqué.
+
 ## 2026-12-09 (midi, suite) — Repris du fichier « Semaine 50/26 »
 
 - Fournisseur **Biocoop** à la place de Manjushri (prototype et docs).

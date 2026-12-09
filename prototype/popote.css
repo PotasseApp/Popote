@@ -30,8 +30,8 @@ a{color:var(--terre-fonce)}a:hover{color:var(--terre)}
 .nav .logo{display:block;padding:0 4px 14px;text-decoration:none}
 .nav .logo img{width:160px;height:auto;display:block}
 .nav .choix-semaine{display:flex;align-items:center;gap:10px;padding:14px 4px;margin-bottom:10px;border-top:1px solid #C97C66;border-bottom:1px solid #C97C66}
-.nav .choix-semaine label{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding-left:4px}
-.nav select{flex:1 1 auto;min-width:0;min-height:44px;font-weight:700;font-size:14px;color:var(--encre);background:#fff;border:1px solid #fff;border-radius:6px;padding:10px;cursor:pointer}
+.nav .choix-semaine label{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding-left:2px}
+.nav select{flex:1 1 auto;min-width:88px;min-height:44px;font-weight:700;font-size:14px;color:var(--encre);background:#fff;border:1px solid #fff;border-radius:6px;padding:8px 4px 8px 8px;cursor:pointer}
 .nav .liens{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
 .nav a.lien{display:block;color:var(--creme);text-decoration:none;padding:11px 12px;border-radius:6px;font-size:18px}
 .nav a.lien:hover{background:var(--terre-2);color:#fff}
@@ -40,7 +40,7 @@ a{color:var(--terre-fonce)}a:hover{color:var(--terre)}
 .nav .depliant:hover{background:var(--terre-2)}
 .nav .groupe-liens{display:flex;flex-direction:column;gap:2px}
 .nav .groupe-liens[hidden]{display:none}
-.nav .pied{margin-top:14px;padding:0 2px;font-size:11px;letter-spacing:-.01em;color:var(--petale)}
+.nav .pied{margin-top:14px;padding:0 2px;font-size:11px;letter-spacing:-.01em;color:var(--petale);display:flex;gap:6px;align-items:center}.nav .pied svg{flex:none}
 .burger{display:none}
 
 .bandeau-demo{background:var(--safran-pale);color:var(--terre-fonce);font-size:13px;padding:6px 32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
