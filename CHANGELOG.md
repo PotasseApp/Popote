@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 2026-12-09 (midi, suite) — La marge en % fonctionne
+
+- Repas et chefs : la marge en % est enregistrée avec la semaine ; sous chaque service, « → 59 prévus ».
+- Fiches cuisine, accompagnements (salade, œufs) et menu utilisent les repas **prévus** (KBS + marge,
+  arrondis au-dessus, VSG compris) ; les chiffres KBS saisis restent visibles dans Repas et chefs.
+- « Charger un menu type » : roue dentée vers l'écran Menus types.
+
 ## 2026-12-09 (midi) — Menus types qui fonctionnent
 
 - **Charger un menu type** remplace vraiment le menu de la semaine ; **Enregistrer comme menu type**

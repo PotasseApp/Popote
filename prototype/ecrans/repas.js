@@ -10,19 +10,21 @@
 
   Popote.ecran('repas', {
     titre: 'Repas et chefs',
-    etat: () => ({ chefsOuvert: false, suppMois: false, mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
+    etat: () => ({ chefsOuvert: false, suppMois: false, mois: 0, parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
     rendu(e, P) {
       const h = P.h;
       const sem = P.semaine();
       const jours = P.jours(sem).map((n, i) => ({ nom: n, i }));
 
+      if (!sem.marge) sem.marge = { mode: 'pct', pct: '' };
+      const mg = sem.marge;
       const marge = `
       <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 6px 12px; background: #FBF7F1; border: 1px solid #EDE3D8; border-radius: 8px">
         <span style="font-weight: 600">Marge de sécurité</span>
         <div role="group" aria-label="Type de marge" style="display: flex; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 3px">
-          ${MARGES.map(m => `<button type="button" data-action="marge" data-mode="${m[0]}" aria-pressed="${e.marge === m[0]}" style="background: ${e.marge === m[0] ? 'var(--safran)' : 'transparent'}; color: var(--encre); border: 0; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer">${m[1]}</button>`).join('')}
+          ${MARGES.map(m => `<button type="button" data-action="marge" data-mode="${m[0]}" aria-pressed="${mg.mode === m[0]}" style="background: ${mg.mode === m[0] ? 'var(--safran)' : 'transparent'}; color: var(--encre); border: 0; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer">${m[1]}</button>`).join('')}
         </div>
-        ${e.marge === 'pct' ? `<label style="display: flex; gap: 6px; align-items: center">+ <input inputmode="decimal" placeholder="ex. 5" aria-label="Marge en pourcentage" value="${h(e.pct)}" data-change="champ" data-nom="pct" style="width: 64px; ${champ}"> en %</label>` : ''}
+        ${mg.mode === 'pct' ? `<label style="display: flex; gap: 6px; align-items: center">+ <input inputmode="decimal" placeholder="ex. 5" aria-label="Marge en pourcentage" value="${h(mg.pct)}" data-change="pct" style="width: 64px; ${champ}"> en %</label>` : ''}
       </div>`;
 
       /* Saisie des couverts par service (en attendant la lecture directe dans KBS2). Vide = « inconnu », jamais 0. */
@@ -34,7 +36,7 @@
         return `<div style="display: flex; flex-direction: ${enLigne ? 'row' : 'column'}; flex-wrap: wrap; gap: 4px 8px; align-items: ${enLigne ? 'center' : 'flex-start'}">
           <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-total" inputmode="numeric" aria-label="${h(lib)} : total des repas" value="${h(r.total == null ? '' : r.total)}" placeholder="Total" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="total" style="${saisie}; font-weight: 700">Total</label>
           <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-vsg" inputmode="numeric" aria-label="${h(lib)} : dont VSG" value="${h(r.vsg == null ? '' : r.vsg)}" placeholder="VSG" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="vsg" style="${saisie}">VSG</label>
-          ${c ? '' : '<span style="font-size: 12px"><span class="inconnu">inconnu</span></span>'}
+          ${c ? (P.marge(sem) ? `<span style="font-size: 12px; font-weight: 700; color: var(--terre-fonce)" title="Repas prévus, marge comprise">→ ${c.total} prévus</span>` : '') : '<span style="font-size: 12px"><span class="inconnu">inconnu</span></span>'}
         </div>`;
       };
 
@@ -118,7 +120,13 @@
       </div>` : ''}`;
     },
     actions: {
-      marge(e, d) { e.marge = d.mode; },
+      marge(e, d, el, ev, P) { P.semaine().marge = Object.assign(P.semaine().marge || {}, { mode: d.mode }); P.sauver(); },
+      pct(e, d, el, ev, P) {
+        const v = el.value.replace(',', '.').replace('%', '').trim();
+        if (v !== '' && !(Number(v) >= 0 && Number(v) <= 100)) { P.message('La marge doit être un pourcentage entre 0 et 100.'); return; }
+        P.semaine().marge = { mode: 'pct', pct: v }; P.sauver();
+        if (v) P.message('Marge de ' + v.replace('.', ',') + ' % appliquée : les fiches et les besoins utilisent les repas prévus.');
+      },
       ouvrirChefs(e) { e.chefsOuvert = true; },
       fermerChefs(e) { e.chefsOuvert = false; },
       couverts(e, d, el, ev, P) {

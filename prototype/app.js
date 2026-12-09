@@ -157,11 +157,18 @@
       sauver(); return true;
     },
     /* Couverts d'un service : { total, vsg, std } ou null si inconnu (jamais de zéro silencieux). */
+    /* Marge de sécurité de la semaine, en % (0 = aucune). */
+    marge(s) { const m = (s || P.semaine()).marge; return m && m.mode === 'pct' && Number(m.pct) > 0 ? Number(m.pct) : 0; },
+    /* Couverts PRÉVUS d'un service, marge comprise (arrondi au-dessus) : c'est ce que calculent les fiches et les besoins.
+       brut = chiffres KBS saisis. null si inconnu (jamais de zéro silencieux). */
     couverts(s, moment, i) {
-      const r = ((s || P.semaine()).repas[moment] || [])[i];
+      s = s || P.semaine();
+      const r = (s.repas[moment] || [])[i];
       if (!r || r.total == null || r.total === '') return null;
-      const vsg = r.vsg == null || r.vsg === '' ? null : Number(r.vsg);
-      return { total: Number(r.total), vsg, std: vsg == null ? null : Number(r.total) - vsg };
+      const k = 1 + P.marge(s) / 100, haut = n => Math.ceil(n * k - 1e-9);
+      const tB = Number(r.total), vB = r.vsg == null || r.vsg === '' ? null : Number(r.vsg);
+      const total = haut(tB), vsg = vB == null ? null : haut(vB);
+      return { total, vsg, std: vsg == null ? null : total - vsg, brut: { total: tB, vsg: vB } };
     },
     /* Accompagnements ajoutés automatiquement (R3) :
        salade verte 1 pour 12 couverts (arrondi au-dessus), un service par jour en alternance (vendredi soir, samedi midi…) ;
