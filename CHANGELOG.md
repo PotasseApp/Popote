@@ -1,5 +1,21 @@
 # Journal des changements
 
+## 2026-12-09 (nuit) — Prototype : vraies semaines et vrai aperçu d'impression
+
+- **Créer une semaine** (écran Semaines) : propose les 3 semaines suivant la dernière, copie le menu de la
+  semaine précédente (R14, case à décocher) ; la semaine apparaît partout (sélecteur, menu, repas, impressions).
+  Une semaine créée peut être supprimée. Tout est enregistré dans le navigateur (`localStorage`, clé `popote-demo-v2`).
+- **Menu** branché sur la semaine : cases vides « à choisir », choix parmi les recettes validées du bon type,
+  « Compléter au hasard » et « Valider le menu » fonctionnent (refus si case vide ou recette en brouillon).
+- **Repas et chefs** : saisie des couverts par service (total et VSG) en attendant KBS2 ; case vide = « inconnu ».
+- **Impressions** : menu affiché, tableau des allergènes (S / V) et fiches cuisine calculées
+  (quantité par personne × couverts : lignes T sur tous, S sur total − VSG, G sur les VSG), aperçu A4 page par page
+  (`#/impressions/apercu`) et « Imprimer / Enregistrer en PDF ». Toutes les pages sont en A4 portrait.
+- `prototype/fiches.js` : 34 fiches recettes fictives (ingrédients par personne, base, allergènes, phases) ;
+  les allergènes de la fiche se déduisent des ingrédients.
+- Retirés à la demande : statut des semaines dans le sélecteur, choix « Affichage » des écrans Semaines et
+  Repas, mise à jour automatique des chefs (horaires codés en dur) et alerte de changement de chef.
+
 ## 2026-12-09 — Prototype Popote en ligne
 
 - L'ancien prototype « Safran » est remplacé par le **prototype Popote** (style « Ardoise ») sur

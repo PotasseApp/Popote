@@ -1,79 +1,104 @@
-/* Popote — écran « Semaines » : choix de la semaine travaillée, chiffres clés et cycle. */
+/* Popote — écran « Semaines » : choix de la semaine travaillée, création d'une semaine, chiffres clés et cycle.
+   Les semaines sont enregistrées dans ce navigateur (démo) : en créer une la rend disponible dans tous les écrans. */
 (function () {
   const ETAPES = [['0', 'Nouvelle'], ['1', 'Listes'], ['2b', 'Repas'], ['2c', 'Inventaire'], ['3', 'Besoins'], ['4', 'Courses'], ['8', 'Imprimer']];
   const ETATS = {
     service: ['Semaine en cours', '#E3F1E8', '#2E7D4F'], prepa: ['En préparation', '#FDEBDD', '#A14B12'],
     menu: ['Menu en cours', '#FFF4D6', '#7A5600'], vide: ['Pas commencée', '#EEF0F2', '#4A535C']
   };
-  const K = (lib, val, note, c) => ({ lib, val, note, c: c === 'r' ? '#B42318' : (c === 'o' ? '#A15C00' : '#2E7D4F') });
-  /* Avancement sur les 7 étapes affichées, et chiffres clés de chaque semaine. */
-  const DETAIL = {
-    '50/26': { fait: 7, kpi: [K('Repas prévus', '[N]', 'PDF KBS importé ce matin', 'v'), K('Restes signalés', '3', 'à passer demain', 'o'), K('Chefs', '14 / 14', 'complet', 'v')] },
-    '51/26': { fait: 4, kpi: [K('Repas prévus', '[N]', 'PDF KBS importé il y a 2 h', 'v'), K('Inventaire', '142 / 188', '46 non comptés', 'o'), K('Chefs', '13 / 14', 'lundi soir vide', 'r')] },
-    '52/26': { fait: 2, kpi: [K('Repas prévus', '[N]', 'PDF KBS : 3 jours sur 7', 'o'), K('Menu', '9 / 14', 'services remplis', 'o'), K('Chefs', 'inconnu', 'ROTA de janvier à coller', 'r')] },
-    '01/27': { fait: 0, kpi: [K('Repas prévus', 'inconnu', 'PDF KBS pas encore importé', 'o'), K('Menu', '0 / 14', '', 'o'), K('Chefs', 'inconnu', 'ROTA de janvier à coller', 'o')] }
-  };
-  const A_CREER = ['02/27 · ven. 8 → jeu. 14 janv.', '03/27 · ven. 15 → jeu. 21 janv.', '04/27 · ven. 22 → jeu. 28 janv.'];
+  const VERT = '#2E7D4F', ORANGE = '#A15C00', ROUGE = '#B42318';
+
+  /* Chiffres clés calculés sur la semaine elle-même (14 services : 7 déjeuners + 7 dîners). */
+  function chiffres(s, P) {
+    const services = [];
+    ['midi', 'soir'].forEach(m => { for (let i = 0; i < 7; i++) services.push([m, i]); });
+    const menu = services.filter(([m, i]) => { const x = s.menu[m][i]; return x && x[1]; }).length;
+    const repas = services.filter(([m, i]) => P.couverts(s, m, i)).length;
+    const chefs = services.filter(([m, i]) => s.chefs[m][i]).length;
+    const brouillons = [];
+    services.forEach(([m, i]) => { const x = s.menu[m][i]; if (!x) return; (x[0] === 'Repas complet' ? [x[1]] : x).forEach(n => { const f = n && P.fiche(n); if (f && !f.valide && !brouillons.includes(n)) brouillons.push(n); }); });
+    const k = (lib, n, notes) => ({ lib, val: n + ' / 14', note: n === 14 ? notes[0] : notes[1](14 - n), c: n === 14 ? VERT : (n === 0 ? ROUGE : ORANGE) });
+    return [
+      k('Menu', menu, ['complet', r => r + ' service' + (r > 1 ? 's' : '') + ' à remplir']),
+      k('Repas connus', repas, ['tous les services', r => r + ' service' + (r > 1 ? 's' : '') + ' « inconnu »']),
+      k('Chefs', chefs, ['complet', r => r + ' chef' + (r > 1 ? 's' : '') + ' manquant' + (r > 1 ? 's' : '')]),
+      { lib: 'Recettes en brouillon au menu', val: String(brouillons.length), note: brouillons.length ? brouillons.join(', ') : 'aucune', c: brouillons.length ? ROUGE : VERT }
+    ];
+  }
 
   Popote.ecran('semaine', {
     titre: 'Semaines',
-    formes: [['cartes', 'Cartes de semaines'], ['onglets', 'Onglets compacts']],
-    etat: () => ({ aCreer: A_CREER[0] }),
+    etat: () => ({ aCreer: '', copier: true, supprimer: '' }),
     rendu(e, P) {
       const h = P.h;
       const cur = P.semaine();
-      const forme = P.forme('semaine');
-      const semaines = P.D.semaines.map(s => {
-        const d = DETAIL[s.num] || { fait: 0, kpi: [] };
+      const proposees = P.semainesACreer();
+      if (!proposees.some(x => x.num === e.aCreer)) e.aCreer = proposees[0].num;
+
+      const cartes = `<div class="grille-4">${P.semaines().map(s => {
         const et = ETATS[s.etat] || ETATS.vide;
         const on = s.num === cur.num;
-        return { s, d, et, on, pct: Math.round(d.fait / ETAPES.length * 100) + '%', barre: s.etat === 'service' ? '#2E7D4F' : 'var(--accent)' };
-      });
-      const d = DETAIL[cur.num] || { fait: 0, kpi: [] };
+        const pct = Math.round(Math.min(s.fait, ETAPES.length) / ETAPES.length * 100) + '%';
+        return `
+        <button type="button" data-action="choisir" data-num="${h(s.num)}" aria-pressed="${on}" style="text-align: left; cursor: pointer; background: #fff; border: 2px solid ${on ? 'var(--accent)' : 'transparent'}; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%"><span style="font-family: var(--titre); font-weight: 700; font-size: 20px">${h(s.num)}</span><span style="font-size: 12px; color: #6B747D">${h(s.dates)}</span></div>
+          <span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: ${et[1]}; color: ${et[2]}">${h(et[0])}</span>
+          <div style="height: 6px; width: 100%; border-radius: 3px; background: #E6E8EB; overflow: hidden"><div style="height: 6px; width: ${pct}; background: ${s.etat === 'service' ? VERT : 'var(--accent)'}"></div></div>
+        </button>`;
+      }).join('')}</div>`;
 
-      const cartes = `<div class="grille-4">${semaines.map(x => `
-        <button type="button" data-action="choisir" data-num="${h(x.s.num)}" aria-pressed="${x.on}" style="text-align: left; cursor: pointer; background: #fff; border: 2px solid ${x.on ? 'var(--accent)' : 'transparent'}; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%"><span style="font-family: var(--titre); font-weight: 700; font-size: 20px">${h(x.s.num)}</span><span style="font-size: 12px; color: #6B747D">${h(x.s.dates)}</span></div>
-          <span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: ${x.et[1]}; color: ${x.et[2]}">${h(x.et[0])}</span>
-          <div style="height: 6px; width: 100%; border-radius: 3px; background: #E6E8EB; overflow: hidden"><div style="height: 6px; width: ${x.pct}; background: ${x.barre}"></div></div>
-        </button>`).join('')}</div>`;
-
-      const onglets = `<div role="tablist" aria-label="Semaines" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #C9CED4">${semaines.map(x => `
-        <button type="button" role="tab" aria-selected="${x.on}" data-action="choisir" data-num="${h(x.s.num)}" style="cursor: pointer; background: ${x.on ? '#fff' : 'transparent'}; border: 0; border-bottom: 3px solid ${x.on ? 'var(--accent)' : 'transparent'}; padding: 10px 16px; display: flex; gap: 8px; align-items: baseline"><b>${h(x.s.num)}</b><span style="font-size: 12px; color: #6B747D">${h(x.et[0])}</span></button>`).join('')}</div>`;
-
-      const kpi = `<div class="grille-3">${d.kpi.map(k => `
-        <div class="kpi"><span>${h(k.lib)}</span><b class="${k.val === 'inconnu' ? 'inconnu' : ''}">${h(k.val)}</b><span style="color: ${k.c}">${h(k.note)}</span></div>`).join('')}</div>`;
+      const kpi = `<div class="grille-4">${chiffres(cur, P).map(k => `
+        <div class="kpi"><span>${h(k.lib)}</span><b>${h(k.val)}</b><span style="color: ${k.c}">${h(k.note)}</span></div>`).join('')}</div>`;
 
       const cycle = `<div class="carte" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
         <h2>Cycle de la semaine ${h(cur.num)}</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 12px 6px">${ETAPES.map((n, i) => `
           <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
-            <div style="height: 6px; width: 100%; border-radius: 3px; background: ${i < d.fait ? '#2E7D4F' : (i === d.fait ? 'var(--accent)' : '#E6E8EB')}"></div>
-            <span style="font-family: var(--titre); font-weight: 700; font-size: 15px; color: ${i <= d.fait ? '#1E2329' : '#8A939C'}">${h(n[0])}</span>
+            <div style="height: 6px; width: 100%; border-radius: 3px; background: ${i < cur.fait ? VERT : (i === cur.fait ? 'var(--accent)' : '#E6E8EB')}"></div>
+            <span style="font-family: var(--titre); font-weight: 700; font-size: 15px; color: ${i <= cur.fait ? '#1E2329' : '#8A939C'}">${h(n[0])}</span>
             <span style="font-size: 12px; line-height: 1.3; color: #3C444C">${h(n[1])}</span>
           </div>`).join('')}</div>
+      </div>`;
+
+      const suivantes = `<div class="actions">
+        <a class="btn" href="#/menu">Menu de la ${h(cur.num)}</a>
+        <a class="btn" href="#/repas">Nombre de repas</a>
+        <a class="btn" href="#/impressions">Impressions</a>
+        ${cur.cree ? (e.supprimer === cur.num
+          ? `<span style="color: var(--rouge); font-weight: 600">Supprimer la semaine ${h(cur.num)} et son menu ?</span>
+             <button type="button" class="btn btn-danger" data-action="supprimer" data-num="${h(cur.num)}">Oui, supprimer</button>
+             <button type="button" class="btn" data-action="annulerSuppr">Non</button>`
+          : `<button type="button" class="btn btn-danger" data-action="demanderSuppr" data-num="${h(cur.num)}" style="margin-left: auto">Supprimer cette semaine</button>`) : ''}
       </div>`;
 
       return `
       <div class="tete" style="align-items: center">
         <h1>Semaines</h1>
-        <form data-action="creer" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #C9CED4; border-radius: 8px; padding: 10px 14px">
-          <label for="nouvelle-semaine" style="font-weight: 600">Préparer une autre semaine</label>
-          <select id="nouvelle-semaine" class="saisie" data-change="aCreer">${A_CREER.map(o => `<option${o === e.aCreer ? ' selected' : ''}>${h(o)}</option>`).join('')}</select>
-          <button type="submit" class="btn">Créer</button>
+        <form data-action="creer" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: #fff; border: 1px solid #C9CED4; border-radius: 8px; padding: 10px 14px">
+          <label for="nouvelle-semaine" style="font-weight: 600">Préparer une nouvelle semaine</label>
+          <select id="nouvelle-semaine" class="saisie" data-change="aCreer">${proposees.map(o => `<option value="${h(o.num)}"${o.num === e.aCreer ? ' selected' : ''}>${h(o.num)} · ${h(o.dates)}</option>`).join('')}</select>
+          <label style="display: flex; gap: 6px; align-items: center; font-size: 13px"><input type="checkbox" data-change="copier"${e.copier ? ' checked' : ''}> Copier le menu de la semaine précédente</label>
+          <button type="submit" class="btn btn-accent">Créer</button>
         </form>
       </div>
-      ${forme === 'onglets' ? onglets : cartes}
+      ${cartes}
       ${kpi}
+      ${suivantes}
       ${cycle}`;
     },
     actions: {
-      choisir(e, data, el, ev, P) { P.choisirSemaine(data.num); return false; },
-      aCreer(e, data) { e.aCreer = data.valeur; return false; },
+      choisir(e, data, el, ev, P) { e.supprimer = ''; P.choisirSemaine(data.num); return false; },
+      aCreer(e, data) { e.aCreer = data.valeur; },
+      copier(e, data) { e.copier = data.coche; },
       creer(e, data, el, ev, P) {
-        P.message('Semaine ' + e.aCreer.split(' ·')[0] + ' créée en démo : le menu de la semaine précédente y est copié.');
-        return false;
-      }
+        const o = P.semainesACreer().find(x => x.num === e.aCreer) || P.semainesACreer()[0];
+        const s = P.creerSemaine(o.num, o.debut, e.copier);
+        if (!s) { P.message('La semaine ' + o.num + ' existe déjà.'); return; }
+        P.message('Semaine ' + s.num + ' créée' + (s.etat === 'menu' ? ' : menu de la semaine précédente copié, à vérifier.' : (e.copier ? ' : la semaine précédente n’a pas de menu, menu vide.' : ', menu vide.')));
+      },
+      demanderSuppr(e, data) { e.supprimer = data.num; },
+      annulerSuppr(e) { e.supprimer = ''; },
+      supprimer(e, data, el, ev, P) { P.supprimerSemaine(data.num); e.supprimer = ''; P.message('Semaine ' + data.num + ' supprimée.'); }
     }
   });
 })();

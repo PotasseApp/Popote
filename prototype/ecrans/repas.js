@@ -10,13 +10,11 @@
 
   Popote.ecran('repas', {
     titre: 'Repas et chefs',
-    formes: [['colonnes', 'Jours en colonnes'], ['lignes', 'Jours en lignes']],
-    etat: () => ({ mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), heure1: '', heure2: '', changementVu: false }),
+    etat: () => ({ mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
     rendu(e, P) {
       const h = P.h;
       const sem = P.semaine();
-      const jours = P.D.jours.map((n, i) => ({ nom: n, inconnu: i === 6 }));
-      const forme = P.forme('repas');
+      const jours = P.jours(sem).map((n, i) => ({ nom: n, i }));
 
       const marge = `
       <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 14px; background: #FAFAFB; border: 1px solid #E6E8EB; border-radius: 8px">
@@ -29,51 +27,54 @@
         <span style="flex-basis: 100%; font-size: 12px; color: #6B747D">Ajoutée aux repas importés pour calculer les besoins et les quantités des fiches ; le chiffre KBS reste affiché tel quel.</span>
       </div>`;
 
-      const diner = j => j.inconnu
-        ? { total: '<span class="inconnu">inconnu</span>', detail: 'absent du PDF KBS', fond: '#FDF1E7' }
-        : { total: '[N]', detail: '[N] végé · [N] VSG', fond: 'transparent' };
+      /* Saisie des couverts par service (en attendant la lecture directe dans KBS2). Vide = « inconnu », jamais 0. */
+      const saisie = 'width: 64px; font-size: 15px; padding: 5px 6px; border: 1px solid #C9CED4; border-radius: 6px; text-align: right; background: #fff';
+      const cellule = (m, j, enLigne) => {
+        const r = sem.repas[m][j.i] || {};
+        const c = P.couverts(sem, m, j.i);
+        const lib = (m === 'midi' ? 'Déjeuner' : 'Dîner') + ' du ' + j.nom;
+        return `<div style="display: flex; flex-direction: ${enLigne ? 'row' : 'column'}; flex-wrap: wrap; gap: 4px 8px; align-items: ${enLigne ? 'center' : 'flex-start'}">
+          <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #6B747D"><input id="c-${m}-${j.i}-total" inputmode="numeric" aria-label="${h(lib)} : total des repas" value="${h(r.total == null ? '' : r.total)}" placeholder="total" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="total" style="${saisie}; font-weight: 700">total</label>
+          <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #6B747D"><input id="c-${m}-${j.i}-vsg" inputmode="numeric" aria-label="${h(lib)} : dont VSG" value="${h(r.vsg == null ? '' : r.vsg)}" placeholder="VSG" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="vsg" style="${saisie}">VSG</label>
+          <span style="font-size: 12px; color: #6B747D">${c ? (c.std == null ? '<span class="inconnu">VSG inconnu</span>' : c.std + ' végé · ' + c.vsg + ' VSG') : '<span class="inconnu">inconnu</span>'}</span>
+        </div>`;
+      };
 
       const colonnes = `
       <div class="defile">
-        <div style="display: grid; grid-template-columns: 110px repeat(7, minmax(100px, 1fr)); min-width: 900px; border-top: 1px solid #E6E8EB">
+        <div style="display: grid; grid-template-columns: 110px repeat(7, minmax(110px, 1fr)); min-width: 960px; border-top: 1px solid #E6E8EB">
           <span style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB"></span>
           ${jours.map(j => `<span style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; font-weight: 700">${h(j.nom)}</span>`).join('')}
-          <span style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D">Petit-déj.</span>
-          ${jours.map(() => `<span style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; font-family: var(--titre); font-weight: 700; font-size: 16px">[N]</span>`).join('')}
           <span style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D">Déjeuner</span>
-          ${jours.map(() => `<div style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--titre); font-weight: 700; font-size: 16px">[N]</span><span style="font-size: 12px; color: #6B747D">[N] végé · [N] VSG</span></div>`).join('')}
+          ${jours.map(j => `<div style="padding: 10px 8px; border-bottom: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; background: ${P.couverts(sem, 'midi', j.i) ? 'transparent' : '#FDF1E7'}">${cellule('midi', j)}</div>`).join('')}
           <span style="padding: 10px 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D">Dîner</span>
-          ${jours.map(j => { const d = diner(j); return `<div style="padding: 10px 8px; border-left: 1px solid #E6E8EB; background: ${d.fond}; display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--titre); font-weight: 700; font-size: 16px">${d.total}</span><span style="font-size: 12px; color: #6B747D">${d.detail}</span></div>`; }).join('')}
+          ${jours.map(j => `<div style="padding: 10px 8px; border-left: 1px solid #E6E8EB; background: ${P.couverts(sem, 'soir', j.i) ? 'transparent' : '#FDF1E7'}">${cellule('soir', j)}</div>`).join('')}
         </div>
       </div>`;
 
       const lignes = `
       <div style="display: flex; flex-direction: column">
-        <div style="display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 10px; padding: 8px 0; border-bottom: 1px solid #E6E8EB; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D"><span>Jour</span><span>Petit-déj.</span><span>Déjeuner</span><span>Dîner</span></div>
-        ${jours.map(j => { const d = diner(j); return `
-        <div style="display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px 0; border-bottom: 1px solid #E6E8EB; align-items: baseline">
-          <span style="font-weight: 700">${h(j.nom)}</span>
-          <span style="font-family: var(--titre); font-weight: 700">[N]</span>
-          <span><b style="font-family: var(--titre)">[N]</b> <span style="font-size: 12px; color: #6B747D">[N] végé · [N] VSG</span></span>
-          <span><b style="font-family: var(--titre)">${d.total}</b> <span style="font-size: 12px; color: #6B747D">${d.detail}</span></span>
-        </div>`; }).join('')}
+        <div style="display: grid; grid-template-columns: 110px repeat(2, minmax(0, 1fr)); gap: 10px; padding: 8px 0; border-bottom: 1px solid #E6E8EB; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D"><span>Jour</span><span>Déjeuner</span><span>Dîner</span></div>
+        ${jours.map(j => `
+        <div style="display: grid; grid-template-columns: 110px repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 0; border-bottom: 1px solid #E6E8EB; align-items: center">
+          <span style="font-weight: 700">${h(j.nom)}</span>${cellule('midi', j, true)}${cellule('soir', j, true)}
+        </div>`).join('')}
       </div>`;
 
       const m = MOIS[e.mois];
       const lien = e.liens[e.mois];
-      const chefs = P.D.jours.map((j, i) => {
+      const chefs = P.jours(sem).map((j, i) => {
         const f = v => v ? `<span style="color: #1E2329">${h(v)}</span>` : '<span style="color: #B42318; font-weight: 700">chef manquant</span>';
         return `<div style="border: 1px solid #E6E8EB; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px">
           <span style="font-weight: 700">${h(j)}</span>
-          <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #6B747D">Déjeuner</span>${f(P.D.chefs.midi[i])}</div>
-          <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #6B747D">Dîner</span>${f(P.D.chefs.soir[i])}</div>
+          <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #6B747D">Déjeuner</span>${f(sem.chefs.midi[i])}</div>
+          <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #6B747D">Dîner</span>${f(sem.chefs.soir[i])}</div>
         </div>`;
       }).join('');
 
       return `
       <div class="tete" style="align-items: center">
         <div style="display: flex; flex-direction: column">
-          <span class="sur-titre">Semaine ${h(sem.num)} · ${h(sem.dates || '')} · étape 2b</span>
           <h1>Repas et chefs</h1>
         </div>
         <div class="actions">
@@ -85,10 +86,10 @@
       <section class="carte" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px">
           <h2>Nombre de repas</h2>
-          <span style="font-size: 12px; color: #6B747D">VSG = végétalien sans gluten · végétariens = total − VSG · petit-déjeuner : total seul</span>
+          <span style="font-size: 12px; color: #6B747D">VSG = végétalien sans gluten · végétariens = total − VSG · saisie manuelle en attendant la lecture KBS2 · case vide = « inconnu »</span>
         </div>
         ${marge}
-        ${forme === 'lignes' ? lignes : colonnes}
+        ${colonnes}
       </section>
 
       <section class="carte" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
@@ -104,27 +105,22 @@
               <button type="submit" class="btn btn-sombre">${lien ? 'Relire' : 'Lire'}</button>
             </div>
           </form>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; background: #F4F5F6; border-radius: 8px; padding: 12px 14px">
-            <span style="display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Mise à jour automatique des chefs : 2 fois par jour</span>
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px">à <input type="time" value="${h(e.heure1)}" aria-label="Première relecture" data-change="champ" data-nom="heure1" style="width: 110px; padding: 6px 8px; border: 1px solid #C9CED4; border-radius: 6px; background: #fff"></label>
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px">et <input type="time" value="${h(e.heure2)}" aria-label="Seconde relecture" data-change="champ" data-nom="heure2" style="width: 110px; padding: 6px 8px; border: 1px solid #C9CED4; border-radius: 6px; background: #fff"></label>
-            <span style="font-size: 13px; color: #6B747D">Dernière lecture : [date heure] · prochaine : ${e.heure1 ? h(e.heure1) : '[heure]'}</span>
-            <button type="button" class="btn" data-action="relire" style="margin-left: auto; padding: 8px 12px">Mettre à jour maintenant</button>
-          </div>
-          ${e.changementVu ? '' : `
-          <div style="background: #FDF1E7; color: #7A3E0B; border-radius: 8px; padding: 10px 14px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: flex-start">
-            <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px">
-              <b>1 changement à la dernière lecture</b>
-              <span>Mar. 22, dîner : Prénom → Prénom. La fiche de ce service est déjà imprimée : la réimprimer ou corriger le nom à la main.</span>
-            </div>
-            <button type="button" class="btn" data-action="vu" style="padding: 6px 10px; font-size: 13px">C'est noté</button>
-          </div>`}
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">${chefs}</div>
       </section>`;
     },
     actions: {
       marge(e, d) { e.marge = d.mode; },
+      couverts(e, d, el, ev, P) {
+        const sem = P.semaine();
+        const v = String(d.valeur).trim();
+        const n = v === '' ? null : Math.max(0, Math.round(Number(v.replace(',', '.'))));
+        if (v !== '' && Number.isNaN(n)) { P.message('Saisis un nombre entier.'); return; }
+        const r = Object.assign({ total: null, vsg: null }, sem.repas[d.m][+d.i] || {});
+        r[d.k] = n;
+        if (r.total != null && r.vsg != null && r.vsg > r.total) { P.message('Le nombre de VSG dépasse le total.'); return; }
+        sem.repas[d.m][+d.i] = r.total == null && r.vsg == null ? null : r;
+      },
       champ(e, d) { e[d.nom] = d.valeur; },
       mois(e, d) { e.mois = Number(d.i); },
       lien(e, d) { e.liens[e.mois] = d.valeur.trim(); },
@@ -133,8 +129,6 @@
         if (champ) e.liens[e.mois] = champ.value.trim();
         P.message(e.liens[e.mois] ? 'Démo : ROTA de ' + MOIS[e.mois][1] + ' relue, chefs mis à jour.' : 'Colle d’abord le lien de la ROTA.');
       },
-      relire(e, d, el, ev, P) { P.message('Démo : ROTA relue, aucun nouveau changement.'); return false; },
-      vu(e) { e.changementVu = true; },
       importer(e, d, el, ev, P) { P.message('Démo : import du PDF KBS — le chiffre importé reste affiché tel quel.'); return false; }
     }
   });

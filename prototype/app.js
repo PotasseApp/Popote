@@ -22,16 +22,55 @@
  */
 (function () {
   'use strict';
-  const CLE = 'popote-demo-v1';
+  const CLE = 'popote-demo-v2';
   const ecrans = {};
   let etat = null;
 
+  /* ---------- semaines (vendredi → jeudi) ---------- */
+  const JC = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];
+  const JL = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const jourN = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d; };
+  const isoDe = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const vide7 = v => Array.from({ length: 7 }, () => (typeof v === 'function' ? v() : v));
+  const copie = o => JSON.parse(JSON.stringify(o));
+
+  function datesTexte(debut) {
+    const a = jourN(debut, 0), b = jourN(debut, 6);
+    return a.getMonth() === b.getMonth() ? `${a.getDate()} → ${b.getDate()} ${MC[b.getMonth()]}` : `${a.getDate()} ${MC[a.getMonth()]} → ${b.getDate()} ${MC[b.getMonth()]}`;
+  }
+  function nouvelleSemaine(num, debut) {
+    return { num, debut, cree: false, etat: 'vide', fait: 0, themes: vide7(''), menu: { midi: vide7(null), soir: vide7(null) },
+      chefs: { midi: vide7(''), soir: vide7('') }, repas: { midi: vide7(null), soir: vide7(null) } };
+  }
+  /* Nombres de repas fictifs, stables d'une ouverture à l'autre. */
+  function repasFictifs(graine, nbJours) {
+    return ['midi', 'soir'].reduce((o, m, k) => {
+      o[m] = vide7(null).map((x, i) => i < nbJours ? { total: 42 + ((graine + i * 7 + k * 5) % 17), vsg: 5 + ((graine + i + k) % 3) } : null);
+      return o;
+    }, {});
+  }
+  function semainesInitiales() {
+    const D = window.POPOTE_DONNEES || {};
+    const menu = D.menu || { midi: vide7(null), soir: vide7(null) };
+    const decale = (t, n) => t.slice(n).concat(t.slice(0, n));
+    const s50 = nouvelleSemaine('50/26', '2026-12-11'), s51 = nouvelleSemaine('51/26', '2026-12-18'),
+      s52 = nouvelleSemaine('52/26', '2026-12-25'), s01 = nouvelleSemaine('01/27', '2027-01-01');
+    Object.assign(s50, { etat: 'service', fait: 7, menu: { midi: decale(copie(menu.midi), 3), soir: decale(copie(menu.soir), 3) },
+      chefs: { midi: vide7('Prénom'), soir: vide7('Prénom') }, repas: repasFictifs(3, 7) });
+    Object.assign(s51, { etat: 'prepa', fait: 4, themes: copie(D.themes || vide7('')), menu: copie(menu), chefs: copie(D.chefs || s51.chefs), repas: repasFictifs(8, 7) });
+    s51.repas.soir[6] = null; /* jeudi soir absent du PDF KBS : « inconnu » */
+    Object.assign(s52, { etat: 'menu', fait: 2, menu: { midi: copie(menu.midi), soir: copie(menu.soir).map((x, i) => i < 2 ? x : null) }, repas: repasFictifs(5, 3) });
+    return [s50, s51, s52, s01];
+  }
+
   function etatInitial() {
-    return { semaine: (window.POPOTE_DONNEES || {}).semaineParDefaut || '51/26', formes: {}, ecrans: {} };
+    return { semaine: (window.POPOTE_DONNEES || {}).semaineParDefaut || '51/26', semaines: semainesInitiales(), formes: {}, ecrans: {} };
   }
   function charger() {
     try { const t = localStorage.getItem(CLE); etat = t ? JSON.parse(t) : etatInitial(); }
     catch (e) { etat = etatInitial(); }
+    if (!Array.isArray(etat.semaines) || !etat.semaines.length) etat.semaines = semainesInitiales();
   }
   function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* navigation privée */ } }
 
@@ -43,8 +82,56 @@
       if (v == null || v === '' || Number.isNaN(v)) return '<span class="inconnu">inconnu</span>';
       return Number(v).toLocaleString('fr-FR', { maximumFractionDigits: dec == null ? 2 : dec });
     },
-    semaine() { return (P.D.semaines || []).find(s => s.num === etat.semaine) || (P.D.semaines || [])[0] || { num: etat.semaine }; },
+    /* Semaines enregistrées (dans ce navigateur), de la plus ancienne à la plus récente. */
+    semaines() {
+      return etat.semaines.slice().sort((a, b) => a.debut.localeCompare(b.debut))
+        .map(s => Object.assign(s, { dates: datesTexte(s.debut) }));
+    },
+    semaine() { const l = P.semaines(); return l.find(s => s.num === etat.semaine) || l[l.length - 1]; },
     choisirSemaine(num) { etat.semaine = num; sauver(); rendre(); },
+    jours(s) { return vide7(0).map((x, i) => { const d = jourN((s || P.semaine()).debut, i); return JC[d.getDay()] + ' ' + d.getDate(); }); },
+    joursLongs(s) { return vide7(0).map((x, i) => { const d = jourN((s || P.semaine()).debut, i); return JL[d.getDay()] + ' ' + d.getDate() + ' ' + MC[d.getMonth()]; }); },
+    /* Les 3 semaines suivant la dernière, pas encore créées. */
+    semainesACreer() {
+      const l = P.semaines(), der = l[l.length - 1], out = [];
+      let num = der.num, debut = der.debut;
+      for (let k = 0; k < 3; k++) {
+        const d = jourN(debut, 7), dAvant = jourN(debut, 0);
+        const n = d.getFullYear() !== dAvant.getFullYear() ? 1 : parseInt(num, 10) + 1;
+        num = String(n).padStart(2, '0') + '/' + String(d.getFullYear()).slice(2); debut = isoDe(d);
+        out.push({ num, debut, dates: datesTexte(debut) });
+      }
+      return out;
+    },
+    /* Crée la semaine ; copie le menu de la semaine précédente (R14) si demandé. Rien n'arrive « validé ». */
+    creerSemaine(num, debut, copierMenu) {
+      if (etat.semaines.some(s => s.num === num)) return null;
+      const s = nouvelleSemaine(num, debut);
+      s.cree = true; s.fait = 1;
+      const prec = P.semaines().filter(x => x.debut < debut).pop();
+      if (copierMenu && prec) { s.menu = copie(prec.menu); s.themes = vide7(''); }
+      s.etat = s.menu.midi.concat(s.menu.soir).some(Boolean) ? 'menu' : 'vide';
+      etat.semaines.push(s); etat.semaine = num; sauver();
+      return s;
+    },
+    supprimerSemaine(num) {
+      etat.semaines = etat.semaines.filter(s => s.num !== num);
+      if (etat.semaine === num) etat.semaine = P.semaines().slice(-1)[0].num;
+      sauver();
+    },
+    /* Couverts d'un service : { total, vsg, std } ou null si inconnu (jamais de zéro silencieux). */
+    couverts(s, moment, i) {
+      const r = ((s || P.semaine()).repas[moment] || [])[i];
+      if (!r || r.total == null || r.total === '') return null;
+      const vsg = r.vsg == null || r.vsg === '' ? null : Number(r.vsg);
+      return { total: Number(r.total), vsg, std: vsg == null ? null : Number(r.total) - vsg };
+    },
+    fiche(nom) { return (window.POPOTE_FICHES || {})[nom] || null; },
+    /* Recettes validées pour un rôle (Entrée / Plat / Repas complet). */
+    recettesValidees(role) {
+      const F = window.POPOTE_FICHES || {};
+      return Object.keys(F).filter(n => F[n].valide && (!role || F[n].type === role || (role === 'Repas complet' && F[n].type === 'Plat'))).sort((a, b) => a.localeCompare(b, 'fr'));
+    },
     forme(id) {
       const def = ecrans[id]; if (!def || !def.formes) return null;
       return etat.formes[id] || def.formes[0][0];
@@ -79,7 +166,8 @@
 
   function rendreNav(actif) {
     const nav = document.getElementById('nav');
-    const sem = (P.D.semaines || []).map(s => `<option value="${P.h(s.num)}"${s.num === etat.semaine ? ' selected' : ''}>${P.h(s.num)} · ${P.h(s.etiquette)}</option>`).join('');
+    const cur = P.semaine().num;
+    const sem = P.semaines().map(s => `<option value="${P.h(s.num)}"${s.num === cur ? ' selected' : ''}>${P.h(s.num)}</option>`).join('');
     nav.innerHTML = `
       <a class="logo" href="#/semaine">${LOGO}<span><b>Popote</b><small>Cuisine de Segrais</small></span></a>
       <button type="button" class="burger" data-global="burger" aria-expanded="${nav.classList.contains('ouvert')}">Menu</button>
@@ -115,7 +203,9 @@
     let html;
     try { html = def.rendu(P.etatEcran(id), P, param); }
     catch (err) { console.error(err); html = `<div class="carte"><h1>Écran indisponible</h1><p class="muet">${P.h(err.message)}</p></div>`; }
+    const actif = document.activeElement && main.contains(document.activeElement) ? document.activeElement.id : '';
     main.innerHTML = html;
+    if (actif && dernierId === id) { const el = document.getElementById(actif); if (el) el.focus({ preventScroll: true }); }
     document.title = (def.titre || 'Popote') + ' — Popote';
     if (dernierId !== id) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); dernierId = id; }
   }

@@ -1,150 +1,249 @@
-/* Popote — Impressions (étape 8) et fiche cuisine A4 imprimable (#/impressions/fiche).
-   Données de démonstration, fictives. */
+/* Popote — Impressions (étape 8).
+ *   #/impressions              choix de ce qu'on imprime + vignette de la page
+ *   #/impressions/apercu       toutes les pages en A4, prêtes pour « Imprimer / Enregistrer en PDF »
+ *   #/impressions/fiche/<slug> une seule fiche (depuis la fiche recette)
+ * Les quantités se calculent sur la semaine travaillée : quantité par personne × couverts du service
+ * (lignes T sur tous, S sur les végétariens = total − VSG, G sur les VSG). Couverts absents = « inconnu ».
+ */
 (function () {
   'use strict';
-  const JOURS_LONGS = ['Vendredi 18 déc.', 'Samedi 19 déc.', 'Dimanche 20 déc.', 'Lundi 21 déc.', 'Mardi 22 déc.', 'Mercredi 23 déc.', 'Jeudi 24 déc.'];
+  const slug = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const MOMENTS = [['midi', 'déjeuner'], ['soir', 'dîner']];
+  const nb = (v, d) => Number(v).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  const auj = () => new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' });
 
-  /* Toutes les recettes du menu de la semaine, une fiche par recette. */
-  function fichesSemaine(P) {
-    const M = P.D.menu || { midi: [], soir: [] };
-    const out = [];
-    (P.D.jours || []).forEach((j, i) => {
-      [['midi', 'déjeuner'], ['soir', 'dîner']].forEach(([m, lib]) => {
-        const s = (M[m] || [])[i]; if (!s) return;
-        const recettes = s[0] === 'Repas complet' ? [s[1]] : [s[0], s[1]];
-        recettes.forEach(t => out.push({ titre: t, jour: i, service: `${JOURS_LONGS[i] || j} · ${lib}`, cle: `${i}-${m}-${t}` }));
-      });
+  /* ---------- calculs ---------- */
+  function parPersonne(q, u) {
+    if ((u === 'gousse' || u === 'pièce') && q < 1) return `1 ${u} / ${Math.round(1 / q)} pers.`;
+    return nb(q, 2) + ' ' + (u === 'pièce' && q > 1 ? 'pièces' : u === 'gousse' && q > 1 ? 'gousses' : u);
+  }
+  function quantite(q, u, n) {
+    if (n == null) return null;
+    if (n === 0) return '—';
+    const t = q * n;
+    if (u === 'g') return t >= 1000 ? nb(t / 1000, 2) + ' kg' : nb(Math.round(t), 0) + ' g';
+    if (u === 'ml') return t >= 1000 ? nb(t / 1000, 2) + ' L' : nb(Math.round(t), 0) + ' ml';
+    const k = Math.ceil(t - 1e-9);
+    return k + ' ' + (k > 1 ? u + 's' : u);
+  }
+  function allergenesDe(f, version) {
+    const set = new Set();
+    f.ing.forEach(l => { if (l[4] && (l[3] === 'T' || l[3] === version)) l[4].split(',').forEach(a => set.add(a.trim())); });
+    const ordre = Popote.D.allergenes || [];
+    return [...set].sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
+  }
+
+  /* Toutes les recettes du menu de la semaine : une fiche par recette et par service. */
+  function fichesSemaine(sem, P) {
+    const longs = P.joursLongs(sem), out = [];
+    for (let i = 0; i < 7; i++) MOMENTS.forEach(([m, lib]) => {
+      const x = sem.menu[m][i]; if (!x) return;
+      const l = x[0] === 'Repas complet' ? [['repas complet', x[1]]] : [['entrée', x[0]], ['plat', x[1]]];
+      l.forEach(([role, nom]) => { if (nom) out.push({ nom, m, i, role, service: `${longs[i]} · ${lib}`, cle: `${sem.num}-${i}-${m}-${role}` }); });
     });
     return out;
   }
-
-  function selection(e, P) {
-    const toutes = fichesSemaine(P);
-    if (e.mode === 'jour') return toutes.filter(f => f.jour === e.jour);
+  function selection(e, sem, P) {
+    const toutes = fichesSemaine(sem, P);
+    if (e.mode === 'jour') return toutes.filter(f => f.i === e.jour);
     if (e.mode === 'choisir') return toutes.filter(f => e.choisies[f.cle]);
     return toutes;
   }
+
+  /* ---------- pages A4 ---------- */
+  const STYLE = `<style>
+    @page{size:A4 portrait;margin:0}
+    .feuille{width:210mm;height:297mm;box-sizing:border-box;padding:11mm 13mm;background:#fff;color:#1E2329;font-size:10.5pt;line-height:1.3;display:flex;flex-direction:column;gap:3.2mm;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.14);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .feuille .vertical{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+    .feuille h1{font-family:var(--titre);font-size:24pt;line-height:1.05;margin:0}
+    .feuille .tb{border-collapse:collapse;width:100%}
+    .feuille .tb th,.feuille .tb td{border-bottom:.3mm solid #C9CED4;padding:1.1mm 2mm;text-align:left;vertical-align:top}
+    .feuille .tb thead th{border-bottom:.6mm solid #1E2329;font-size:8.5pt;text-transform:uppercase;letter-spacing:.03em}
+    .feuille .nb{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .feuille .pastille{border:.4mm solid #1E2329;border-radius:1mm;padding:.3mm 1.6mm;font-weight:700;font-size:9pt}
+    .feuille .alerte{background:#FCEDEB;color:#B42318;border:.4mm solid #B42318;border-radius:1.5mm;padding:1.6mm 3mm;font-weight:700;font-size:9.5pt}
+    .feuille .inconnu{color:#B42318;font-weight:700}
+    .pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+    @media print{
+      .ecran{padding:0!important;gap:0!important;max-width:none!important}
+      .pages{gap:0;display:block}
+      .pages .defile{overflow:visible}
+      .feuille{box-shadow:none;break-after:page;page-break-after:always}
+      .pages>.defile:last-child .feuille{break-after:auto;page-break-after:auto}
+      .toast{display:none}
+    }
+  </style>`;
+
+  function pageFiche(x, sem, P, hygiene) {
+    const h = P.h, f = P.fiche(x.nom);
+    const c = x.m ? P.couverts(sem, x.m, x.i) : null;
+    const chef = x.m ? sem.chefs[x.m][x.i] : '';
+    const nStd = c ? c.std : null, nVsg = c ? c.vsg : null;
+    const tete = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:5mm;padding-bottom:3mm;border-bottom:1mm solid #1E2329">
+        <div style="display:flex;flex-direction:column;gap:1mm;min-width:0">
+          <span style="font-size:9.5pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A14B12">${h(x.service || 'Hors menu')}${x.role ? ' · ' + h(x.role) : ''}</span>
+          <h1>${h(x.nom)}</h1>
+          <span style="font-size:9pt;color:#4A535C">Semaine ${h(sem.num)} · ${f && f.valide ? 'recette validée' : '<b style="color:#B42318">recette non validée</b>'} · imprimée le ${h(auj())}</span>
+        </div>
+        <div style="border:.6mm solid #1E2329;border-radius:2mm;padding:2mm 3mm;display:flex;flex-direction:column;align-items:flex-end;min-width:46mm;flex:none">
+          ${c ? `<span style="font-family:var(--titre);font-weight:700;font-size:18pt">${c.total} couverts</span>
+            <span>${nStd == null ? '<span class="inconnu">VSG inconnu</span>' : `${nStd} standard · ${nVsg} VSG`}</span>`
+            : `<span style="font-family:var(--titre);font-weight:700;font-size:15pt" class="inconnu">couverts inconnus</span><span style="font-size:8.5pt">à saisir dans Repas et chefs</span>`}
+          <span>Chef : ${chef ? h(chef) : (x.m ? '<span class="inconnu">manquant</span>' : '—')}</span>
+        </div>
+      </div>`;
+    if (!f) return `<article class="feuille">${tete}<div class="alerte">Fiche absente de la bibliothèque : pas d'ingrédients ni d'allergènes à imprimer.</div></article>`;
+
+    const aS = allergenesDe(f, 'S'), aG = allergenesDe(f, 'G');
+    const sansVsg = f.ing.some(l => l[3] === 'S') && !f.ing.some(l => l[3] === 'G');
+    const cell = (v, gras) => v == null ? '<td class="nb"><span class="inconnu">inconnu</span></td>' : `<td class="nb" style="${gras && v !== '—' ? 'font-weight:700' : 'color:#6B747D'}">${h(v)}</td>`;
+    const lignes = f.ing.map(l => {
+      const [nom, q, u, base] = l;
+      const std = base === 'G' ? '—' : quantite(q, u, nStd);
+      const vsg = base === 'S' ? '—' : quantite(q, u, nVsg);
+      return `<tr><th scope="row" style="font-weight:600">${h(nom)}${base === 'G' ? ' <span style="font-size:8pt;color:#A14B12;font-weight:700">VSG</span>' : ''}</th><td class="nb">${h(parPersonne(q, u))}</td>${cell(std, base !== 'G')}${cell(vsg, base !== 'S')}</tr>`;
+    }).join('');
+
+    return `<article class="feuille" aria-label="Fiche ${h(x.nom)}">
+      ${tete}
+      ${f.valide ? '' : '<div class="alerte">Recette en brouillon : allergènes ou quantités pas encore vérifiés par le responsable recettes.</div>'}
+      ${sansVsg ? '<div class="alerte">Aucune ligne VSG dans cette recette : prévoir à part la version VSG pour les végétaliens sans gluten.</div>' : ''}
+      <div style="display:flex;flex-wrap:wrap;gap:1.5mm 2mm;align-items:center">
+        <b>Allergènes standard</b>${aS.length ? aS.map(a => `<span class="pastille">${h(a)}</span>`).join('') : '<span>aucun</span>'}
+        <b style="margin-left:4mm">Version VSG</b>${aG.length ? aG.map(a => `<span class="pastille">${h(a)}</span>`).join('') : '<span>aucun</span>'}
+      </div>
+      <table class="tb">
+        <thead><tr><th scope="col" style="width:46%">Ingrédient</th><th scope="col" class="nb" style="width:18%">Par personne</th>
+          <th scope="col" class="nb" style="width:18%">Standard (${nStd == null ? '?' : nStd})</th><th scope="col" class="nb" style="width:18%">VSG (${nVsg == null ? '?' : nVsg})</th></tr></thead>
+        <tbody>${lignes}</tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6mm;row-gap:1.5mm">
+        ${f.phases.map((p, i) => `<span><b>${i + 1}.</b> ${h(p)}</span>`).join('')}
+      </div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:2.5mm">
+        <div style="border:.5mm dashed #1E2329;border-radius:2mm;padding:2mm 3.5mm"><b>Reste(s) à passer :</b> ____________________________________________</div>
+        ${hygiene ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 4mm;border-top:.6mm solid #1E2329;padding-top:2mm">
+          <span>Plat témoin ☐</span><span>T° à cœur : ___ °C</span><span>Sortie four : ___ h ___</span><span>Refroid. : ______</span><span>Initiales : ____</span></div>` : ''}
+      </div>
+    </article>`;
+  }
+
+  function pageMenu(sem, P) {
+    const h = P.h, jours = P.joursLongs(sem);
+    const cellule = x => !x ? '<span class="inconnu">à compléter</span>'
+      : (x[0] === 'Repas complet' ? `<b style="font-size:12.5pt">${h(x[1] || '')}</b>` : `<span>${h(x[0] || '…')}</span><br><b style="font-size:12.5pt">${h(x[1] || '…')}</b>`);
+    return `<article class="feuille" aria-label="Menu de la semaine">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2mm;border-bottom:1mm solid #1E2329;padding-bottom:3mm">
+        <h1>Menu de la semaine</h1><span style="font-size:11pt;font-weight:600">${h(sem.num)} · du ${h(jours[0])} au ${h(jours[6])}</span>
+      </div>
+      <table class="tb" style="table-layout:fixed;font-size:11pt">
+        <thead><tr><th style="width:34mm"></th><th>Déjeuner</th><th>Dîner</th></tr></thead>
+        <tbody>${jours.map((j, i) => `<tr style="height:30mm"><th scope="row" style="font-family:var(--titre);font-size:12pt">${h(j)}${sem.themes[i] ? `<br><span style="color:#A14B12;font-size:10pt">${h(sem.themes[i])}</span>` : ''}</th><td>${cellule(sem.menu.midi[i])}</td><td>${cellule(sem.menu.soir[i])}</td></tr>`).join('')}</tbody>
+      </table>
+      <p style="margin:auto 0 0;font-size:10pt">Cuisine 100 % végétarienne. À chaque service : une version végétalienne sans gluten (VSG). Allergènes : voir le tableau affiché ou demander en cuisine.</p>
+    </article>`;
+  }
+
+  function pagesAllergenes(sem, P) {
+    const h = P.h, A = P.D.allergenes || [];
+    const lignes = fichesSemaine(sem, P);
+    const PAR_PAGE = 24, pages = [];
+    for (let k = 0; k < Math.max(1, lignes.length); k += PAR_PAGE) pages.push(lignes.slice(k, k + PAR_PAGE));
+    return pages.map((bloc, n) => `<article class="feuille" aria-label="Tableau des allergènes">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1mm solid #1E2329;padding-bottom:2.5mm">
+        <h1 style="font-size:20pt">Allergènes · semaine ${h(sem.num)}</h1>
+        <span style="font-size:8.5pt;text-align:right"><b>S</b> = présent dans la version standard · <b>V</b> = présent dans la version VSG${pages.length > 1 ? ` · page ${n + 1}/${pages.length}` : ''}</span>
+      </div>
+      <table class="tb" style="table-layout:fixed;font-size:8.5pt">
+        <thead><tr><th style="width:27mm;vertical-align:bottom">Service</th><th style="width:43mm;vertical-align:bottom">Recette</th>${A.map(a => `<th style="font-size:7.5pt;text-align:center;padding:1mm 0;vertical-align:bottom;height:26mm"><span class="vertical">${h(a)}</span></th>`).join('')}</tr></thead>
+        <tbody>${bloc.length ? bloc.map(x => {
+          const f = P.fiche(x.nom);
+          const s = f ? allergenesDe(f, 'S') : [], v = f ? allergenesDe(f, 'G') : [];
+          return `<tr><td style="font-size:7.5pt">${h(x.service)}</td><th scope="row">${h(x.nom)}${f && !f.valide ? ' <span class="inconnu">(à vérifier)</span>' : ''}${!f ? ' <span class="inconnu">(fiche absente)</span>' : ''}</th>${A.map(a => {
+            const t = (s.includes(a) ? 'S' : '') + (v.includes(a) ? (s.includes(a) ? ' ' : '') + 'V' : '');
+            return `<td style="text-align:center;font-weight:700;padding:1mm 0;${t ? 'background:#FDEFE4' : ''}">${t}</td>`;
+          }).join('')}</tr>`;
+        }).join('') : `<tr><td colspan="${A.length + 2}" class="inconnu">Menu vide.</td></tr>`}</tbody>
+      </table>
+    </article>`);
+  }
+
+  /* Liste ordonnée des pages à imprimer. */
+  function pages(e, sem, P) {
+    const out = [];
+    if (e.cases.menu) out.push({ titre: 'Menu affiché', html: pageMenu(sem, P) });
+    if (e.cases.allergenes) pagesAllergenes(sem, P).forEach((html, k, t) => out.push({ titre: 'Allergènes' + (t.length > 1 ? ` ${k + 1}/${t.length}` : ''), html }));
+    if (e.cases.fiches) selection(e, sem, P).forEach(x => out.push({ titre: `${x.nom} · ${x.service}`, html: pageFiche(x, sem, P, e.cases.hygiene) }));
+    return out;
+  }
+
+  const vignette = (p, largeur) => {
+    const s = largeur / (p.paysage ? 1123 : 794);
+    return `<div style="width:${largeur}px;height:${Math.round((p.paysage ? 794 : 1123) * s)}px;overflow:hidden;border:1px solid var(--trait-fort);background:#fff">
+      <div style="transform:scale(${s});transform-origin:0 0;width:${p.paysage ? 1123 : 794}px;pointer-events:none">${p.html}</div></div>`;
+  };
 
   const ligneCase = (cle, coche, titre, detail) => `<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--trait)">
       <input type="checkbox" data-change="cocher" data-cle="${cle}"${coche ? ' checked' : ''} style="margin-top:3px"><span style="display:flex;flex-direction:column"><b>${titre}</b><span style="font-size:13px;color:var(--gris)">${detail}</span></span></label>`;
   const pastille = (on, action, lib, extra) => `<button type="button" data-action="${action}" ${extra || ''} aria-pressed="${on}" style="border:1.5px solid ${on ? 'var(--ardoise)' : 'var(--trait-fort)'};background:${on ? 'var(--ardoise)' : '#fff'};color:${on ? '#fff' : 'var(--encre)'};border-radius:999px;padding:7px 14px;font-weight:${on ? 600 : 400};cursor:pointer">${lib}</button>`;
 
-  /* ---------- fiche A4 ---------- */
-  const LASAGNES = [
-    ['Feuilles de lasagne', '60 g', '2,88 kg', '—'], ['Feuilles de lasagne sans gluten', '60 g', '—', '0,36 kg'],
-    ['Épinards', '150 g', '7,20 kg', '0,90 kg'], ['Oignons', '40 g', '1,92 kg', '0,24 kg'], ['Ail', '1 gousse / 8', '6 gousses', '1 gousse'],
-    ['Ricotta', '60 g', '2,88 kg', '—'], ['Tofu soyeux', '70 g', '—', '0,42 kg'], ['Beurre (béchamel)', '12 g', '0,58 kg', '—'],
-    ['Farine de blé (béchamel)', '12 g', '0,58 kg', '—'], ['Lait (béchamel)', '0,12 L', '5,76 L', '—'],
-    ["Huile d'olive (béchamel VSG)", '10 ml', '—', '0,06 L'], ['Fécule de maïs (béchamel VSG)', '10 g', '—', '0,06 kg'],
-    ['Boisson soja nature (béchamel VSG)', '0,12 L', '—', '0,72 L'], ['Fromage râpé à présure végétale', '15 g', '0,72 kg', '—'],
-    ['Sel, poivre, muscade', '2 g', '0,10 kg', '12 g']
-  ];
-  const PHASES = ['Émincer oignons et ail, faire suer 10 min.', "Ajouter les épinards, cuire jusqu'à évaporation de l'eau, assaisonner.",
-    'Béchamel : beurre fondu + farine, puis le lait froid en fouettant ; muscade.', 'Mélanger la ricotta à la moitié des épinards.',
-    'Monter : béchamel, feuilles, épinards, 3 couches ; finir béchamel + fromage.', 'Four 180 °C, 40 min ; vérifier la cuisson au couteau.'];
-
-  function ficheA4(e, P) {
-    const allerg = t => `<span style="border:1.5px solid #1E2329;border-radius:4px;padding:2px 8px;font-weight:700">${t}</span>`;
-    return `
-    <style>
-      .a4{width:794px;min-height:1123px;box-sizing:border-box;padding:44px 48px;background:#fff;color:#1E2329;font-size:16px;line-height:1.35;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
-      .a4 .t th,.a4 .t td{border-bottom:1px solid #C9CED4;padding:3px 8px}
-      .a4 .t thead th{border-bottom:2px solid #1E2329;font-size:13px;color:#1E2329;position:static}
-      #barre-forme{display:none!important}
-      @media print{ @page{size:A4;margin:0} .ecran{padding:0!important;max-width:none} .a4{box-shadow:none;width:auto;min-height:0} }
-    </style>
-    <div class="actions pas-imprimer" style="justify-content:space-between;width:794px;max-width:100%">
-      <a href="#/impressions" style="font-size:13px;color:var(--gris)">← Impressions</a>
-      <div class="actions">
-        <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-change="cocher" data-cle="hygiene"${e.cases.hygiene ? ' checked' : ''}> Ligne hygiène</label>
-        <button type="button" class="btn btn-accent" data-action="imprimer">Imprimer cette fiche</button>
-      </div>
-    </div>
-    <div class="defile" style="max-width:100%"><article class="a4" aria-label="Fiche cuisine A4">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:10px;border-bottom:3px solid #1E2329">
+  function vueApercu(e, P, liste, retour) {
+    const sem = P.semaine();
+    const sansCouverts = liste.length && liste.some(p => /couverts inconnus/.test(p.html));
+    return `${STYLE}
+      <div class="tete pas-imprimer" style="align-items:center">
         <div style="display:flex;flex-direction:column;gap:2px">
-          <span style="font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A14B12">Vendredi 18 décembre · dîner · plat</span>
-          <h1 style="font-size:34px;line-height:1.1">Lasagnes aux épinards</h1>
-          <span style="font-size:14px;color:#4A535C">Semaine ${P.h(P.semaine().num)} · recette validée · imprimée le jeu. 17/12</span>
+          <a href="${retour}" style="font-size:13px;color:var(--gris)">← Retour</a>
+          <h1>Aperçu · ${liste.length} page${liste.length > 1 ? 's' : ''}</h1>
+          <span class="muet">Semaine ${P.h(sem.num)} · ${P.h(sem.dates)} — dans la fenêtre d'impression, choisir « Enregistrer au format PDF » pour obtenir le fichier.</span>
         </div>
-        <div style="border:2px solid #1E2329;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;align-items:flex-end;min-width:170px">
-          <span style="font-family:var(--titre);font-weight:700;font-size:26px">[N] couverts</span>
-          <span style="font-size:15px">[N] standard · [N] VSG</span>
-          <span style="font-size:15px">Chef : [Prénom]</span>
+        <div class="actions">
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-change="cocher" data-cle="hygiene"${e.cases.hygiene ? ' checked' : ''}> Ligne hygiène</label>
+          <button type="button" class="btn btn-accent" style="padding:12px 18px" data-action="imprimer"${liste.length ? '' : ' disabled'}>Imprimer / Enregistrer en PDF</button>
         </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px">
-        <b>Allergènes</b>${allerg('Gluten')}${allerg('Lait')}<span style="margin-left:8px"><b>Version VSG :</b></span>${allerg('Soja')}
-      </div>
-      <table class="t" style="font-size:14px;background:transparent">
-        <thead><tr><th scope="col" style="width:46%">Ingrédient</th><th scope="col" class="nb" style="width:18%">Par personne</th><th scope="col" class="nb" style="width:18%">Standard ([N])</th><th scope="col" class="nb" style="width:18%">VSG ([N])</th></tr></thead>
-        <tbody>${LASAGNES.map(l => `<tr><th scope="row" style="font-weight:600">${P.h(l[0])}</th><td class="nb">${P.h(l[1])}</td><td class="nb" style="${l[2] !== '—' ? 'font-weight:700' : ''}">${P.h(l[2])}</td><td class="nb" style="${l[3] !== '—' ? 'font-weight:700' : ''}">${P.h(l[3])}</td></tr>`).join('')}</tbody>
-      </table>
-      <p style="margin:0;font-size:12px;color:#4A535C">Quantités calculées pour un exemple de [N] couverts : elles suivent le nombre de repas de la semaine.</p>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:6px;font-size:15px">
-        ${PHASES.map((p, i) => `<span><b>${i + 1}.</b> ${P.h(p)}</span>`).join('')}
-      </div>
-      <div style="border:2px dashed #1E2329;border-radius:8px;padding:8px 14px;font-size:15px"><b>Reste(s) à passer :</b> ______________________________________________</div>
-      ${e.cases.hygiene ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:14px;border-top:2px solid #1E2329;padding-top:8px">
-        <span>Plat témoin ☐</span><span>T° à cœur : ___ °C</span><span>Sortie four : ___ h ___</span><span>Refroid. : ___</span><span>Initiales : ___</span></div>` : ''}
-    </article></div>`;
+      ${sansCouverts ? '<div class="carte pas-imprimer" style="background:var(--rouge-fond);color:var(--rouge);font-weight:600">Certains services n’ont pas de nombre de repas : leurs quantités sont marquées « inconnu ». <a href="#/repas" style="color:inherit">Saisir les repas</a></div>' : ''}
+      ${liste.length ? `<div class="pages">${liste.map(p => `<div class="defile" style="max-width:100%">${p.html}</div>`).join('')}</div>` : '<div class="carte muet">Rien à imprimer : choisis au moins un document.</div>'}`;
   }
 
   Popote.ecran('impressions', {
     titre: 'Impressions',
-    formes: [['droite', 'Aperçu à droite'], ['dessous', 'Aperçu en dessous']],
-    etat: () => ({ cases: { menu: true, allergenes: true, fiches: true, hygiene: true, courses: false, bons: false }, mode: 'toutes', jour: 4, choisies: {}, page: 0 }),
+    etat: () => ({ cases: { menu: true, allergenes: true, fiches: true, hygiene: true }, mode: 'toutes', jour: 0, choisies: {}, page: 0 }),
     rendu(e, P, param) {
-      if (param === 'fiche') return ficheA4(e, P);
+      const sem = P.semaine();
+      if (param === 'apercu') return vueApercu(e, P, pages(e, sem, P), '#/impressions');
+      if (param && param.startsWith('fiche')) {
+        const s = param.split('/')[1] || 'lasagnes-aux-epinards';
+        const x = fichesSemaine(sem, P).find(f => slug(f.nom) === s)
+          || { nom: Object.keys(window.POPOTE_FICHES || {}).find(n => slug(n) === s) || s, service: '', role: '' };
+        return vueApercu(e, P, [{ html: pageFiche(x, sem, P, e.cases.hygiene) }], '#/recette/' + s);
+      }
 
-      const toutes = fichesSemaine(P);
-      const fiches = e.cases.fiches ? selection(e, P) : [];
-      const pages = (e.cases.menu ? 1 : 0) + (e.cases.allergenes ? 1 : 0) + fiches.length + (e.cases.courses ? 2 : 0) + (e.cases.bons ? 3 : 0);
-      if (e.page >= fiches.length) e.page = Math.max(0, fiches.length - 1);
-      const courante = fiches[e.page];
-      const dessous = P.forme('impressions') === 'dessous';
+      const toutes = fichesSemaine(sem, P);
+      const liste = pages(e, sem, P);
+      if (e.page >= liste.length) e.page = Math.max(0, liste.length - 1);
+      const courante = liste[e.page];
 
       const sousChoix = !e.cases.fiches ? '' : e.mode === 'jour'
-        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:30px" role="group" aria-label="Jour à imprimer">${(P.D.jours || []).map((j, i) => pastille(i === e.jour, 'jour', P.h(j), `data-i="${i}"`)).join('')}</div>`
+        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:30px" role="group" aria-label="Jour à imprimer">${P.jours(sem).map((j, i) => pastille(i === e.jour, 'jour', P.h(j), `data-i="${i}"`)).join('')}</div>`
         : e.mode === 'choisir'
-          ? `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding-left:30px;max-height:240px;overflow:auto">${toutes.map(f => `<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" data-change="choisir" data-cle="${P.h(f.cle)}"${e.choisies[f.cle] ? ' checked' : ''}><span><b>${P.h(f.titre)}</b><br><span class="muet">${P.h(f.service)}</span></span></label>`).join('')}</div>`
+          ? `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding-left:30px;max-height:260px;overflow:auto">${toutes.map(f => `<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" data-change="choisir" data-cle="${P.h(f.cle)}"${e.choisies[f.cle] ? ' checked' : ''}><span><b>${P.h(f.nom)}</b><br><span class="muet">${P.h(f.service)} · ${P.h(f.role)}</span></span></label>`).join('')}</div>`
           : '';
-
-      const apercu = courante ? `
-        <div style="background:#fff;border:1px solid var(--trait-fort);border-radius:4px;aspect-ratio:210/297;max-width:320px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:9px;line-height:1.3">
-          <div style="border-bottom:2px solid var(--ardoise);padding-bottom:6px;display:flex;justify-content:space-between;gap:6px">
-            <div style="display:flex;flex-direction:column"><span style="font-size:7px;font-weight:700;text-transform:uppercase;color:var(--gris)">${P.h(courante.service)}</span><b style="font-family:var(--titre);font-size:14px">${P.h(courante.titre)}</b></div>
-            <span style="border:1px solid var(--ardoise);border-radius:3px;padding:2px 4px;align-self:flex-start;font-weight:700">[N] couv.</span>
-          </div>
-          <span><b>Allergènes</b> selon la fiche recette — <b>VSG</b> à part</span>
-          <div style="display:flex;flex-direction:column;gap:3px">${'<div style="height:5px;background:var(--trait)"></div>'.repeat(7)}</div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="height:5px;width:90%;background:var(--trait)"></div><div style="height:5px;width:80%;background:var(--trait)"></div><div style="height:5px;width:85%;background:var(--trait)"></div></div>
-          <div style="margin-top:auto;border:1px dashed var(--ardoise);border-radius:3px;padding:4px 6px"><b>Reste(s) à passer :</b> ________</div>
-          ${e.cases.hygiene ? '<div style="border-top:1px solid var(--ardoise);padding-top:4px;display:flex;justify-content:space-between;gap:4px;font-size:8px"><span>Plat témoin</span><span>T° ___</span><span>Refroid. ___</span><span>Init. ___</span></div>' : ''}
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" data-action="page" data-d="-1" aria-label="Fiche précédente"${e.page === 0 ? ' disabled' : ''}>← Précédente</button>
-          <button type="button" class="btn" data-action="page" data-d="1" aria-label="Fiche suivante"${e.page >= fiches.length - 1 ? ' disabled' : ''}>Suivante →</button>
-        </div>
-        <a href="#/impressions/fiche" class="btn" style="align-self:flex-start">Voir la fiche A4 (exemple : lasagnes)</a>`
-        : `<div class="carte muet" style="max-width:320px">Aucune fiche sélectionnée.</div><a href="#/impressions/fiche" class="btn" style="align-self:flex-start">Voir la fiche A4 (exemple : lasagnes)</a>`;
 
       return `
       <div class="tete" style="align-items:center">
-        <div style="display:flex;flex-direction:column">
-          <span class="sur-titre">Semaine ${P.h(P.semaine().num)} · étape 8</span>
-          <h1>Impressions</h1>
-        </div>
-        <button type="button" class="btn btn-accent" style="padding:12px 18px" data-action="generer"${pages ? '' : ' disabled'}>Générer le PDF (${pages} page${pages > 1 ? 's' : ''})</button>
+        <h1>Impressions · semaine ${P.h(sem.num)}</h1>
+        <a class="btn btn-accent" style="padding:12px 18px" href="#/impressions/apercu">Aperçu et PDF (${liste.length} page${liste.length > 1 ? 's' : ''})</a>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;flex-direction:${dessous ? 'column' : 'row'};gap:20px;align-items:flex-start">
-        <section class="carte" style="flex:999 1 520px;min-width:0;width:${dessous ? '100%' : 'auto'};padding:20px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+        <section class="carte" style="flex:999 1 520px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
           <h2>Que veux-tu imprimer ?</h2>
-          ${ligneCase('menu', e.cases.menu, 'Menu affiché', '1 page A4 paysage, pour la salle')}
-          ${ligneCase('allergenes', e.cases.allergenes, 'Tableau des allergènes', '14 allergènes × 14 services, version standard et VSG')}
-          <div style="display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--trait)">
-            <label style="display:flex;gap:12px;align-items:flex-start"><input type="checkbox" data-change="cocher" data-cle="fiches"${e.cases.fiches ? ' checked' : ''} style="margin-top:3px"><span style="display:flex;flex-direction:column"><b>Fiches cuisine</b><span style="font-size:13px;color:var(--gris)">une recette par page, titre en haut</span></span></label>
+          ${ligneCase('menu', e.cases.menu, 'Menu affiché', '1 page A4, pour la salle')}
+          ${ligneCase('allergenes', e.cases.allergenes, 'Tableau des allergènes', 'chaque recette servie × 14 allergènes, version standard (S) et VSG (V)')}
+          <div style="display:flex;flex-direction:column;gap:8px;padding:10px 0">
+            <label style="display:flex;gap:12px;align-items:flex-start"><input type="checkbox" data-change="cocher" data-cle="fiches"${e.cases.fiches ? ' checked' : ''} style="margin-top:3px"><span style="display:flex;flex-direction:column"><b>Fiches cuisine</b><span style="font-size:13px;color:var(--gris)">une recette par page, quantités calculées sur les couverts du service</span></span></label>
             ${e.cases.fiches ? `<div role="group" aria-label="Quelles fiches" style="display:flex;flex-wrap:wrap;gap:8px;padding-left:30px">
               ${pastille(e.mode === 'toutes', 'mode', `Toutes (${toutes.length})`, 'data-m="toutes"')}
               ${pastille(e.mode === 'jour', 'mode', 'Par jour', 'data-m="jour"')}
@@ -153,41 +252,33 @@
             ${sousChoix}
             <label style="display:flex;gap:10px;align-items:center;padding-left:30px;font-size:13px"><input type="checkbox" data-change="cocher" data-cle="hygiene"${e.cases.hygiene ? ' checked' : ''}>Ajouter la ligne hygiène (plat témoin, T°, refroidissement, initiales)</label>` : ''}
           </div>
-          ${ligneCase('courses', e.cases.courses, 'Liste de courses', "par fournisseur, dans l'ordre de passage")}
-          <label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0"><input type="checkbox" data-change="cocher" data-cle="bons"${e.cases.bons ? ' checked' : ''} style="margin-top:3px"><span style="display:flex;flex-direction:column"><b>Bons fournisseurs</b><span style="font-size:13px;color:var(--gris)">Drive Hyper U (liste à cocher), Cadencier Hyper U, Promocash</span></span></label>
         </section>
 
-        <section style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px">
-          <h2>Aperçu — fiche ${fiches.length ? e.page + 1 : 0} / ${fiches.length}</h2>
-          ${apercu}
+        <section style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <h2>Page ${liste.length ? e.page + 1 : 0} / ${liste.length}${courante ? ' · ' + P.h(courante.titre) : ''}</h2>
+          ${courante ? STYLE + vignette(courante, 320) : '<div class="carte muet" style="max-width:320px">Rien à imprimer.</div>'}
+          <div class="actions">
+            <button type="button" class="btn" data-action="page" data-d="-1"${e.page === 0 ? ' disabled' : ''}>← Précédente</button>
+            <button type="button" class="btn" data-action="page" data-d="1"${e.page >= liste.length - 1 ? ' disabled' : ''}>Suivante →</button>
+          </div>
         </section>
       </div>
 
       <section style="background:var(--ardoise);color:#E6E8EB;border-radius:8px;padding:20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">
         <div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:4px">
           <h2 style="color:#fff">Dossier de secours</h2>
-          <span>Généré automatiquement à chaque validation du menu et enregistré directement sur le Drive : menu, tableau des allergènes, fiches de recettes des 14 services et liste de courses, en un seul PDF. Si Popote tombe, la semaine se tient avec ce dossier, sur le Drive ou imprimé.</span>
-          <span style="font-size:13px;color:#7BD69B">Dernière génération : jeu. 10/12 à 16:21 · après « 2. Valider le menu » · enregistré dans Drive › [DOSSIER DRIVE]</span>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" style="border:0" data-action="secours" data-quoi="ouvrir">Ouvrir dans le Drive</button>
-          <button type="button" class="btn" style="background:transparent;color:#fff;border-color:#8A939C" data-action="secours" data-quoi="telecharger">Télécharger</button>
-          <button type="button" class="btn" style="background:transparent;color:#fff;border-color:#8A939C" data-action="secours" data-quoi="regenerer">Régénérer</button>
+          <span>Généré automatiquement à chaque validation du menu et enregistré sur le Drive : menu, tableau des allergènes, fiches des 14 services, en un seul PDF. Si Popote tombe, la semaine se tient avec ce dossier.</span>
+          <span style="font-size:13px;color:#C9CED4">Dans ce prototype : l'aperçu ci-dessus produit le même PDF (tout coché, « Toutes »).</span>
         </div>
       </section>`;
     },
     actions: {
-      cocher(e, d, el) { e.cases[d.cle] = el.checked; },
+      cocher(e, d, el) { e.cases[d.cle] = el.checked; e.page = 0; },
       mode(e, d) { e.mode = d.m; e.page = 0; },
       jour(e, d) { e.jour = +d.i; e.page = 0; },
       choisir(e, d, el) { if (el.checked) e.choisies[d.cle] = true; else delete e.choisies[d.cle]; e.page = 0; },
       page(e, d) { e.page = Math.max(0, e.page + Number(d.d)); },
-      generer(e, d, el, ev, P) { P.message('Démo : le PDF serait généré ici, une recette par page.'); return false; },
-      imprimer() { window.print(); return false; },
-      secours(e, d, el, ev, P) {
-        P.message({ ouvrir: 'Démo : ouvrirait le dossier de secours dans le Drive.', telecharger: 'Démo : téléchargerait le PDF du dossier de secours.', regenerer: 'Démo : dossier de secours régénéré pour la semaine ' + P.semaine().num + '.' }[d.quoi]);
-        return false;
-      }
+      imprimer() { window.print(); return false; }
     }
   });
 })();

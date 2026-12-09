@@ -19,7 +19,12 @@
   function source(P, param) {
     const R = window.POPOTE_RECETTES || { liste: [], slug: s => s };
     if (!param || param === 'nouvelle') return { slug: 'nouvelle', titre: 'Nouvelle recette', type: 'Plat', regime: 'Végétarien', statut: 'Brouillon', validation: 'pas encore enregistrée', nouvelle: true };
-    return R.liste.find(r => r.slug === param) || R.liste.find(r => r.slug === 'lasagnes-aux-epinards') || { slug: param, titre: param, type: 'Plat', regime: 'Végétarien', statut: 'Brouillon', validation: '' };
+    const connue = R.liste.find(r => r.slug === param);
+    if (connue) return connue;
+    const F = window.POPOTE_FICHES || {};
+    const nom = Object.keys(F).find(n => R.slug(n) === param);
+    if (nom) return { slug: param, titre: nom, type: F[nom].type, regime: 'Végétarien', statut: F[nom].valide ? 'Validée' : 'Brouillon', validation: F[nom].valide ? 'Resp. recettes' : 'à valider', depuisFiche: true };
+    return { slug: param, titre: param, type: 'Plat', regime: 'Végétarien', statut: 'Brouillon', validation: 'fiche absente' };
   }
 
   /* Réponses initiales aux 14 allergènes : rien n'est pré-coché, sauf ce que la recette déclare. */
@@ -37,12 +42,26 @@
     return rep;
   }
 
+  const BASE = { T: 'Tous', S: 'Végétariens', G: 'VSG' };
+  const donnees = (P, r) => P.fiche(r.titre);
+  function reponsesFiche(P, f) {
+    const pres = new Set(); f.ing.forEach(l => { if (l[4]) l[4].split(',').forEach(a => pres.add(a.trim())); });
+    const rep = {}; (P.D.allergenes || []).forEach(a => { rep[a] = pres.has(a) ? 'oui' : 'non'; });
+    return rep;
+  }
+
   function fiche(e, P, r) {
+    const fd = donnees(P, r);
+    if (!e.fiches[r.slug] && fd && r.slug !== 'lasagnes-aux-epinards' && !r.allergenesAlerte) {
+      e.fiches[r.slug] = { statut: r.statut, reponses: reponsesFiche(P, fd),
+        lignes: fd.ing.map(l => [l[0], String(l[1]).replace('.', ','), l[2], BASE[l[3]]]),
+        champs: { type: r.type, regime: r.regime === 'Vegan' ? 'Vegan' : 'Végétarien', difficulte: 'Facile', veille: 'Non' } };
+    }
     if (!e.fiches[r.slug]) {
       e.fiches[r.slug] = {
         statut: r.slug === 'lasagnes-aux-epinards' ? 'Brouillon' : r.statut,
         reponses: reponsesInitiales(P, r),
-        lignes: r.slug === 'lasagnes-aux-epinards' ? LASAGNES.map(l => l.slice()) : [],
+        lignes: r.slug === 'lasagnes-aux-epinards' ? LASAGNES.map(l => l.slice()) : (fd ? fd.ing.map(l => [l[0], String(l[1]).replace('.', ','), l[2], BASE[l[3]]]) : []),
         champs: { type: r.type, regime: r.regime === 'Vegan' ? 'Vegan' : 'Végétarien', difficulte: 'Facile', veille: 'Non' }
       };
     }
@@ -74,7 +93,7 @@
           <td><label class="sr" style="position:absolute;left:-9999px" for="base-${i}">Base de ${P.h(l[0])}</label>
             <select id="base-${i}" class="saisie" style="padding:5px 8px;${l[3] === 'VSG' ? 'color:var(--orange);font-weight:600' : ''}" data-change="base" data-i="${i}">
               ${BASES.map(b => `<option${b === l[3] ? ' selected' : ''}>${b}</option>`).join('')}</select></td></tr>`).join('')
-        : `<tr><td colspan="4" class="muet">${r.nouvelle ? 'Aucun ingrédient pour l’instant : « + Ajouter un ingrédient ».' : 'Fiche de démonstration : seules les lasagnes aux épinards ont leurs ingrédients saisis.'}</td></tr>`;
+        : `<tr><td colspan="4" class="muet">${r.nouvelle ? 'Aucun ingrédient pour l’instant : « + Ajouter un ingrédient ».' : 'Aucun ingrédient saisi pour cette recette.'}</td></tr>`;
 
       const allergenes = A.map((a, i) => {
         const v = f.reponses[a] || '';
@@ -98,7 +117,7 @@
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
           <div class="actions">
-            ${lasagnes ? '<a class="btn" href="#/impressions/fiche">Voir la fiche imprimée</a>' : ''}
+            ${donnees(P, r) ? `<a class="btn" href="#/impressions/fiche/${P.h(r.slug)}">Voir la fiche imprimée</a>` : ''}
             <button type="button" class="btn ${n || valide ? '' : 'btn-accent'}" data-action="valider"${n || valide ? ' disabled' : ''}>${valide ? 'Recette validée' : 'Valider la recette'}</button>
           </div>
           <span style="font-size:12px;font-weight:600;color:${n ? 'var(--rouge)' : 'var(--vert)'}" role="status">${n ? `${n} allergène${n > 1 ? 's' : ''} sans réponse` : valide ? 'Proposée dans les menus' : 'Les 14 allergènes sont répondus'}</span>
@@ -125,7 +144,7 @@
           </section>
           <section class="carte" style="padding:16px;display:flex;flex-direction:column;gap:8px">
             <h2>Phases</h2>
-            ${lasagnes ? `<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">${PHASES.map(p => `<li>${P.h(p)}</li>`).join('')}</ol>` : '<p class="muet" style="margin:0">Phases à saisir.</p>'}
+            ${(lasagnes ? PHASES : (donnees(P, r) || {}).phases || []).length ? `<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">${(lasagnes ? PHASES : donnees(P, r).phases).map(p => `<li>${P.h(p)}</li>`).join('')}</ol>` : '<p class="muet" style="margin:0">Phases à saisir.</p>'}
           </section>
         </div>
         <div style="flex:1 1 300px;width:100%;min-width:0;display:flex;flex-direction:column;gap:18px">

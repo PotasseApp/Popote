@@ -36,7 +36,7 @@
     },
     rendu(e, P) {
       const h = P.h;
-      const semaines = P.D.semaines || [];
+      const semaines = P.semaines();
       const num = e.sem || P.semaine().num;
       const sem = semaines.find(s => s.num === num) || semaines[0] || { num, dates: '' };
       const scan = P.forme('comptage') !== 'liste';

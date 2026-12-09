@@ -13,7 +13,7 @@
     { titre: 'Risotto aux champignons', type: 'Plat', regime: 'Végétarien', allergenes: 'lait, céleri', vsg: ['à compléter', 'attention'], statut: 'Validée', validation: 'Resp. recettes · 28/10', mots: 'riz arborio champignons parmesan' },
     { titre: 'Wellington de légumes', type: 'Plat', regime: 'Végétarien', allergenes: '3 non répondus', allergenesAlerte: true, vsg: ['à compléter', 'attention'], statut: 'Brouillon', validation: 'importée le 06/12', mots: 'pâte feuilletée champignons lentilles' },
     { titre: 'Velouté de châtaignes', type: 'Entrée', regime: 'Vegan', allergenes: 'céleri', vsg: ['déjà VSG', 'ok'], statut: 'Brouillon', validation: 'importée le 06/12', mots: 'châtaignes céleri oignons' },
-    { titre: 'Falafels, sauce tahini', type: 'Plat', regime: 'Vegan', allergenes: 'sésame', vsg: ['déjà VSG', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 09/11', mots: 'pois chiches tahini sésame persil' }
+    { titre: 'Falafels, tahini', type: 'Plat', regime: 'Vegan', allergenes: 'sésame', vsg: ['déjà VSG', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 09/11', mots: 'pois chiches tahini sésame persil' }
   ].map(r => Object.assign(r, { slug: slug(r.titre) }));
 
   /* Partagé avec l'écran Fiche recette (recette.js). */
