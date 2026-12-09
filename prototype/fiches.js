@@ -16,7 +16,7 @@ window.POPOTE_FICHES = {
   "type": "Repas complet",
   "regime": "Végétarien",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Farine de blé",
@@ -99,20 +99,20 @@ window.POPOTE_FICHES = {
     "Pancakes sans gluten"
    ],
    [
-    "Œufs",
-    0.8,
-    "pièce",
+    "Graines de lin moulues",
+    5.6,
+    "g",
     "G",
-    "Œufs",
-    "Pancakes sans gluten"
+    "",
+    "Remplace les œufs (pâte VSG) : 1 œuf = 7 g de lin moulu + 45 ml d'eau chaude (Loving It Vegan) ; délayer dans 36 ml d'eau chaude par personne"
    ],
    [
-    "Lait",
+    "Lait de soja",
     65,
     "ml",
     "G",
-    "Lait",
-    "Pancakes sans gluten"
+    "Soja",
+    "Remplace le lait (pâte VSG), volume pour volume (Loving It Vegan)"
    ],
    [
     "Sucre",
@@ -211,23 +211,18 @@ window.POPOTE_FICHES = {
     "0,5 pour 60"
    ]
   ],
-  "phases": [],
+  "phases": [
+   "DÉRIVATION VSG — pâte VSG EN PREMIER, avant d'ouvrir la farine de blé : cul-de-poule, fouet, louche et poêle (ou plancha) dédiés, lavés juste avant. Mélanger les graines de lin moulues avec l'eau chaude (3,6 cl par personne) et laisser épaissir 1 minute. Mélanger la farine de riz, la farine de sarrasin, la fécule de maïs, le sucre, la levure chimique et le sel ; ajouter le lait de soja, le lin et l'huile de tournesol ; fouetter jusqu'à une pâte épaisse sans grumeaux. Cuire comme en phase 3 dans la poêle dédiée. Garnitures VSG : compote de fruits en morceaux, noix de coco râpée, ratatouille (jamais pâte à tartiner, fromage frais, œufs, fromage râpé ni crème). Bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche.",
+   "Pâte classique : mélanger la farine de blé, le sucre, la levure chimique et le sel. Ajouter les œufs battus, le lait et l'huile de tournesol ; fouetter jusqu'à une pâte épaisse et lisse.",
+   "Cuire les pancakes sur une plancha ou une poêle chaude légèrement huilée (huile de tournesol) : une petite louche de pâte par pancake. Retourner quand des bulles se forment et que les bords sont secs, puis dorer l'autre face. Réserver au chaud, couverts, à l'étuve.",
+   "Réchauffer la ratatouille dans un gastro couvert au four.",
+   "Œufs brouillés : battre les œufs avec la crème fraîche. Les verser dans une sauteuse antiadhésive à feu doux et remuer sans cesse en raclant le fond. À mi-cuisson, ajouter le fromage râpé et continuer jusqu'à une texture crémeuse. Saler et poivrer en fin de cuisson.",
+   "Mettre les garnitures en bols pour le service : pâte à tartiner noisette-cacao, noix de coco râpée, compote de fruits en morceaux, fromage frais."
+  ],
   "conseils": [
    "Pancakes (pâte classique et pâte sans gluten), garnitures sucrées, fromage frais, ratatouille, œufs brouillés."
   ],
   "problemes": [
-   [
-    "bloquant",
-    "Aucune phase de préparation : le brunch du 25/12 (Semaine 51 (19-25/12), onglet JeM et Brunch JeM) ne donne que les ingrédients."
-   ],
-   [
-    "bloquant",
-    "La pâte à pancakes sans gluten contient œufs et lait : elle ne convient pas aux VSG (vegan sans gluten). Prévoir une version vegan (lait végétal, sans œuf)."
-   ],
-   [
-    "à vérifier",
-    "Garnitures (Nutella, coco, compote, fromage frais, ratatouille, œufs brouillés, fromage râpé, crème fraîche) : le menu donne des totaux pour 60 sans unité ; kg ou g supposés selon le produit, à confirmer."
-   ],
    [
     "à vérifier",
     "Le menu calcule les deux pâtes à pancakes pour 60 personnes ; ici la pâte sans gluten est comptée par personne VSG seulement. Levure 129 g et sel 51 g dans le menu (2 g et 1 g par personne)."
@@ -235,11 +230,19 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Ratatouille : préparée maison (voir la recette Ratatouille) ou restes ? Huile retenue au lieu du beurre fondu."
+   ],
+   [
+    "à vérifier",
+    "Graines de lin moulues : absent du référentiel (nouvel ingrédient). Eau chaude du lin (36 ml/pers.) indiquée en précision, pas en ligne."
+   ],
+   [
+    "à vérifier",
+    "Note en H25 du Sheets (« Phases à écrire ; pâte sans gluten à rendre vegan ») désormais obsolète : non effacée (cellule non vide)."
    ]
   ],
   "source": {
    "onglet": "Brunch",
-   "gid": null
+   "gid": 457500965
   }
  },
  "Burger végétarien et Frites": {
@@ -373,7 +376,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Salade verte",
@@ -501,6 +504,22 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Jus de citron vert",
+    5,
+    "ml",
+    "T",
+    "Sulfites",
+    "Guacamole (phase 3)"
+   ],
+   [
+    "Piment de Cayenne",
+    0.2,
+    "g",
+    "T",
+    "",
+    "Tofu (phase 1) — à ajouter modérément, en goûtant"
    ]
   ],
   "phases": [
@@ -518,14 +537,6 @@ window.POPOTE_FICHES = {
   ],
   "problemes": [
    [
-    "bloquant",
-    "Phase 3 (ligne 28) : « jus de citron vert » indispensable au guacamole, absent de la liste d'ingrédients (aucune quantité) ; aussi cité en phase 1 (« si souhaité »)."
-   ],
-   [
-    "bloquant",
-    "Phase 1 (ligne 28) : « piment de Cayenne » cité mais absent de la liste (seuls des piments verts, ligne 21, y figurent ; aucune quantité)."
-   ],
-   [
     "à vérifier",
     "Ingrédients de la liste non cités dans les phases : Salade verte (ligne 10, accompagnement), Piments verts (ligne 21), Concentré de tomate (ligne 23), Origan (ligne 27)."
    ],
@@ -536,6 +547,10 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Origine vide dans le Sheets (I4), laissée vide."
+   ],
+   [
+    "à vérifier",
+    "Jus de citron vert (C28) : nouvel ingrédient, absent du référentiel. Sulfites mis par prudence (jus en bouteille souvent conservé au disulfite, comme « Jus de citron » au référentiel) ; pas de sulfites si citrons verts pressés."
    ]
   ],
   "source": {
@@ -773,7 +788,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Carottes",
@@ -851,6 +866,14 @@ window.POPOTE_FICHES = {
     "ml",
     "T",
     "Sulfites"
+   ],
+   [
+    "Oranges",
+    0.125,
+    "pièce",
+    "T",
+    "",
+    "Zeste (phase 3) — ½ orange pour 4 personnes"
    ]
   ],
   "phases": [
@@ -863,10 +886,6 @@ window.POPOTE_FICHES = {
    "les carottes deviennent plus tendres et la préparation plus goûtue si elle peut reposer une heure."
   ],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 3 (C23) : « zestes » cités mais aucun zeste/orange dans la liste d'ingrédients ; quantité inconnue, à ajouter (ou retirer de la phase)."
-   ],
    [
     "à vérifier",
     "Graines de courge (ligne 14) : présentes dans la liste mais utilisées dans aucune phase (précision « Mettre dans une boîte hermétique »)."
@@ -885,7 +904,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Aubergines",
@@ -923,13 +942,16 @@ window.POPOTE_FICHES = {
     ""
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Préchauffer le four en position gril à 210 °C.",
+   "Laver les aubergines, les poser entières sur des plaques et les faire griller en les retournant de temps en temps, jusqu'à ce que la peau se ride (environ 20 minutes). Laisser refroidir.",
+   "Couper les aubergines en deux dans la longueur, prélever la chair à la cuillère et jeter la peau.",
+   "Éplucher l'ail et l'écraser avec un peu de sel jusqu'à obtenir une purée fine. Y incorporer l'huile d'olive en filet en fouettant, puis le jus de citron.",
+   "Mixer la chair d'aubergine dans un grand bac, incorporer la sauce à l'ail, saler et poivrer au goût.",
+   "Laver et ciseler le persil. Dresser le caviar en gastro, parsemer de persil et réserver au frais jusqu'au service."
+  ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Aucune phase de préparation dans le Sheets (ligne 15 « PHASES DE PREPARATION » vide)."
-   ],
    [
     "à vérifier",
     "Allergène Sulfites : Jus de citron (en bouteille) : contient souvent des sulfites (E224) — vérifier l'étiquette. Fiche Sheets = NON."
@@ -1559,10 +1581,6 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Sel / poivre cités dans les phases mais absents de la liste : laissés tels quels (non ajoutés)."
-   ],
-   [
-    "à vérifier",
-    "Ligne 22 Bouillon de légumes (cubes) : acheter un bouillon étiqueté sans gluten (VSG)."
    ]
   ],
   "source": {
@@ -1842,7 +1860,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "Asie",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Patates douces",
@@ -1939,6 +1957,14 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Poireaux",
+    40,
+    "g",
+    "T",
+    "",
+    "Émincés"
    ]
   ],
   "phases": [
@@ -1955,10 +1981,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 2 (ligne 25) : « Faire revenir les poireaux » mais aucun poireau dans la liste d'ingrédients ; quantité impossible à deviner."
-   ],
    [
     "à vérifier",
     "Ligne 10 (Patates douces) : jamais citées dans les phases (aucune étape de cuisson)."
@@ -2211,10 +2233,6 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Pâte de curry (ligne 17) : Crustacés/Poissons possibles selon la marque (la fiche H25 dit seulement « peut contenir… selon la marque ») : acheter une pâte de curry étiquetée vegan (et sans gluten pour les VSG)."
-   ],
-   [
-    "à vérifier",
-    "Ligne 15 (Bouillon de légumes en cubes) : acheter un bouillon étiqueté sans gluten (VSG). Unité « cubes » → « pièce »."
    ]
   ],
   "source": {
@@ -2331,10 +2349,6 @@ window.POPOTE_FICHES = {
   "problemes": [
    [
     "à vérifier",
-    "Ligne 14 : bouillon de légumes en cubes = Céleri ; peut contenir du Gluten selon la marque : n'acheter qu'un bouillon étiqueté sans gluten (sinon la version VSG n'est plus sans gluten)."
-   ],
-   [
-    "à vérifier",
     "Ligne 20 / phase 7 : le persil plat proposé en alternative n'a pas de ligne propre ; la coriandre reste l'ingrédient commandé."
    ]
   ],
@@ -2347,7 +2361,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Amériques",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Tortillas",
@@ -2445,6 +2459,14 @@ window.POPOTE_FICHES = {
     "g",
     "S",
     "Lait"
+   ],
+   [
+    "Huile d'olive",
+    5,
+    "ml",
+    "T",
+    "",
+    "Cuisson (phase 3, poêle huilée)"
    ]
   ],
   "phases": [
@@ -2459,10 +2481,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 3 (ligne 26) : « poêle huilée » → huile citée mais absente de la liste d'ingrédients ; quantité inconnue (ne pas deviner). Ajouter la ligne huile dans le Sheets."
-   ],
    [
     "à vérifier",
     "Phase 8 (ligne 31) : « sauce au yaourt » optionnelle, absente de la liste (yaourt = Lait si non végétal). Ajouter l'ingrédient ou supprimer la mention."
@@ -2481,7 +2499,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "Moyen-Orient",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pois chiches secs",
@@ -2560,6 +2578,30 @@ window.POPOTE_FICHES = {
     "T",
     "Soja",
     "Sauce (phase 8) — nature, non sucré"
+   ],
+   [
+    "Jus de citron",
+    5,
+    "ml",
+    "T",
+    "",
+    "Houmous et sauce (phases 7 et 8)"
+   ],
+   [
+    "Menthe",
+    0.03,
+    "pièce",
+    "T",
+    "",
+    "Sauce (phase 8), ciselée"
+   ],
+   [
+    "Coriandre fraîche",
+    0.05,
+    "pièce",
+    "T",
+    "",
+    "Sauce (phase 8), ciselée"
    ]
   ],
   "phases": [
@@ -2575,14 +2617,6 @@ window.POPOTE_FICHES = {
   "conseils": [],
   "problemes": [
    [
-    "bloquant",
-    "Phases 7 et 8 (C27, C28) : « jus de citron » cité (houmous et sauce) mais absent de la liste ; quantité inconnue."
-   ],
-   [
-    "bloquant",
-    "Phase 8 (C28) : « menthe » et « coriandre ciselées » (herbes fraîches) citées mais absentes de la liste (seule la coriandre moulue, ligne 15, y figure) ; quantités inconnues."
-   ],
-   [
     "à vérifier",
     "Ligne 10 Pois chiches secs : aucune phase de trempage (12 h la veille) avant de mixer ; à ajouter par la cuisine (rien inventé)."
    ]
@@ -2596,7 +2630,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Courgettes",
@@ -2660,6 +2694,20 @@ window.POPOTE_FICHES = {
     "ml",
     "T",
     ""
+   ],
+   [
+    "Ail",
+    2,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Muscade moulue",
+    0.1,
+    "g",
+    "T",
+    ""
    ]
   ],
   "phases": [
@@ -2673,16 +2721,7 @@ window.POPOTE_FICHES = {
    "Laissez tiédir avant de servir."
   ],
   "conseils": [],
-  "problemes": [
-   [
-    "bloquant",
-    "Phase 3 cite l’ail, absent de la liste d’ingrédients : quantité inconnue."
-   ],
-   [
-    "bloquant",
-    "Phase 4 cite la muscade, absente de la liste d’ingrédients : quantité inconnue."
-   ]
-  ],
+  "problemes": [],
   "source": {
    "onglet": "Flan de Courgettes et de Patate douce",
    "gid": 558526324
@@ -2798,7 +2837,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Courge butternut",
@@ -2880,6 +2919,20 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Cuisson des poireaux et des moules"
+   ],
+   [
+    "Muscade moulue",
+    0.1,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Thym",
+    0.3,
+    "g",
+    "T",
+    ""
    ]
   ],
   "phases": [
@@ -2895,10 +2948,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Muscade et thym cités en phases 5 et 8 mais absents de la liste (référentiel : « Muscade moulue », « Thym ») : quantités inconnues, à ajouter."
-   ],
    [
     "à vérifier",
     "Lait de soja (C18) : seule la dérivation VSG (phase 5) l'utilise ; l'appareil standard (phase 8) ne cite que la crème. Si réservé aux VSG, passer en base G."
@@ -2993,7 +3042,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Italie",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Haricots verts",
@@ -3045,6 +3094,14 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Cuisson"
+   ],
+   [
+    "Curcuma",
+    0.3,
+    "g",
+    "G",
+    "",
+    "Version VSG — une pincée dans la pâte à la farine de pois chiche (phase 1)"
    ]
   ],
   "phases": [
@@ -3056,10 +3113,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Ligne 18 (phase 1, DÉRIVATION VSG) : « une pincée de curcuma » citée mais le curcuma est absent de la liste d'ingrédients (aucune quantité)."
-   ],
    [
     "à vérifier",
     "Ligne 15 : quinoa (60 g/pers, 4,8 kg) dans la liste mais utilisé dans aucune phase (accompagnement ?) ; aucune étape de cuisson indiquée."
@@ -3406,7 +3459,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pommes de terre",
@@ -3481,6 +3534,14 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Farine de riz",
+    15,
+    "g",
+    "G",
+    "",
+    "Pour les vegan Sans Gluten — béchamel VSG (remplace la farine de blé)"
    ]
   ],
   "phases": [
@@ -3489,14 +3550,11 @@ window.POPOTE_FICHES = {
    "Béchamel végane : chauffer l’huile d’olive dans une grande marmite, ajouter la farine, mélanger pour former un roux souple.",
    "Verser progressivement le lait végétal en fouettant pour éviter les grumeaux. Ajouter ail en poudre, muscade, sel, poivre. Laisser épaissir 10–15 min à feu moyen — la béchamel doit être lisse, nappante et assez épaisse.",
    "Montage du gratin dans des bacs gastros : une couche de pommes de terre, une couche de poireaux, une couche de protéines de soja, napper généreusement de béchamel. Saupoudrer de graines de sésame.",
-   "Cuisson : recouvrir de papier aluminium, 1h15 à 1h30 à 180°C selon l’épaisseur des bacs. Retirer l’aluminium les 10–15 dernières minutes pour une dorure naturelle."
+   "Cuisson : recouvrir de papier aluminium, 1h15 à 1h30 à 180°C selon l’épaisseur des bacs. Retirer l’aluminium les 10–15 dernières minutes pour une dorure naturelle.",
+   "DÉRIVATION VSG — à faire AVANT la béchamel classique (phases 3 et 4) : dans une casserole dédiée, lavée juste avant, préparer la béchamel VSG avec la farine de riz à la place de la farine de blé : chauffer l'huile d'olive (15 ml par VSG), ajouter la farine de riz (15 g par VSG) et mélanger, puis verser le lait de soja (30 ml par VSG) en fouettant ; ajouter ail en poudre, muscade, sel, poivre et laisser épaissir. Monter le gastro VSG EN PREMIER, sur un plan de travail lavé : pommes de terre, poireaux, protéines de soja, béchamel VSG, graines de sésame. Ustensiles, planche, bac et louche dédiés, lavés juste avant ; bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche. Au four, toujours au niveau le plus haut (rien ne doit couler dedans). Ensuite seulement, ouvrir la farine de blé."
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Ligne 17 (Farine de blé) : contient du gluten, sans remplaçant VSG ; recette Vegan sans béchamel possible pour les VSG (gratin incohérent). Prévoir une ligne G (farine de riz ou fécule) et une dérivation VSG."
-   ],
    [
     "à vérifier",
     "Ligne 18 (Lait de soja) : portion 3 ml × 50 = 0,15 L, mais quantité D18 = 1,5 L ; 30 ml par personne retenu, mais c'est peu pour 15 g de farine (béchamel classique ≈ 150 ml) : quantité à confirmer."
@@ -3507,7 +3565,11 @@ window.POPOTE_FICHES = {
    ],
    [
     "à vérifier",
-    "Phase 1 (ligne 22) : « l'eau ou le bouillon » sans quantité ; le bouillon n'est pas dans la liste (Céleri, souvent Gluten : n'utiliser que de l'eau ou un bouillon sans gluten)."
+    "Phase 1 (ligne 23) : « l'eau ou le bouillon » sans quantité ; ni eau ni bouillon dans la liste."
+   ],
+   [
+    "à vérifier",
+    "Ligne 17 Farine de blé : formule sur F3 (tous les repas) alors qu'elle ne sert plus qu'aux non-VSG ; passer sur D4 si souhaité."
    ]
   ],
   "source": {
@@ -3519,7 +3581,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pommes de terre",
@@ -3600,6 +3662,52 @@ window.POPOTE_FICHES = {
     "G",
     "Sulfites",
     "Version VSG — topping à la place du fromage (vérifier : sans lait, sans gluten)"
+   ],
+   [
+    "Carottes",
+    30,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Ail",
+    2,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Curcuma",
+    1,
+    "g",
+    "T",
+    "",
+    "Eau de réhydratation des protéines de soja"
+   ],
+   [
+    "Paprika",
+    1,
+    "g",
+    "T",
+    "",
+    "Eau de réhydratation des protéines de soja"
+   ],
+   [
+    "Harissa",
+    1,
+    "g",
+    "T",
+    "",
+    "Eau de réhydratation des protéines de soja"
+   ],
+   [
+    "Ail en poudre",
+    0.3,
+    "g",
+    "T",
+    "",
+    "Ail moulu, eau de réhydratation des protéines de soja"
    ]
   ],
   "phases": [
@@ -3617,14 +3725,6 @@ window.POPOTE_FICHES = {
   "conseils": [],
   "problemes": [
    [
-    "bloquant",
-    "Carottes citées en phase 3 et ail cité en phases 2 et 4 : absents de la liste (C10-C20), quantités inconnues."
-   ],
-   [
-    "bloquant",
-    "Épices de la phase 2 (curcuma, paprika, harissa, ail moulu) absentes de la liste : quantités inconnues ; la harissa peut contenir des allergènes à vérifier."
-   ],
-   [
     "à vérifier",
     "Lait de soja (C15) listé mais cité dans aucune phase (la purée de la phase 1 n'en parle pas)."
    ],
@@ -3639,6 +3739,10 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Protéines de soja (C16) servies aux VSG : étiquette « sans gluten » à vérifier (rappelé en phase 5)."
+   ],
+   [
+    "à vérifier",
+    "L25 Harissa : vérifier l'étiquette (mélange d'épices, gluten possible selon la marque) — servie aussi aux VSG."
    ]
   ],
   "source": {
@@ -3650,7 +3754,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Quinoa",
@@ -3730,6 +3834,14 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Tomates concassées",
+    80,
+    "g",
+    "T",
+    "",
+    "En boîte"
    ]
   ],
   "phases": [
@@ -3740,14 +3852,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 3 (ligne 24) : « tomates concassées » citées (et plat « à la tomate ») mais absentes de la liste d'ingrédients ; aucune quantité."
-   ],
-   [
-    "à vérifier",
-    "Ligne 17 (Bouillon de légumes en cubes) : non cité dans les phases ; acheter un bouillon étiqueté sans gluten (VSG). Unité « cubes » → « pièce »."
-   ],
    [
     "à vérifier",
     "Quinoa (ligne 10) non cité dans les phases (accompagnement sans cuisson décrite)."
@@ -3847,7 +3951,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Nouilles de riz",
@@ -3920,20 +4024,25 @@ window.POPOTE_FICHES = {
     ""
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Préparer en amont : éplucher et râper le gingembre ; retirer les feuilles extérieures dures de la citronnelle et l'émincer finement ; couper le tofu fumé en dés ; laver et ciseler la coriandre. Tout organiser par bacs.",
+   "Dans une grande marmite, porter à ébullition l'eau (quantité indiquée sur l'étiquette des cubes) avec les cubes de bouillon de légumes, le gingembre, la citronnelle et le concentré de tomate. Laisser frémir 15 minutes.",
+   "Ajouter le lait de coco et le tamari, bien mélanger et poursuivre 5 minutes à petit frémissement, sans faire bouillir fort.",
+   "Ajouter les dés de tofu fumé et laisser chauffer 5 minutes.",
+   "Pendant ce temps, cuire les nouilles de riz dans une grande quantité d'eau bouillante selon le temps indiqué sur le paquet, puis les égoutter.",
+   "Hors du feu, ajouter le jus de citron au bouillon et rectifier l'assaisonnement (tamari).",
+   "Dresser : répartir les nouilles au fond des bols (ou des gastros) et verser le bouillon bien chaud par-dessus.",
+   "Parsemer de coriandre ciselée au moment du service. Maintien en bain-marie à plus de 63 °C."
+  ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Lignes 21-28 : phases numérotées 1 à 8 mais toutes vides. Aucune phase de préparation."
-   ],
    [
     "à vérifier",
     "Ligne 13 Tamari servi à tous (VSG compris) : vérifier qu'il est certifié sans gluten (certains tamaris contiennent du blé)."
    ],
    [
     "à vérifier",
-    "Ligne 15 Bouillon de légumes (cubes) : acheter un bouillon étiqueté sans gluten (VSG)."
+    "Phase 2 : l'eau du bouillon n'est pas dans la liste (comme l'eau dans les autres fiches) ; dosage selon l'étiquette des cubes."
    ]
   ],
   "source": {
@@ -3945,7 +4054,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Italie",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Épinards",
@@ -4035,6 +4144,14 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Cuisson"
+   ],
+   [
+    "Fromage râpé",
+    25,
+    "g",
+    "S",
+    "Lait",
+    "Finition (phase 5) — ne pas mettre en sans gluten"
    ]
   ],
   "phases": [
@@ -4050,10 +4167,6 @@ window.POPOTE_FICHES = {
    "les deux gestes qui changent tout — l’essorage des épinards et le repos avant découpe. Vérifier que le montage garde assez de liquide (plaques couvertes de coulis aux angles) sinon les plaques restent dures. Version sans gluten possible avec des plaques de lasagnes sans gluten pour les VGSG, montées dans un gastro séparé."
   ],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 5 (C27) : « fromage râpé » cité (finition) mais absent de la liste ; quantité inconnue (allergène Lait)."
-   ],
    [
     "à vérifier",
     "Chapelure (ligne 20) : listée mais utilisée dans aucune phase de la version classique (seulement citée « ni chapelure » en phase 3)."
@@ -4192,10 +4305,6 @@ window.POPOTE_FICHES = {
    ],
    [
     "à vérifier",
-    "L16 Bouillon (ligne T, servi aux VSG) : doit être certifié sans gluten (la dérivation VSG l’exige)."
-   ],
-   [
-    "à vérifier",
     "L11 Feuilles de lasagnes sans gluten : vérifier qu’elles sont sans œufs (VSG)."
    ],
    [
@@ -4216,7 +4325,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Courgettes",
@@ -4297,13 +4406,19 @@ window.POPOTE_FICHES = {
     "Lait"
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Préchauffer le four à 180 °C.",
+   "Laver les légumes. Éplucher et émincer les oignons et l'ail. Couper les aubergines et les courgettes en petits cubes ; épépiner les poivrons et les couper en morceaux.",
+   "Dans une grande marmite, faire revenir les oignons et l'ail dans l'huile d'olive, puis ajouter les aubergines et les laisser dorer.",
+   "Ajouter les tomates concassées, saler, poivrer, couvrir et laisser mijoter 30 minutes à feu doux. Ajouter les poivrons et les courgettes et cuire encore 5 minutes. Réserver.",
+   "DÉRIVATION VSG — monter le plat VSG EN PREMIER, sur un plan de travail lavé : sauce aux légumes, plaques de lasagnes SANS gluten, sauce aux légumes (2 à 3 couches), SANS béchamel ni fromage râpé. Ustensiles, planche, bac et louche dédiés, lavés juste avant ; bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche. Au four, toujours au niveau le plus haut (rien ne doit couler dedans). Ensuite seulement, ouvrir les plaques classiques et la béchamel.",
+   "Préparer la béchamel selon les indications du sachet.",
+   "Monter en gastros huilés : béchamel, plaques de lasagnes, sauce aux légumes ; répéter 2 à 3 fois et terminer par la béchamel et le fromage râpé.",
+   "Cuire 30 minutes à 180 °C couvert d'aluminium, puis 10 à 15 minutes à découvert pour gratiner.",
+   "Laisser reposer 15 minutes hors du four avant de découper."
+  ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Aucune phase de préparation (lignes 21 à 22 vides entre « PHASES DE PREPARATION » et « RESTE(S) À PASSER »)."
-   ],
    [
     "à vérifier",
     "Origine vide (cellule I4)."
@@ -4311,10 +4426,6 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Ligne 18 (Feuilles de lasagnes) : Œufs ajouté (feuilles souvent aux œufs) ; à confirmer sur l'étiquette."
-   ],
-   [
-    "à vérifier",
-    "Ligne 19 (Béchamel) : sachet industriel (Lait, Gluten) sans équivalent VSG ; les VSG n'ont ni béchamel ni fromage, prévoir une dérivation VSG explicite."
    ],
    [
     "à vérifier",
@@ -4417,7 +4528,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Méditerranée",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Aubergines",
@@ -4493,6 +4604,14 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "+ fines herbes"
+   ],
+   [
+    "Fines herbes",
+    2,
+    "g",
+    "T",
+    "",
+    "Surgelées"
    ]
   ],
   "phases": [
@@ -4512,16 +4631,16 @@ window.POPOTE_FICHES = {
   ],
   "problemes": [
    [
-    "bloquant",
-    "Phase 6 (ligne 26) : « fines herbes » citées (et ligne 19 « + fines herbes ») mais absentes de la liste d'ingrédients ; aucune quantité."
-   ],
-   [
     "à vérifier",
     "Phases 2 et 3 (lignes 22-23) redondantes : les poivrons sont coupés deux fois (lamelles puis lanières)."
    ],
    [
     "à vérifier",
     "Ligne 18 Riz (60 g, « en accompagnement ») : aucune phase de cuisson ni de service."
+   ],
+   [
+    "à vérifier",
+    "Ligne 20 Fines herbes : absent du référentiel (nouvel ingrédient créé)."
    ]
   ],
   "source": {
@@ -4533,7 +4652,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Sucre roux",
@@ -4632,20 +4751,22 @@ window.POPOTE_FICHES = {
     "Garniture"
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Préparer en amont : éplucher et émincer les oignons, hacher l'ail ; laver les courgettes et les aubergines, les couper en dés ; laver et épépiner les poivrons verts, les couper en lanières. Tout organiser par bacs.",
+   "Griller les graines de courge à sec sur une plaque, au four à 160 °C, 10 à 15 minutes, jusqu'à ce qu'elles dorent. Réserver.",
+   "Délayer les cubes de bouillon de légumes dans l'eau chaude (quantité indiquée sur l'étiquette).",
+   "Cuire les nouilles de riz dans une grande quantité d'eau bouillante selon le temps indiqué sur le paquet, les égoutter et les rincer à l'eau froide pour qu'elles ne collent pas.",
+   "Dans une grande sauteuse (ou un wok), faire revenir les oignons et l'ail 2 minutes avec un peu de bouillon, puis ajouter les aubergines, les poivrons, les courgettes et les champignons surgelés. Cuire 10 minutes à feu vif en remuant, en mouillant de bouillon au besoin.",
+   "Ajouter les nouilles égouttées aux légumes et bien mélanger.",
+   "DÉRIVATION VSG — la sauce soja contient du gluten : AVANT de préparer la sauce, mélanger dans un bol dédié la part de sucre roux et de vinaigrette à l'huile de sésame des VSG, SANS sauce soja. Prélever la part VSG de nouilles aux légumes dans un gastro dédié et la napper de cette sauce. Ustensiles, planche, bac et louche dédiés, lavés juste avant ; bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche. Ensuite seulement, préparer la sauce du reste avec la sauce soja.",
+   "Sauce : mélanger le sucre roux, la vinaigrette à l'huile de sésame (bouteille spéciale, bien agitée) et la sauce soja. La verser sur les nouilles aux légumes et mélanger sur le feu jusqu'à ce que tout soit bien chaud.",
+   "Au service, parsemer de graines de courge grillées et de graines de sésame (part VSG comprise, avec une cuillère dédiée)."
+  ],
   "conseils": [],
   "problemes": [
    [
-    "bloquant",
-    "Lignes 25-30 : phases de préparation vides (numéros 1. à 5. sans texte)."
-   ],
-   [
     "à vérifier",
     "Ligne 12 : aucun remplaçant G pour la sauce soja (ex. Tamari sans gluten) ; la version VSG perd la sauce soja."
-   ],
-   [
-    "à vérifier",
-    "Ligne 19 : bouillon de légumes en cubes = Céleri ; peut contenir du Gluten selon la marque : n'acheter qu'un bouillon étiqueté sans gluten (sinon la version VSG n'est plus sans gluten)."
    ],
    [
     "à vérifier",
@@ -4654,6 +4775,10 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Origine vide dans le Sheets (I4)."
+   ],
+   [
+    "à vérifier",
+    "Aucune matière grasse dans la liste : les légumes sont revenus au bouillon (seul liquide de cuisson listé). Ajouter une huile si l'équipe préfère les faire sauter à l'huile."
    ]
   ],
   "source": {
@@ -4665,7 +4790,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "Méditerranée",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Riz",
@@ -4761,6 +4886,37 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "≈ 2 c. à café par personne"
+   ],
+   [
+    "Courgettes",
+    30,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Citrons jaunes",
+    0.1,
+    "pièce",
+    "T",
+    "",
+    "Garniture optionnelle (phases 6 et 8), en quartiers"
+   ],
+   [
+    "Olives vertes",
+    7,
+    "g",
+    "T",
+    "",
+    "Garniture optionnelle (phases 6 et 8)"
+   ],
+   [
+    "Persil",
+    0.01,
+    "pièce",
+    "T",
+    "",
+    "Garniture optionnelle (phases 6 et 8), haché"
    ]
   ],
   "phases": [
@@ -4778,24 +4934,12 @@ window.POPOTE_FICHES = {
   ],
   "problemes": [
    [
-    "bloquant",
-    "Phase 2 (ligne 25) : « la courgette » est citée mais absente de la liste d'ingrédients ; quantité inconnue. Ajouter la ligne ou retirer la mention."
-   ],
-   [
-    "à vérifier",
-    "Phases 6 et 8 (lignes 29, 31) : garniture citron, olives, persil absente de la liste (présentée comme option en phase 8). Ajouter les lignes ou marquer la phase 6 comme optionnelle."
-   ],
-   [
     "à vérifier",
     "Phase 2 (ligne 25) : « faire revenir l'oignon et l'ail » alors que seul l'ail en poudre est listé, ajouté en phase 3. Doublon à clarifier."
    ],
    [
     "à vérifier",
     "Phases 5 et 7 : « éteindre le feu 10 min avant la fin » puis « augmenter le feu les 2 dernières minutes » (socarrat) : consignes contradictoires."
-   ],
-   [
-    "à vérifier",
-    "Ligne 11 Bouillon de légumes (cubes) : Céleri ; acheter un bouillon étiqueté sans gluten (VSG)."
    ]
   ],
   "source": {
@@ -4807,7 +4951,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Moyen-Orient",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pains pita",
@@ -4918,6 +5062,14 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "≈ 1/2 c. à café par personne"
+   ],
+   [
+    "Sucre",
+    1.25,
+    "g",
+    "T",
+    "",
+    "Sauce au yaourt (phase 3)"
    ]
   ],
   "phases": [
@@ -4929,10 +5081,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 3 (C28) : « le sucre » cité dans la sauce mais absent de la liste ; quantité inconnue."
-   ],
    [
     "à vérifier",
     "Pains pita (ligne 10) : peuvent contenir Sésame ou Lait selon la marque."
@@ -5068,7 +5216,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Italie",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pâtes",
@@ -5151,6 +5299,43 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Cuisson de la sauce"
+   ],
+   [
+    "Curcuma",
+    1,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Harissa",
+    1,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Ail en poudre",
+    0.3,
+    "g",
+    "T",
+    "",
+    "« Ail moulu » de la phase 3"
+   ],
+   [
+    "Origan",
+    0.4,
+    "g",
+    "T",
+    ""
+   ],
+   [
+    "Basilic",
+    0.13,
+    "pièce",
+    "T",
+    "",
+    "En bottes"
    ]
   ],
   "phases": [
@@ -5165,10 +5350,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phases 3, 5 et 6 (lignes 24, 26, 27) : curcuma, harissa, ail moulu, piment rouge, origan et basilic sont cités mais absents de la liste : quantités inconnues (ne pas deviner). Ajouter les lignes dans le Sheets."
-   ],
    [
     "à vérifier",
     "Ligne 16 / phase 2 : champignons surgelés, mais la phase dit « laver et couper en fines lamelles »."
@@ -5314,7 +5495,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Carottes",
@@ -5364,6 +5545,22 @@ window.POPOTE_FICHES = {
     "ml",
     "T",
     ""
+   ],
+   [
+    "Thym",
+    0.3,
+    "g",
+    "T",
+    "",
+    "Phase 5"
+   ],
+   [
+    "Romarin",
+    0.2,
+    "g",
+    "T",
+    "",
+    "Phase 5"
    ]
   ],
   "phases": [
@@ -5375,12 +5572,7 @@ window.POPOTE_FICHES = {
    "Rectifier l’assaisonnement."
   ],
   "conseils": [],
-  "problemes": [
-   [
-    "bloquant",
-    "Phase 5 (ligne 22) : « thym » et « romarin » cités mais absents de la liste d'ingrédients ; aucune quantité."
-   ]
-  ],
+  "problemes": [],
   "source": {
    "onglet": "Poêlée aux légumes racines et",
    "gid": 295469599
@@ -5451,7 +5643,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Salade verte",
@@ -5529,6 +5721,13 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Paprika fumé",
+    1,
+    "g",
+    "T",
+    ""
    ]
   ],
   "phases": [
@@ -5536,18 +5735,11 @@ window.POPOTE_FICHES = {
    "Assaisonner : lorsque les légumes commencent à être bien chauds et que l'excédent d'eau s'est évaporé, ajouter : ail ; paprika fumé ; cumin ; herbes de Provence ; poivre. Mélanger délicatement.",
    "Ajouter la tomate : incorporer les 5 kg de tomates concassées. Poursuivre la cuisson 10 à 15 minutes à découvert, jusqu'à obtenir une sauce qui enrobe les légumes sans être liquide.",
    "Ajouter les pois chiches : ajouter les pois chiches égouttés en fin de cuisson. Mélanger délicatement pour éviter de les écraser.",
-   "Finaliser : ajouter le jus de citron et le persil. Goûter et rectifier le sel."
+   "Finaliser : ajouter le jus de citron et le persil. Goûter et rectifier le sel.",
+   "Pommes de terre — à lancer en même temps que la phase 1 : éplucher les pommes de terre, les couper en dés, les disposer dans des plaques à four avec un filet d'huile d'olive, saler, et cuire au four à 200 °C pendant 20 minutes. Les ajouter à la poêlée avec les pois chiches (phase 4) et mélanger délicatement."
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 2 (ligne 22) : « paprika fumé » cité mais absent de la liste d'ingrédients ; quantité inconnue."
-   ],
-   [
-    "bloquant",
-    "Ligne 20 Pommes de terre (60 g/pers., 3 kg) : utilisées dans aucune phase ; aucune consigne de cuisson."
-   ],
    [
     "à vérifier",
     "Ligne 10 Salade verte : utilisée dans aucune phase (accompagnement ?). Quantité 0,09 × 50 = 4,5 → 5 pièces : cohérent (arrondi à la salade entière)."
@@ -5570,7 +5762,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pommes de terre",
@@ -5640,6 +5832,22 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Quelques gouttes par personne"
+   ],
+   [
+    "Paprika",
+    1,
+    "g",
+    "T",
+    "",
+    "Pour dorer le tofu (phase 6)"
+   ],
+   [
+    "Cumin",
+    1,
+    "g",
+    "T",
+    "",
+    "Pour dorer le tofu (phase 6)"
    ]
   ],
   "phases": [
@@ -5656,10 +5864,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 6 (C25) : « paprika + cumin » cités pour dorer le tofu mais absents de la liste ; quantités inconnues."
-   ],
    [
     "à vérifier",
     "Phase 2 (C21) : « assaisonner des herbes » — herbes non précisées (seul le persil, ligne 15, est listé)."
@@ -5686,7 +5890,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Carottes",
@@ -5738,6 +5942,13 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "≈ 1 c. à café par personne"
+   ],
+   [
+    "Thym",
+    0.3,
+    "g",
+    "T",
+    ""
    ]
   ],
   "phases": [
@@ -5748,10 +5959,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 1 cite le thym, absent de la liste d’ingrédients : quantité inconnue."
-   ],
    [
     "à vérifier",
     "Phase 2 « maïzena » = L16 Fécule de maïs."
@@ -5774,7 +5981,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Courgettes",
@@ -5846,6 +6053,22 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Cuisson des légumes"
+   ],
+   [
+    "Thym",
+    0.3,
+    "g",
+    "T",
+    "",
+    "Phase 4"
+   ],
+   [
+    "Laurier (feuilles)",
+    0.1,
+    "pièce",
+    "T",
+    "",
+    "Phase 4"
    ]
   ],
   "phases": [
@@ -5857,10 +6080,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 4 (ligne 24) : thym, laurier et herbes de Provence cités mais absents de la liste."
-   ],
    [
     "à vérifier",
     "Lignes 14, 16, 17, 18 : tofu, ail, protéines de soja et riz ne sont pas cités explicitement dans les phases (pas de réhydratation des protéines de soja ni de cuisson du riz)."
@@ -5875,66 +6094,87 @@ window.POPOTE_FICHES = {
   "type": "Repas complet",
   "regime": "Végétarien",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
-    "Potimarron",
-    160,
-    "g",
-    "T",
-    ""
-   ],
-   [
-    "Châtaignes cuites",
-    50,
-    "g",
-    "T",
-    ""
-   ],
-   [
-    "Oignons",
-    60,
+    "Panais",
+    167,
     "g",
     "T",
     "",
-    "30 g pour le velouté + 30 g pour la farce du feuilleté"
+    "Velouté (1 kg pour 6)"
+   ],
+   [
+    "Poires",
+    0.5,
+    "pièce",
+    "T",
+    "",
+    "1/3 dans le velouté, 1/6 en dés pour la garniture (3 poires pour 6)"
    ],
    [
     "Bouillon de légumes (cubes)",
-    260,
-    "ml",
+    0.5,
+    "pièce",
     "T",
     "Céleri",
-    "Bouillon préparé : 180 ml pour le velouté + 80 ml pour la sauce"
+    "1/3 de cube pour le velouté + 1/6 pour la sauce"
    ],
    [
     "Crème de soja",
-    30,
+    7.5,
     "ml",
     "T",
-    "Soja"
+    "Soja",
+    "Velouté (« Sojami cuisine », 3 c. à soupe pour 6)"
    ],
    [
-    "Huile de tournesol",
-    5,
+    "Jus de citron",
+    2,
     "ml",
     "T",
-    ""
+    "Sulfites",
+    "Un filet sur les dés de poire"
    ],
    [
-    "Noisettes concassées",
+    "Flocons d'avoine sans gluten",
     8,
     "g",
     "T",
+    "",
+    "Granola salé (50 g pour 6)"
+   ],
+   [
+    "Noisettes concassées",
+    5,
+    "g",
+    "T",
     "Fruits à coque",
-    "Facultatif, pour le velouté"
+    "Granola salé (une poignée pour 6)"
+   ],
+   [
+    "Huile de tournesol",
+    7.5,
+    "ml",
+    "T",
+    "",
+    "2,5 ml pour le granola + 5 ml pour la farce"
+   ],
+   [
+    "Sel fin",
+    0.4,
+    "g",
+    "T",
+    "",
+    "Fleur de sel du granola"
    ],
    [
     "Champignons de Paris frais",
     150,
     "g",
     "T",
-    ""
+    "",
+    "Farce du feuilleté"
    ],
    [
     "Lentilles vertes",
@@ -5943,6 +6183,14 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "35 g crues = 100 g cuites par personne"
+   ],
+   [
+    "Oignons",
+    30,
+    "g",
+    "T",
+    "",
+    "Farce du feuilleté"
    ],
    [
     "Ail",
@@ -5969,10 +6217,11 @@ window.POPOTE_FICHES = {
    ],
    [
     "Moutarde",
-    20,
+    5,
     "g",
     "T",
-    "Moutarde, Sulfites"
+    "Moutarde, Sulfites",
+    "1 c. à café par personne"
    ],
    [
     "Parmesan râpé",
@@ -5995,7 +6244,7 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     "",
-    "Sauce (« beurre ou margarine » dans le menu)"
+    "Sauce (« beurre ou margarine »)"
    ],
    [
     "Fécule de maïs",
@@ -6006,38 +6255,29 @@ window.POPOTE_FICHES = {
     "Sauce (Maïzena)"
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Velouté : éplucher les panais et les deux tiers des poires, les couper en morceaux. Les mettre dans une grande marmite, couvrir d'eau (environ 17 cl par personne), ajouter les cubes de bouillon (1/3 de cube par personne) et cuire 20 minutes à frémissement.",
+   "Ajouter la crème de soja et mixer finement. Rectifier l'assaisonnement et garder au chaud.",
+   "Granola salé : mélanger les flocons d'avoine, les noisettes concassées, l'huile (2,5 ml par personne) et la fleur de sel. Étaler sur une plaque et cuire 10 minutes à 180 °C en remuant à mi-cuisson. Laisser refroidir.",
+   "Garniture : couper le reste des poires en petits dés et les arroser de jus de citron.",
+   "Farce : cuire les lentilles 20 à 25 minutes dans l'eau non salée, égoutter.",
+   "Faire revenir les oignons émincés et l'ail dans l'huile, ajouter les champignons émincés et cuire jusqu'à ce que leur eau s'évapore. Ajouter les lentilles, les noix concassées et la moutarde, mélanger.",
+   "DÉRIVATION VSG — avant d'ajouter le parmesan, prélever la part de farce des VSG dans un bac dédié (ustensiles lavés juste avant), étiqueté « VSG » : elle est servie chaude en ramequin, sans pâte feuilletée.",
+   "Ajouter le parmesan au reste de la farce. Garnir les parts de pâte feuilletée, refermer et cuire environ 25 minutes à 200 °C, jusqu'à ce que la pâte soit dorée.",
+   "Sauce : faire suer les échalotes ciselées dans la margarine, mouiller avec le bouillon (environ 8 cl par personne, 1/6 de cube), porter à frémissement puis lier avec la fécule délayée dans un peu d'eau froide. Cuire 2 minutes en remuant.",
+   "Servir le velouté avec les dés de poire et le granola, puis le feuilleté nappé de sauce (farce seule pour les VSG)."
+  ],
   "conseils": [
-   "Velouté de potimarron aux châtaignes, puis feuilleté champignons, lentilles et noix, sauce à l'échalote."
+   "Velouté de panais à la poire (recette chefsimon.com, « Dans la cuisine de Gin », pour 6) à la place du velouté de potimarron, puis feuilleté champignons, lentilles et noix, sauce à l'échalote."
   ],
   "problemes": [
    [
-    "bloquant",
-    "Aucune phase de préparation : le menu du 24/12 au soir (Semaine 51 (19-25/12), onglet MeS) ne donne que les ingrédients."
+    "à vérifier",
+    "Flocons d'avoine : à acheter certifiés sans gluten pour les VSG."
    ],
    [
     "à vérifier",
-    "Pâte feuilletée (gluten, souvent pur beurre) sans remplaçant VSG : prévoir une pâte sans gluten et vegan, ou servir la farce seule aux VSG."
-   ],
-   [
-    "à vérifier",
-    "Noix : 25 g × 60 = 1,5 kg, mais 2 kg dans le menu. Échalotes : 20 g × 60 = 1,2 kg, mais 1 kg. Oignons du feuilleté : 1,8 kg calculés, 2 kg dans le menu."
-   ],
-   [
-    "à vérifier",
-    "Moutarde : 20 g par personne (1,2 kg pour 60), quantité élevée à confirmer."
-   ],
-   [
-    "à vérifier",
-    "Bouillon : le menu donne des litres de bouillon (10,8 L + 5 L pour 60) ; nombre de cubes à déduire de l'étiquette, à acheter sans gluten."
-   ],
-   [
-    "à vérifier",
-    "« Beurre ou margarine » : margarine végétale retenue pour que la sauce convienne aux VSG ; vérifier l'étiquette (soja, lait)."
-   ],
-   [
-    "à vérifier",
-    "Parmesan : présure animale en général, pas strictement végétarien ; type d'huile et de lentilles non précisés (tournesol, vertes retenues)."
+    "Parmesan : présure animale en général, pas strictement végétarien."
    ]
   ],
   "source": {
@@ -6144,10 +6384,6 @@ window.POPOTE_FICHES = {
   "problemes": [
    [
     "à vérifier",
-    "Bouillon de légumes (C11) servi à tous, y compris aux VSG : les cubes contiennent souvent du gluten et parfois du lait ; n'utiliser qu'un bouillon étiqueté sans gluten et sans lait (phase 6 et note H25). Céleri déclaré."
-   ],
-   [
-    "à vérifier",
     "Bouillon : 6 cubes = 6 L de bouillon (phase 2) pour 4,4 kg de riz arborio, soit environ 1,4 L par kg ; un risotto en absorbe habituellement 2,5 à 3 L par kg. Quantité à confirmer."
    ],
    [
@@ -6172,7 +6408,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "Asie",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Oignons",
@@ -6216,6 +6452,14 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     "Soja"
+   ],
+   [
+    "Carottes",
+    30,
+    "g",
+    "T",
+    "",
+    "En petits dés (phase 4)"
    ]
   ],
   "phases": [
@@ -6241,8 +6485,8 @@ window.POPOTE_FICHES = {
     "Tofu fumé (ligne 15) n'est cité dans aucune phase ; les œufs n'ont pas de phase de cuisson (omelette/brouillés)."
    ],
    [
-    "bloquant",
-    "Phase 4 (ligne 20) cite « carottes » alors qu'elles sont absentes de la liste : quantité inconnue. Ajouter la ligne dans le Sheets ou retirer la mention."
+    "à vérifier",
+    "Carottes : aucune phase de cuisson (seulement mélangées en phase 4) ; les cuire avec les petits pois (phase 2) ?"
    ]
   ],
   "source": {
@@ -6254,7 +6498,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Feuilles de riz",
@@ -6347,13 +6591,19 @@ window.POPOTE_FICHES = {
     "Pour la sauce"
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Cuire les vermicelles de riz quelques minutes dans une grande marmite d'eau bouillante, les égoutter, les rafraîchir à l'eau froide et bien les égoutter.",
+   "Laver les légumes. Éplucher et râper les carottes, râper grossièrement les concombres, épépiner les poivrons et les tailler en fines lanières.",
+   "Couper le tofu fumé en bâtonnets. Laver et effeuiller la menthe et la coriandre.",
+   "Sauce : mélanger le sucre roux, le vinaigre de riz et l'huile de sésame jusqu'à ce que le sucre soit dissous.",
+   "DÉRIVATION VSG — AVANT d'ajouter la sauce soja (elle contient du gluten) : prélever la part de sauce des VSG dans un bol dédié, fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche. Ustensiles dédiés, lavés juste avant.",
+   "Ajouter ensuite la sauce soja au reste de la sauce et mélanger.",
+   "Tremper les feuilles de riz une à une environ 1 minute dans un grand plat d'eau tiède, jusqu'à ce qu'elles soient souples, puis les poser sur le plan de travail.",
+   "Disposer au centre de chaque feuille les vermicelles, les carottes, le concombre, le poivron, le tofu, la menthe et la coriandre. Replier le bas, puis les côtés, et rouler en serrant fermement.",
+   "Réserver les rouleaux au frais sous film et les servir avec la sauce en coupelles."
+  ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Ligne 23 : aucune phase de préparation (seul l'intitulé « PHASES DE PREPARATION »)."
-   ],
    [
     "à vérifier",
     "Ligne 20 : aucun remplaçant G pour la sauce soja (ex. Tamari sans gluten) ; la sauce VSG n'a plus de base salée."
@@ -6380,7 +6630,7 @@ window.POPOTE_FICHES = {
   "type": "Repas complet",
   "regime": "Végétarien",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Riz",
@@ -6483,13 +6733,18 @@ window.POPOTE_FICHES = {
     ""
    ]
   ],
-  "phases": [],
+  "phases": [
+   "Cuire le riz 10 à 12 minutes dans une grande marmite d'eau bouillante salée, l'égoutter, le rincer à l'eau froide et le laisser refroidir en gastro.",
+   "Cuire les œufs 10 minutes dans l'eau bouillante, les plonger dans l'eau froide, les écaler et les couper en quartiers. Réserver au frais.",
+   "Laver et éplucher les carottes, puis les râper. Laver les concombres et les radis : concombres en dés, radis en rondelles. Couper les pommes en dés. Égoutter le maïs. Couper l'emmental en dés.",
+   "Vinaigrette : fouetter la moutarde, le vinaigre de cidre, le sel et le poivre, puis ajouter l'huile d'olive en filet.",
+   "DÉRIVATION VSG — à faire EN PREMIER, avant d'ajouter le miel à la vinaigrette et avant de toucher aux œufs et à l'emmental : prélever la part de vinaigrette des VSG. Dans un bac dédié, mélanger la part VSG de riz, carottes, concombres, radis, pommes et maïs avec les pois chiches égouttés et rincés, la vinaigrette sans miel, puis parsemer de graines de tournesol. Aucun œuf, aucun emmental, aucun miel. Ustensiles, planche, bac et louche dédiés, lavés juste avant ; bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche.",
+   "Ajouter le miel au reste de la vinaigrette et bien fouetter.",
+   "Dans les gastros, mélanger le riz, les carottes, les concombres, les radis, les pommes, le maïs et l'emmental avec la vinaigrette. Rectifier l'assaisonnement.",
+   "Disposer les quartiers d'œufs sur la salade. Réserver au frais jusqu'au service."
+  ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Ligne 24 : « PHASES DE PREPARATION » sans aucune phase. Recette inexploitable en cuisine."
-   ],
    [
     "à vérifier",
     "Ligne 23 Miel : pas de remplaçant G pour la vinaigrette VSG (ex. sirop d'érable). Le plat reste cohérent sans miel."
@@ -6828,7 +7083,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Haricots verts",
@@ -6872,6 +7127,13 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Tomates",
+    60,
+    "g",
+    "T",
+    ""
    ]
   ],
   "phases": [
@@ -6882,10 +7144,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phases 2 et 4 (lignes 18 et 20) : « tomates » citées mais absentes de la liste d'ingrédients ; aucune quantité."
-   ],
    [
     "à vérifier",
     "Maïs (ligne 15), ingrédient du titre, n'est cité dans aucune phase."
@@ -7132,7 +7390,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "Italie",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Courgettes",
@@ -7163,6 +7421,14 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     "Fruits à coque"
+   ],
+   [
+    "Citrons jaunes",
+    0.1,
+    "pièce",
+    "T",
+    "",
+    "Zeste (phase 3)"
    ]
   ],
   "phases": [
@@ -7173,10 +7439,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phase 3 cite le zeste de citron : impossible avec L11 Jus de citron, et « Citrons jaunes » absents de la liste : quantité inconnue."
-   ],
    [
     "à vérifier",
     "Allergène Sulfites : Jus de citron (en bouteille) : contient souvent des sulfites (E224) — vérifier l'étiquette. Fiche Sheets = NON."
@@ -7562,14 +7824,6 @@ window.POPOTE_FICHES = {
    ],
    [
     "à vérifier",
-    "Ligne 22 : bouillon de légumes en cubes = Céleri ; peut contenir du Gluten selon la marque : n'acheter qu'un bouillon étiqueté sans gluten (sinon la version VSG n'est plus sans gluten)."
-   ],
-   [
-    "à vérifier",
-    "Tableau Sheets : Gluten OUI, alors qu'aucun ingrédient n'en contient sauf éventuellement le bouillon (ligne 22). Gluten non retenu ; à confirmer avec l'étiquette du bouillon."
-   ],
-   [
-    "à vérifier",
     "Origine vide dans le Sheets (I4)."
    ]
   ],
@@ -7582,7 +7836,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Semoule de couscous",
@@ -7684,6 +7938,14 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "≈ 1/4 c. à café par personne"
+   ],
+   [
+    "Citrons jaunes",
+    0.1,
+    "pièce",
+    "T",
+    "",
+    "Zeste (phase 8)"
    ]
   ],
   "phases": [
@@ -7700,12 +7962,7 @@ window.POPOTE_FICHES = {
   "conseils": [
    "Les légumes et les amandes s’ajoutent au service, jamais à l’avance. Le taboulé gagne à reposer 1 h au froid une fois assemblé (sans les amandes). Sulfites possibles selon les figues sèches — vérifier l’étiquette."
   ],
-  "problemes": [
-   [
-    "bloquant",
-    "Phase 8 (ligne 32) : « le zeste de citron » est cité mais seul le « Jus de citron » est listé ; citrons entiers absents, quantité inconnue. Ajouter « Citrons jaunes » ou retirer le zeste."
-   ]
-  ],
+  "problemes": [],
   "source": {
    "onglet": "Taboulé à la figue",
    "gid": 1596859561
@@ -7831,7 +8088,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Vegan",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Tofu nature",
@@ -7903,6 +8160,22 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Huile d'olive",
+    10,
+    "ml",
+    "T",
+    "",
+    "Potatoes + cuisson du tofu"
+   ],
+   [
+    "Paprika",
+    1,
+    "g",
+    "T",
+    "",
+    "Potatoes"
    ]
   ],
   "phases": [
@@ -7923,10 +8196,6 @@ window.POPOTE_FICHES = {
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Phases (B21) : huile d’olive (potatoes), huile de cuisson du tofu et paprika cités mais absents de la liste : quantités inconnues."
-   ],
    [
     "à vérifier",
     "Phase « Tofu » : note interne « peux-tu le nommer correctement ? » laissée telle quelle, à reformuler."
@@ -8018,7 +8287,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Pommes de terre",
@@ -8048,21 +8317,27 @@ window.POPOTE_FICHES = {
     "g",
     "T",
     ""
+   ],
+   [
+    "Huile d'olive",
+    5,
+    "ml",
+    "T",
+    "",
+    "Cuisson des pommes de terre et des oignons (phase 3)"
    ]
   ],
   "phases": [
-   "DÉRIVATION VSG (fiche sans phases : à compléter) — préparée EN PREMIER : dans un cul-de-poule dédié, fouetter la farine de pois chiche (mention « sans gluten » vérifiée) avec l'eau froide (9 cl par personne), sel, poivre, sans grumeaux ; repos 10 min. Ajouter la part VSG de pommes de terre et d'oignons cuits, verser dans un gastro chemisé dédié, cuire 25 à 30 min à 180 °C (la lame doit ressortir sèche). Aucun œuf. Ustensiles, planche, bac et louche dédiés, lavés juste avant ; bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche. Au four, toujours au niveau le plus haut (rien ne doit couler dedans)."
+   "DÉRIVATION VSG — préparée EN PREMIER : dans un cul-de-poule dédié, fouetter la farine de pois chiche (mention « sans gluten » vérifiée) avec l'eau froide (9 cl par personne), sel, poivre, sans grumeaux ; repos 10 min. Ajouter la part VSG de pommes de terre et d'oignons cuits, verser dans un gastro chemisé dédié, cuire 25 à 30 min à 180 °C (la lame doit ressortir sèche). Aucun œuf. Ustensiles, planche, bac et louche dédiés, lavés juste avant ; bac fermé et étiqueté « VSG » ; nombre de parts = case « Vegan sans Gluten prévus » (D3) en haut de la fiche. Au four, toujours au niveau le plus haut (rien ne doit couler dedans).",
+   "Préchauffer le four à 190 °C. Éplucher et laver les pommes de terre, les couper en fines rondelles (robot) ; éplucher et émincer les oignons.",
+   "Disposer les pommes de terre et les oignons dans des gastros, arroser d'huile d'olive et mélanger. Cuire 20 à 25 minutes à 190 °C en remuant à mi-cuisson, jusqu'à ce que les pommes de terre soient tendres.",
+   "Prélever la part VSG de pommes de terre et d'oignons cuits avec une louche dédiée et l'ajouter à la pâte VSG (phase 1), AVANT tout contact avec les œufs. Baisser le four à 180 °C.",
+   "Dans un grand cul-de-poule, battre les œufs, saler et poivrer. Ajouter le reste des pommes de terre et des oignons, mélanger délicatement.",
+   "Verser dans des gastros chemisés de papier cuisson et lisser la surface. Cuire 25 à 30 minutes à 180 °C, jusqu'à ce que la lame d'un couteau ressorte propre.",
+   "Laisser tiédir quelques minutes, puis découper en parts."
   ],
   "conseils": [],
   "problemes": [
-   [
-    "bloquant",
-    "Pas de phases pour la version standard : les phases 2 à 7 (lignes 16-21) sont vides, seule la DÉRIVATION VSG est rédigée (elle-même indique « fiche sans phases : à compléter »). Cuisson des pommes de terre et des oignons, appareil aux œufs : rien n'est décrit."
-   ],
-   [
-    "à vérifier",
-    "Œufs (C11) cités dans aucune phase (seulement « Aucun œuf » pour les VSG). Pas de matière grasse dans la liste alors qu'il faut cuire pommes de terre et oignons : à compléter avec les phases."
-   ],
    [
     "à vérifier",
     "Farine de pois chiche (C12) : mention « sans gluten » à vérifier (risque de contamination croisée)."
@@ -8070,6 +8345,14 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Origine vide (I4)."
+   ],
+   [
+    "à vérifier",
+    "Phase 1 (C16) : la mention « (fiche sans phases : à compléter) » est désormais obsolète ; non modifiée (cellule non vide), à retirer à la main."
+   ],
+   [
+    "à vérifier",
+    "Phase 5 : sel et poivre cités mais non listés (comme dans la phase 1 et le reste de la bibliothèque)."
    ]
   ],
   "source": {
@@ -8143,7 +8426,7 @@ window.POPOTE_FICHES = {
   "type": "Plat",
   "regime": "Végétarien",
   "origine": "",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Courgettes",
@@ -8208,6 +8491,14 @@ window.POPOTE_FICHES = {
     "G",
     "Soja",
     "Version VSG — garniture protéinée à la place de l'œuf (dés poêlés)"
+   ],
+   [
+    "Herbes de Provence",
+    0.3,
+    "g",
+    "T",
+    "",
+    "Phase 2"
    ]
   ],
   "phases": [
@@ -8222,16 +8513,8 @@ window.POPOTE_FICHES = {
   "conseils": [],
   "problemes": [
    [
-    "bloquant",
-    "Ligne 20 (phase 2) : « herbes de Provence » citées mais absentes de la liste d'ingrédients (aucune quantité)."
-   ],
-   [
     "à vérifier",
     "Ligne 20 (phases 1-2) : « 1,5 kg d'oignons », « 500 ml d'huile », « 100 g d'ail » = le double de la liste (0,75 kg, 0,25 L, 0,05 kg pour 50) ; phases sans doute écrites pour 100 personnes. Se fier à la liste."
-   ],
-   [
-    "à vérifier",
-    "Ligne 15 : bouillon de légumes en cubes = Céleri ; peut contenir du Gluten selon la marque : n'acheter qu'un bouillon étiqueté sans gluten (sinon la version VSG n'est plus sans gluten)."
    ],
    [
     "à vérifier",
@@ -8313,10 +8596,6 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Sel / poivre cités dans les phases mais absents de la liste : laissés tels quels (non ajoutés)."
-   ],
-   [
-    "à vérifier",
-    "Ligne 15 Bouillon de légumes (cubes) : acheter un bouillon étiqueté sans gluten (VSG)."
    ]
   ],
   "source": {
@@ -8328,7 +8607,7 @@ window.POPOTE_FICHES = {
   "type": "Entrée",
   "regime": "Vegan",
   "origine": "France",
-  "valide": false,
+  "valide": true,
   "ing": [
    [
     "Petits pois",
@@ -8383,6 +8662,13 @@ window.POPOTE_FICHES = {
     "T",
     "",
     "Cuisson (phase 1)"
+   ],
+   [
+    "Ail",
+    1.25,
+    "g",
+    "T",
+    ""
    ]
   ],
   "phases": [
@@ -8398,20 +8684,12 @@ window.POPOTE_FICHES = {
   ],
   "problemes": [
    [
-    "bloquant",
-    "Phase 1 (C18) : « l'ail » cité mais absent de la liste ; quantité inconnue."
-   ],
-   [
     "à vérifier",
     "Note I25 du Sheets : « ⚠ Bouillon : vérifier la composition (céleri fréquent) » — Céleri retenu."
    ],
    [
     "à vérifier",
     "Phase 2 (C19) : eau 22 cl par personne citée mais pas en ligne d'ingrédient (non ajoutée, conformément aux consignes)."
-   ],
-   [
-    "à vérifier",
-    "Ligne 13 (Bouillon de légumes en cubes) : Céleri ; acheter un bouillon étiqueté sans gluten (VSG)."
    ]
   ],
   "source": {
@@ -8476,10 +8754,6 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Allergène Sulfites : Jus de citron (en bouteille) : contient souvent des sulfites (E224) — vérifier l'étiquette. Fiche Sheets = NON."
-   ],
-   [
-    "à vérifier",
-    "L12 Bouillon de légumes (cubes) : acheter un bouillon étiqueté sans gluten (VSG)."
    ]
   ],
   "source": {
@@ -8539,10 +8813,6 @@ window.POPOTE_FICHES = {
    [
     "à vérifier",
     "Ligne 13 (Mélange 4 épices) : 2 g par personne (100 g pour 50) paraît élevé pour un mélange aussi puissant."
-   ],
-   [
-    "à vérifier",
-    "Ligne 12 Bouillon de légumes (cubes) : acheter un bouillon étiqueté sans gluten (VSG)."
    ]
   ],
   "source": {

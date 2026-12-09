@@ -27,20 +27,20 @@ window.POPOTE_DONNEES = {
 
   /* Menu de la semaine 51/26 : [entrée, plat], pris parmi les recettes validées. */
   menu: {
-    midi: [["Coleslaw vegan", "Burger végétarien et Frites"],
-      ["Céleri rémoulade", "Cake méditerranéen poivron-tomate"],
-      ["Fondue aux poireaux", "Cake printanier petits pois-menthe"],
-      ["Gaspacho", "Chili sin Carne, riz"],
-      ["Houmous", "Clafoutis d'automne"],
-      ["Macédoine de légumes", "Couscous végétarien"],
-      ["Salade de betteraves", "Curry aux légumes et lait de coco vegan"]],
-    soir: [["Salade de chou blanc, pommes, raisins, graines", "Curry de butternut, pois chiches et épices douces"],
-      ["Salade de chou rouge", "Dahl de lentilles corail au lait de coco"],
-      ["Salade de concombre à la menthe", "Dahl de lentilles corail aux épinards"],
-      ["Salade de haricots verts et tomates", "Dahl de pois cassés aux carottes et lait de coco"],
-      ["Salade de lentilles vertes aux tomates séchées", "Flan de semoule et courgettes"],
-      ["Salade de pois chiches au concombre et à la feta", "Galettes de millet"],
-      ["Salade grecque", "Gratin de sarrasin aux poireaux"]]
+    midi: [["Caviar d'aubergines", "Burger végétarien et Frites"],
+      ["Céleri rémoulade", "Cake printanier petits pois-menthe"],
+      ["Gaspacho", "Couscous végétarien"],
+      ["Macédoine de légumes", "Curry vert"],
+      ["Râpée de carottes, orange-cumin", "Dahl de pois cassés aux carottes et lait de coco"],
+      ["Salade de chou blanc, pommes, raisins, graines", "Flan de Courgettes et de Patate douce"],
+      ["Salade de concombre à la menthe", "Frittata de haricots verts"]],
+    soir: [["Salade de haricots verts et tomates", "Gratin végan pommes de terre, poireaux, protéines de soja"],
+      ["Salade de pois chiches au concombre et à la feta", "Laksa (soupe thaï)"],
+      ["Salade grecque", "Lasagnes végétariennes d'été"],
+      ["Soupe mexicaine de maïs et aux légumes", "Paella végétarienne"],
+      ["Taboulé à la figue", "Poêlée aux légumes racines et pois chiches"],
+      ["Velouté de champignons végan", "Pâtes au pesto"],
+      ["Velouté de petits pois", "Quiche vegan au tofu soyeux"]]
   },
   /* Chefs lus dans la ROTA (lundi soir : personne). */
   chefs: { midi: ['Prénom', 'Prénom', 'Prénom', 'Prénom', 'Prénom', 'Prénom', 'Prénom'], soir: ['Prénom', 'Prénom', 'Prénom', '', 'Prénom', 'Prénom', 'Prénom'] },

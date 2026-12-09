@@ -44,9 +44,11 @@ window.POPOTE_INGREDIENTS = [
    "Dahl de pois cassés aux carottes et lait de coco",
    "Fajitas aux haricots rouges",
    "Falafels maison et houmous",
+   "Flan de Courgettes et de Patate douce",
    "Flan de semoule et potimarron",
    "Fondue aux poireaux",
    "Gratin de sarrasin aux poireaux",
+   "Hachis parmentier aux lentilles",
    "Haricots blancs mijotés à la tomate",
    "Houmous",
    "Lasagnes aux épinards et à la ricotta",
@@ -60,12 +62,13 @@ window.POPOTE_INGREDIENTS = [
    "Pâtes au pesto",
    "Pâtes bolognaises",
    "Ratatouille",
+   "Repas de fêtes",
    "Risotto crémeux aux tomates séchées",
    "Salade de concombre à la menthe",
    "Soupe mexicaine de maïs et aux légumes",
    "Velouté de courgettes",
    "Velouté de panais et céleri-rave",
-   "Repas de fêtes"
+   "Velouté de petits pois"
   ],
   "problemes": []
  },
@@ -83,7 +86,9 @@ window.POPOTE_INGREDIENTS = [
   "recettes": [
    "Gaspacho",
    "Gratin végan pommes de terre, poireaux, protéines de soja",
+   "Hachis parmentier aux lentilles",
    "Paella végétarienne",
+   "Pâtes bolognaises",
    "Tofu fumé grillé et potatoes"
   ],
   "problemes": [
@@ -183,6 +188,7 @@ window.POPOTE_INGREDIENTS = [
    "Gaspacho",
    "Poêlée de poivrons à l’ail et au basilic",
    "Pâtes au pesto",
+   "Pâtes bolognaises",
    "Salade grecque",
    "Tomates Mozzarella"
   ],
@@ -249,14 +255,14 @@ window.POPOTE_INGREDIENTS = [
    "Lasagnes d'aubergines",
    "Nouilles sautées aux légumes",
    "Paella végétarienne",
+   "Repas de fêtes",
    "Risotto crémeux aux tomates séchées",
    "Soupe mexicaine de maïs et aux légumes",
    "Velouté de courgettes",
    "Velouté de panais et céleri-rave",
    "Velouté de petits pois",
    "Velouté de poireaux",
-   "Velouté de potimarron au lait de coco et 4 épices",
-   "Repas de fêtes"
+   "Velouté de potimarron au lait de coco et 4 épices"
   ],
   "problemes": [
    "Unité Sheets « cubes » convertie en « pièce » (1 cube = 1 pièce).",
@@ -383,8 +389,10 @@ window.POPOTE_INGREDIENTS = [
    "Dahl de pois cassés aux carottes et lait de coco",
    "Fajitas aux haricots rouges",
    "Galettes de millet",
+   "Hachis parmentier aux lentilles",
    "Poêlée aux légumes racines et pois chiches",
    "Quiche vegan au tofu soyeux",
+   "Riz cantonnais",
    "Rouleaux de printemps",
    "Râpée de carottes, orange-cumin",
    "Salade complète de printemps",
@@ -409,8 +417,8 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Hachis parmentier aux lentilles",
-   "Salade de betteraves",
-   "Repas de fêtes"
+   "Repas de fêtes",
+   "Salade de betteraves"
   ],
   "problemes": []
  },
@@ -527,22 +535,6 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
-  "nom": "Châtaignes cuites",
-  "unite": "kg",
-  "synonymes": [],
-  "stock_securite": 0,
-  "prix": "",
-  "zone": "",
-  "fournisseur": "",
-  "conditionnement": "",
-  "allergenes": [],
-  "remplacant_vsg": "",
-  "recettes": [
-   "Repas de fêtes"
-  ],
-  "problemes": []
- },
- {
   "nom": "Ciboulette",
   "unite": "pièce",
   "synonymes": [],
@@ -610,7 +602,10 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Soupe mexicaine de maïs et aux légumes"
+   "Paella végétarienne",
+   "Salade de tagliatelles de courgette",
+   "Soupe mexicaine de maïs et aux légumes",
+   "Taboulé à la figue"
   ],
   "problemes": []
  },
@@ -714,6 +709,7 @@ window.POPOTE_INGREDIENTS = [
    "Curry vert",
    "Dahl de lentilles corail au lait de coco",
    "Dahl de pois cassés aux carottes et lait de coco",
+   "Falafels maison et houmous",
    "Laksa (soupe thaï)",
    "Rouleaux de printemps",
    "Soupe mexicaine de maïs et aux légumes"
@@ -796,6 +792,7 @@ window.POPOTE_INGREDIENTS = [
    "Lasagnes végétariennes d'été",
    "Moussaka végétarienne",
    "Nouilles sautées aux légumes",
+   "Paella végétarienne",
    "Ratatouille",
    "Salade de tagliatelles de courgette",
    "Soupe mexicaine de maïs et aux légumes",
@@ -840,9 +837,9 @@ window.POPOTE_INGREDIENTS = [
    "Pommes de terre aux carottes, petits pois et tofu vegan",
    "Pâtes gratinées aux légumes du soleil",
    "Quiche vegan au tofu soyeux",
+   "Repas de fêtes",
    "Risotto crémeux aux tomates séchées",
-   "Velouté de petits pois",
-   "Repas de fêtes"
+   "Velouté de petits pois"
   ],
   "problemes": []
  },
@@ -885,6 +882,7 @@ window.POPOTE_INGREDIENTS = [
    "Fajitas aux haricots rouges",
    "Falafels maison et houmous",
    "Houmous",
+   "Pommes de terre aux carottes, petits pois et tofu vegan",
    "Poêlée paysanne vegan aux pois chiches",
    "Râpée de carottes, orange-cumin",
    "Salade de concombre à la menthe",
@@ -910,8 +908,11 @@ window.POPOTE_INGREDIENTS = [
    "Curry de butternut, pois chiches et épices douces",
    "Dahl de pois cassés aux carottes et lait de coco",
    "Flan de Courgettes et de Patate douce",
+   "Frittata de haricots verts",
    "Galettes de millet",
+   "Hachis parmentier aux lentilles",
    "Paella végétarienne",
+   "Pâtes bolognaises",
    "Salade de pois chiches au concombre et à la feta"
   ],
   "problemes": []
@@ -1036,8 +1037,8 @@ window.POPOTE_INGREDIENTS = [
   ],
   "remplacant_vsg": "",
   "recettes": [
-   "Gratin végan pommes de terre, poireaux, protéines de soja",
-   "Brunch"
+   "Brunch",
+   "Gratin végan pommes de terre, poireaux, protéines de soja"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -1078,12 +1079,13 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Brunch",
    "Cake méditerranéen poivron-tomate",
    "Cake printanier petits pois-menthe",
    "Clafoutis d'automne",
+   "Gratin végan pommes de terre, poireaux, protéines de soja",
    "Lasagnes d'aubergines",
-   "Velouté de champignons végan",
-   "Brunch"
+   "Velouté de champignons végan"
   ],
   "problemes": []
  },
@@ -1099,10 +1101,10 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Brunch",
    "Cake méditerranéen poivron-tomate",
    "Cake printanier petits pois-menthe",
-   "Galettes de millet",
-   "Brunch"
+   "Galettes de millet"
   ],
   "problemes": [
    "À vérifier : risque de contamination au blé ; les fiches exigent la mention « sans gluten »."
@@ -1217,6 +1219,22 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Fines herbes",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Moussaka végétarienne"
+  ],
+  "problemes": []
+ },
+ {
   "nom": "Flageolets",
   "unite": "kg",
   "synonymes": [],
@@ -1231,6 +1249,24 @@ window.POPOTE_INGREDIENTS = [
    "Taboulé aux flageolets"
   ],
   "problemes": []
+ },
+ {
+  "nom": "Flocons d'avoine sans gluten",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Repas de fêtes"
+  ],
+  "problemes": [
+   "À vérifier : certifiés sans gluten (l'avoine contient du gluten sinon)."
+  ]
  },
  {
   "nom": "Flocons de pomme de terre",
@@ -1323,17 +1359,18 @@ window.POPOTE_INGREDIENTS = [
   ],
   "remplacant_vsg": "Flocons de pomme de terre",
   "recettes": [
+   "Brunch",
    "Fajitas aux haricots rouges",
    "Flan de semoule et courgettes",
    "Flan de semoule et potimarron",
    "Gratin de sarrasin aux poireaux",
    "Hachis parmentier aux lentilles",
+   "Lasagnes aux épinards et à la ricotta",
    "Lasagnes d'aubergines",
    "Lasagnes végétariennes d'été",
    "Pâtes au pesto",
    "Pâtes bolognaises",
-   "Pâtes gratinées aux légumes du soleil",
-   "Brunch"
+   "Pâtes gratinées aux légumes du soleil"
   ],
   "problemes": [
    "Remplaçant VSG : Remplaçant uniquement dans Hachis parmentier aux lentilles (Flocons de pomme de terre en topping) ; supprimé ailleurs (Fajitas, Flans de semoule, Gratin de sarrasin, Lasagnes d'aubergines, Pâtes au pesto, Pâtes bolognaises, Pâtes gratinées) ; Lasagnes végétariennes d'été : aucune dérivation VSG (fiche sans phases)."
@@ -1367,6 +1404,7 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Brunch",
    "Cake méditerranéen poivron-tomate",
    "Cake printanier petits pois-menthe",
    "Clafoutis d'automne",
@@ -1374,8 +1412,7 @@ window.POPOTE_INGREDIENTS = [
    "Flan de semoule et courgettes",
    "Gratin de sarrasin aux poireaux",
    "Quiche vegan au tofu soyeux",
-   "Repas de fêtes",
-   "Brunch"
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -1449,6 +1486,22 @@ window.POPOTE_INGREDIENTS = [
   "recettes": [
    "Nouilles sautées aux légumes",
    "Râpée de carottes, orange-cumin"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Graines de lin moulues",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Brunch"
   ],
   "problemes": []
  },
@@ -1569,7 +1622,9 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Couscous végétarien"
+   "Couscous végétarien",
+   "Hachis parmentier aux lentilles",
+   "Pâtes bolognaises"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -1592,7 +1647,8 @@ window.POPOTE_INGREDIENTS = [
    "Haricots blancs mijotés à la tomate",
    "Lasagnes d'aubergines",
    "Poêlée paysanne vegan aux pois chiches",
-   "Tofu fumé grillé et potatoes"
+   "Tofu fumé grillé et potatoes",
+   "Velouté de courgettes"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -1619,6 +1675,7 @@ window.POPOTE_INGREDIENTS = [
    "Coleslaw vegan",
    "Couscous végétarien",
    "Curry vert",
+   "Fajitas aux haricots rouges",
    "Falafels maison et houmous",
    "Flan de Courgettes et de Patate douce",
    "Flan de semoule et potimarron",
@@ -1660,7 +1717,9 @@ window.POPOTE_INGREDIENTS = [
    "Soupe mexicaine de maïs et aux légumes",
    "Taboulé aux flageolets",
    "Taboulé à la figue",
+   "Tofu fumé grillé et potatoes",
    "Tomates Mozzarella",
+   "Tortilla de pommes de terre",
    "Velouté de champignons végan",
    "Velouté de courgettes",
    "Velouté de petits pois"
@@ -1699,13 +1758,13 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Brunch",
    "Chili sin Carne, riz",
    "Curry de butternut, pois chiches et épices douces",
    "Dahl de lentilles corail au lait de coco",
    "Dahl de lentilles corail aux épinards",
    "Dahl de pois cassés aux carottes et lait de coco",
-   "Repas de fêtes",
-   "Brunch"
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -1742,12 +1801,14 @@ window.POPOTE_INGREDIENTS = [
    "Caviar d'aubergines",
    "Coleslaw vegan",
    "Céleri rémoulade",
+   "Falafels maison et houmous",
    "Houmous",
    "Laksa (soupe thaï)",
    "Pains pita garnis",
    "Pommes de terre aux carottes, petits pois et tofu vegan",
    "Poêlée paysanne vegan aux pois chiches",
    "Pâtes au pesto",
+   "Repas de fêtes",
    "Risotto crémeux aux tomates séchées",
    "Salade de chou rouge",
    "Salade de concombre à la menthe",
@@ -1760,6 +1821,24 @@ window.POPOTE_INGREDIENTS = [
   "problemes": [
    "À vérifier : jus de citron en bouteille souvent conservé au disulfite (Sulfites) ; le jus pressé n'en contient pas."
   ]
+ },
+ {
+  "nom": "Jus de citron vert",
+  "unite": "L",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [
+   "Sulfites"
+  ],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Burritos végétariens"
+  ],
+  "problemes": []
  },
  {
   "nom": "Ketchup",
@@ -1835,6 +1914,7 @@ window.POPOTE_INGREDIENTS = [
   ],
   "remplacant_vsg": "",
   "recettes": [
+   "Brunch",
    "Cake méditerranéen poivron-tomate",
    "Cake printanier petits pois-menthe",
    "Clafoutis d'automne",
@@ -1860,6 +1940,7 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Ratatouille",
    "Risotto crémeux aux tomates séchées",
    "Soupe mexicaine de maïs et aux légumes"
   ],
@@ -1897,9 +1978,9 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Hachis parmentier aux lentilles",
+   "Repas de fêtes",
    "Salade de lentilles vertes aux tomates séchées",
-   "Salade lentilles, câpres et échalotes",
-   "Repas de fêtes"
+   "Salade lentilles, câpres et échalotes"
   ],
   "problemes": []
  },
@@ -1915,9 +1996,9 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Brunch",
    "Cake méditerranéen poivron-tomate",
-   "Cake printanier petits pois-menthe",
-   "Brunch"
+   "Cake printanier petits pois-menthe"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -2039,6 +2120,7 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Cake printanier petits pois-menthe",
+   "Falafels maison et houmous",
    "Rouleaux de printemps",
    "Salade de concombre à la menthe",
    "Taboulé à la figue",
@@ -2124,11 +2206,11 @@ window.POPOTE_INGREDIENTS = [
    "Macédoine de légumes",
    "Pommes de terre aux carottes, petits pois et tofu vegan",
    "Quiche vegan au tofu soyeux",
+   "Repas de fêtes",
    "Râpée de carottes, orange-cumin",
    "Salade complète de printemps",
    "Salade de chou blanc, pommes, raisins, graines",
-   "Salade de chou rouge",
-   "Repas de fêtes"
+   "Salade de chou rouge"
   ],
   "problemes": [
    "Moutarde de Dijon : contient généralement du disulfite (Sulfites)."
@@ -2167,6 +2249,8 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Flan de Courgettes et de Patate douce",
+   "Flan de semoule et potimarron",
    "Fondue aux poireaux",
    "Gratin végan pommes de terre, poireaux, protéines de soja",
    "Lasagnes aux épinards et à la ricotta"
@@ -2302,6 +2386,7 @@ window.POPOTE_INGREDIENTS = [
    "Pâtes bolognaises",
    "Pâtes gratinées aux légumes du soleil",
    "Ratatouille",
+   "Repas de fêtes",
    "Risotto crémeux aux tomates séchées",
    "Riz cantonnais",
    "Semoule aux pois chiches et à la tomate",
@@ -2311,8 +2396,7 @@ window.POPOTE_INGREDIENTS = [
    "Velouté de courgettes",
    "Velouté de panais et céleri-rave",
    "Velouté de petits pois",
-   "Velouté de poireaux",
-   "Repas de fêtes"
+   "Velouté de poireaux"
   ],
   "problemes": []
  },
@@ -2357,6 +2441,38 @@ window.POPOTE_INGREDIENTS = [
   ]
  },
  {
+  "nom": "Olives vertes",
+  "unite": "kg",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Paella végétarienne"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Oranges",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Râpée de carottes, orange-cumin"
+  ],
+  "problemes": []
+ },
+ {
   "nom": "Origan",
   "unite": "kg",
   "synonymes": [],
@@ -2370,7 +2486,8 @@ window.POPOTE_INGREDIENTS = [
   "recettes": [
    "Burritos végétariens",
    "Cake méditerranéen poivron-tomate",
-   "Pains pita garnis"
+   "Pains pita garnis",
+   "Pâtes bolognaises"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets."
@@ -2513,6 +2630,7 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Poêlée aux légumes racines et pois chiches",
+   "Repas de fêtes",
    "Velouté de panais et céleri-rave"
   ],
   "problemes": []
@@ -2530,7 +2648,10 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Burritos végétariens",
-   "Chili sin Carne, riz"
+   "Chili sin Carne, riz",
+   "Hachis parmentier aux lentilles",
+   "Pommes de terre aux carottes, petits pois et tofu vegan",
+   "Tofu fumé grillé et potatoes"
   ],
   "problemes": []
  },
@@ -2547,6 +2668,7 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Paella végétarienne",
+   "Poêlée paysanne vegan aux pois chiches",
    "Salade de pois chiches au concombre et à la feta"
   ],
   "problemes": []
@@ -2567,9 +2689,9 @@ window.POPOTE_INGREDIENTS = [
   "recettes": [
    "Frittata de haricots verts",
    "Lasagnes d'aubergines",
+   "Repas de fêtes",
    "Risotto crémeux aux tomates séchées",
-   "Salade de lentilles vertes aux tomates séchées",
-   "Repas de fêtes"
+   "Salade de lentilles vertes aux tomates séchées"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",
@@ -2613,6 +2735,7 @@ window.POPOTE_INGREDIENTS = [
    "Flan de Courgettes et de Patate douce",
    "Hachis parmentier aux lentilles",
    "Macédoine de légumes",
+   "Paella végétarienne",
    "Pommes de terre aux carottes, petits pois et tofu vegan",
    "Poêlée paysanne vegan aux pois chiches",
    "Pâtes gratinées aux légumes du soleil",
@@ -2717,6 +2840,7 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Burritos végétariens",
    "Chili sin Carne, riz",
    "Fajitas aux haricots rouges"
   ],
@@ -2755,11 +2879,28 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Curry vert",
    "Flan de semoule et potimarron",
    "Fondue aux poireaux",
    "Gratin de sarrasin aux poireaux",
    "Gratin végan pommes de terre, poireaux, protéines de soja",
    "Velouté de poireaux"
+  ],
+  "problemes": []
+ },
+ {
+  "nom": "Poires",
+  "unite": "pièce",
+  "synonymes": [],
+  "stock_securite": 0,
+  "prix": "",
+  "zone": "",
+  "fournisseur": "",
+  "conditionnement": "",
+  "allergenes": [],
+  "remplacant_vsg": "",
+  "recettes": [
+   "Repas de fêtes"
   ],
   "problemes": []
  },
@@ -2948,8 +3089,7 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Velouté de potimarron au lait de coco et 4 épices",
-   "Repas de fêtes"
+   "Velouté de potimarron au lait de coco et 4 épices"
   ],
   "problemes": []
  },
@@ -3301,7 +3441,8 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Galettes de millet"
+   "Galettes de millet",
+   "Poêlée aux légumes racines et pois chiches"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets."
@@ -3401,7 +3542,8 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Brunch"
+   "Brunch",
+   "Repas de fêtes"
   ],
   "problemes": [
    "Était dans les courses permanentes, absent du référentiel."
@@ -3509,7 +3651,8 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
-   "Brunch"
+   "Brunch",
+   "Pains pita garnis"
   ],
   "problemes": []
  },
@@ -3585,8 +3728,12 @@ window.POPOTE_INGREDIENTS = [
   "allergenes": [],
   "remplacant_vsg": "",
   "recettes": [
+   "Flan de semoule et potimarron",
    "Gratin de sarrasin aux poireaux",
    "Gratin végan pommes de terre, poireaux, protéines de soja",
+   "Poêlée aux légumes racines et pois chiches",
+   "Quiche vegan au tofu soyeux",
+   "Ratatouille",
    "Risotto crémeux aux tomates séchées"
   ],
   "problemes": [
@@ -3683,6 +3830,7 @@ window.POPOTE_INGREDIENTS = [
    "Pains pita garnis",
    "Pâtes gratinées aux légumes du soleil",
    "Ratatouille",
+   "Salade de haricots verts et maïs",
    "Salade de haricots verts et tomates",
    "Salade grecque",
    "Semoule aux pois chiches et à la tomate",
@@ -3706,6 +3854,7 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Chili sin Carne, riz",
+   "Haricots blancs mijotés à la tomate",
    "Lasagnes végétariennes d'été",
    "Moussaka végétarienne",
    "Paella végétarienne",
@@ -3951,12 +4100,12 @@ window.POPOTE_INGREDIENTS = [
   "remplacant_vsg": "",
   "recettes": [
    "Macédoine de légumes",
+   "Repas de fêtes",
    "Râpée de carottes, orange-cumin",
    "Salade de haricots verts et maïs",
    "Salade de haricots verts et tomates",
    "Salade de lentilles vertes aux tomates séchées",
-   "Salade lentilles, câpres et échalotes",
-   "Repas de fêtes"
+   "Salade lentilles, câpres et échalotes"
   ],
   "problemes": []
  },
@@ -3991,6 +4140,7 @@ window.POPOTE_INGREDIENTS = [
   ],
   "remplacant_vsg": "Tofu soyeux",
   "recettes": [
+   "Brunch",
    "Flan de semoule et courgettes",
    "Flan de semoule et potimarron",
    "Frittata de haricots verts",
@@ -4001,8 +4151,7 @@ window.POPOTE_INGREDIENTS = [
    "Riz cantonnais",
    "Salade complète de printemps",
    "Tortilla de pommes de terre",
-   "Velouté de courgettes",
-   "Brunch"
+   "Velouté de courgettes"
   ],
   "problemes": [
    "Fournisseur non renseigné dans le Sheets.",

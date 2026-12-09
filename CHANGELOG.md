@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 2026-12-10 — Bibliothèque complète : 79 recettes validées
+
+- Les 36 recettes bloquées sont complétées (ingrédients manquants ajoutés, étapes écrites d'après des
+  exemples cités), dans Popote et dans le Google Sheets. Mentions « bouillon sans gluten » retirées.
+- Repas de fêtes : velouté de panais à la poire à la place du velouté de potimarron.
+- Référentiel : 7 nouveaux ingrédients ; « Utilisé dans » recalculé.
+- Menu de démo : Brunch et Repas de fêtes exclus des semaines ordinaires.
+
 ## 2026-12-09 (nuit) — Repas de fêtes et Brunch
 
 - Deux recettes « Repas complet » créées depuis le menu de Noël (Semaine 51) : **Repas de fêtes** (velouté de

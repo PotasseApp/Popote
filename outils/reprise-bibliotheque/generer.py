@@ -59,7 +59,7 @@ open(APP + '/ingredients-ref.js', 'w').write(
 
 # Menu de démo : recettes validées, entrée + plat, sans doublon sur la semaine.
 ent = sorted([t for t, f in fiches.items() if f['valide'] and f['type'] == 'Entrée'])
-pla = sorted([t for t, f in fiches.items() if f['valide'] and f['type'] in ('Plat', 'Repas complet')])
+pla = sorted([t for t, f in fiches.items() if f['valide'] and f['type'] in ('Plat', 'Repas complet') and t not in ('Brunch', 'Repas de fêtes')])
 print('validées : entrées', len(ent), 'plats', len(pla), '/ total', len(fiches))
 pas_e, pas_p = max(1, len(ent) // 14), max(1, len(pla) // 14)
 E = [ent[(i * pas_e) % len(ent)] for i in range(14)]
