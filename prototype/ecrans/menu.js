@@ -42,7 +42,7 @@
           ${MENUS_TYPES.map(([nom, detail]) => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
             <span style="display: flex; flex-direction: column"><b style="font-size: 15px">${h(nom)}</b><span style="font-size: 13px; color: var(--gris)">${h(detail)}</span></span>`)).join('')}
         </fieldset>
-        <div class="actions" style="justify-content: flex-end">
+        <div class="actions" style="justify-content: flex-end; flex-wrap: nowrap; flex: none">
           <button type="button" class="btn" data-action="fermer">Annuler</button>
           <button type="button" class="btn btn-accent" data-action="chargerMT">Charger « ${h(e.mtCharger)} »</button>
         </div>`;
@@ -117,11 +117,11 @@
           <span style="padding: 12px; background: #FBF7F1; border-bottom: 1px solid #EDE3D8"></span>
           ${jours.map((j, i) => `
           <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 6px 6px; display: flex; flex-direction: column; gap: 2px">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px">
               <span style="font-weight: 700; white-space: nowrap">${h(j)}</span>
-              <span style="display: flex; gap: 4px">
-                <button type="button" data-action="ouvrirJour" data-i="${i}" aria-label="Voir la journée du ${h(j)}" title="Voir la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${OEIL}</button>
-                <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE}</button>
+              <span style="display: flex; gap: 4px; flex: none; margin-left: auto">
+                <button type="button" data-action="ouvrirJour" data-i="${i}" aria-label="Voir la journée du ${h(j)}" title="Voir la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 28px; height: 28px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${OEIL}</button>
+                <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 28px; height: 28px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE}</button>
               </span>
             </div>
           </div>`).join('')}
@@ -176,7 +176,7 @@
       <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; align-content: flex-start">
         <section style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
           <div class="tete en-ligne" style="align-items: center">
-            <h1 style="white-space: nowrap">Menu · semaine ${h(P.semaine().num)}</h1>
+            <h1 style="white-space: nowrap">Menu</h1>
             <div class="actions" style="justify-content: flex-end">
               <button type="button" class="btn" data-action="ouvrir" data-f="charger" aria-haspopup="dialog">Charger un menu type</button>
               <button type="button" class="btn" data-action="ouvrir" data-f="enregistrer" aria-haspopup="dialog">Enregistrer comme menu type</button>

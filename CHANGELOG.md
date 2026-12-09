@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 2026-12-09 (fin de matinée) — Menu : en-tête
+
+- Titre réduit à « Menu » (la semaine est déjà dans le menu de gauche).
+- Les trois boutons restent sur une ligne à côté du titre.
+- Œil et impression plus compacts : ils restent visibles côte à côte et passent sous le jour si la colonne est étroite.
+
 ## 2026-12-09 (matin, suite) — Menu et allergènes en paysage
 
 - Menu affiché et tableau des allergènes imprimés en **A4 paysage** (jours en colonnes) ; fiches en portrait.
