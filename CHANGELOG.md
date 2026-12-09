@@ -1,5 +1,17 @@
 # Journal des changements
 
+## 2026-12-09 (nuit, suite) — Menu latéral et page Semaines repris des maquettes
+
+- Maquettes des pages sur une toile Claude Design (« Popote — maquettes des pages »), reprises du prototype.
+- **Menu latéral** : logo seul (la page Semaines s'ouvre par le logo), ligne « Semaine » + sélecteur blanc entre
+  deux traits, liens en 18 px, **Bibliothèque** et **Système** en menus dépliants (ouverts d'office sur leurs
+  pages), « Connecté : … » sous Système. Un seul bloc : si la fenêtre est trop basse, seuls les liens défilent,
+  le logo et la semaine restent en haut.
+- **Page Semaines** : titre « Semaine 51/26 » + dates en toutes lettres ; le bloc « Préparer une nouvelle
+  semaine » reste à côté du titre (il ne passe dessous que sur téléphone) ; cartes sans étiquette d'état,
+  date plus grande au milieu ; chiffres clés et raccourcis retirés.
+- **R14 précisée** : une nouvelle semaine copie le menu de la **semaine en cours** (celle du sélecteur).
+
 ## 2026-12-09 (nuit, suite) — Charte « Terre cuite » et logo définitif
 
 - Logo définitif en tête du menu latéral (`prototype/img/`), icône d'onglet bol + lotus.

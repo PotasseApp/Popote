@@ -103,13 +103,13 @@
       }
       return out;
     },
-    /* Crée la semaine ; copie le menu de la semaine précédente (R14) si demandé. Rien n'arrive « validé ». */
+    /* Crée la semaine ; copie le menu de la semaine en cours (celle du sélecteur) si demandé. Rien n'arrive « validé ». */
     creerSemaine(num, debut, copierMenu) {
       if (etat.semaines.some(s => s.num === num)) return null;
       const s = nouvelleSemaine(num, debut);
       s.cree = true; s.fait = 1;
-      const prec = P.semaines().filter(x => x.debut < debut).pop();
-      if (copierMenu && prec) { s.menu = copie(prec.menu); s.themes = vide7(''); }
+      const source = P.semaine();
+      if (copierMenu && source) { s.menu = copie(source.menu); s.themes = vide7(''); }
       s.etat = s.menu.midi.concat(s.menu.soir).some(Boolean) ? 'menu' : 'vide';
       etat.semaines.push(s); etat.semaine = num; sauver();
       return s;
@@ -157,26 +157,38 @@
     return { id: ecrans[id] ? id : 'semaine', param: decodeURIComponent(reste.join('/')) };
   }
 
+  /* Menu latéral : liens de la semaine, puis deux menus dépliants. La page Semaines s'ouvre par le logo. */
   const MENU = [
-    ['La semaine', [['semaine', 'Semaine'], ['menu', 'Menu'], ['repas', 'Repas et chefs'], ['inventaire', 'Inventaire'], ['besoins', 'Besoins'], ['commandes', 'Commandes'], ['impressions', 'Impressions']]],
+    ['', [['menu', 'Menu'], ['repas', 'Repas et chefs'], ['inventaire', 'Inventaire'], ['besoins', 'Besoins'], ['commandes', 'Commandes'], ['impressions', 'Impressions']]],
     ['Bibliothèque', [['recettes', 'Recettes'], ['ingredients', 'Ingrédients'], ['menus-types', 'Menus types']]],
     ['Système', [['sante', 'Santé du système'], ['maintenance', 'Maintenance / Dev']]]
   ];
+  const CHEVRON = o => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${o ? 'M6 9l6 6 6-6' : 'M9 6l6 6-6 6'}"/></svg>`;
 
   function rendreNav(actif) {
     const nav = document.getElementById('nav');
     const cur = P.semaine().num;
     const sem = P.semaines().map(s => `<option value="${P.h(s.num)}"${s.num === cur ? ' selected' : ''}>${P.h(s.num)}</option>`).join('');
+    etat.navOuverts = etat.navOuverts || {};
+    const lien = i => `<a class="lien${i[0] === actif ? ' actif' : ''}" href="#/${i[0]}"${i[0] === actif ? ' aria-current="page"' : ''}>${i[1]}</a>`;
+    const groupes = MENU.map((g, k) => {
+      if (!g[0]) return g[1].map(lien).join('');
+      const choisi = etat.navOuverts[g[0]];
+      const ouvert = choisi != null ? choisi : g[1].some(i => i[0] === actif);
+      return `<button type="button" class="depliant" data-global="depliant" data-groupe="${P.h(g[0])}" aria-expanded="${ouvert}" aria-controls="groupe-${k}"><span>${g[0]}</span>${CHEVRON(ouvert)}</button>
+        <div id="groupe-${k}" class="groupe-liens"${ouvert ? '' : ' hidden'}>${g[1].map(lien).join('')}</div>`;
+    }).join('');
     nav.innerHTML = `
-      <a class="logo" href="#/semaine"><img src="prototype/img/logo-popote.png" alt="Popote" width="200" height="68"><small>Cuisine de Segrais</small></a>
-      <button type="button" class="burger" data-global="burger" aria-expanded="${nav.classList.contains('ouvert')}">Menu</button>
-      <div class="liens">
-        <div style="display:flex;flex-direction:column;gap:6px;padding:0 4px 8px">
-          <label for="semaine-choisie">Semaine travaillée</label>
+      <div class="tete-nav">
+        <a class="logo" href="#/semaine" aria-label="Popote — page Semaines"><img src="prototype/img/logo-popote.png" alt="Popote" width="200" height="68"></a>
+        <button type="button" class="burger" data-global="burger" aria-expanded="${nav.classList.contains('ouvert')}">Menu</button>
+        <div class="choix-semaine">
+          <label for="semaine-choisie">Semaine</label>
           <select id="semaine-choisie" data-global="semaine">${sem}</select>
         </div>
-        ${MENU.map(g => `<span class="groupe">${g[0]}</span>` + g[1].map(i =>
-          `<a class="lien${i[0] === actif ? ' actif' : ''}" href="#/${i[0]}"${i[0] === actif ? ' aria-current="page"' : ''}>${i[1]}</a>`).join('')).join('')}
+      </div>
+      <div class="liens">
+        ${groupes}
         <div class="pied">Connecté : responsable restauration</div>
       </div>`;
   }
@@ -230,6 +242,7 @@
     if (g === 'burger') { document.getElementById('nav').classList.toggle('ouvert'); el.setAttribute('aria-expanded', document.getElementById('nav').classList.contains('ouvert')); return; }
     if (g === 'reinit') { etat = etatInitial(); sauver(); P.message('Démo remise à zéro'); rendre(); return; }
     if (g === 'forme') { etat.formes[route().id] = el.dataset.valeur; sauver(); rendre(); return; }
+    if (g === 'depliant') { const n = el.dataset.groupe; etat.navOuverts = etat.navOuverts || {}; etat.navOuverts[n] = el.getAttribute('aria-expanded') !== 'true'; sauver(); rendre(); return; }
   }
 
   function demarrer() {

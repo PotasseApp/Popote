@@ -23,19 +23,24 @@ a{color:var(--terre-fonce)}a:hover{color:var(--terre)}
 .ecran{flex:1;padding:28px 32px 56px;display:flex;flex-direction:column;gap:20px;max-width:1400px;width:100%}
 .ecran:focus{outline:none}
 
-/* menu latéral : terre cuite, logo en tête */
-.nav{width:240px;flex:none;background:var(--terre);color:var(--creme);padding:18px 14px 22px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.nav .logo{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 4px 20px;text-decoration:none}
+/* menu latéral : terre cuite, un seul bloc. En haut (fixe) : logo et semaine ; dessous : les liens,
+   qui seuls défilent si la fenêtre est trop basse. */
+.nav{width:240px;flex:none;background:var(--terre);color:var(--creme);padding:18px 14px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden}
+.nav .tete-nav{flex:none;display:flex;flex-direction:column}
+.nav .logo{display:block;padding:0 4px 14px;text-decoration:none}
 .nav .logo img{width:200px;height:auto;display:block}
-.nav .logo small{font-size:12px;color:var(--petale);letter-spacing:.04em;padding-left:6px}
-.nav .groupe{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--petale);padding:16px 12px 6px}
-.nav a.lien{color:var(--creme);text-decoration:none;padding:9px 12px;border-radius:6px}
+.nav .choix-semaine{display:flex;align-items:center;gap:10px;padding:14px 4px;margin-bottom:10px;border-top:1px solid #C97C66;border-bottom:1px solid #C97C66}
+.nav .choix-semaine label{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding-left:4px}
+.nav select{flex:1 1 auto;min-width:0;min-height:44px;font-weight:700;font-size:14px;color:var(--encre);background:#fff;border:1px solid #fff;border-radius:6px;padding:10px;cursor:pointer}
+.nav .liens{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.nav a.lien{display:block;color:var(--creme);text-decoration:none;padding:11px 12px;border-radius:6px;font-size:18px}
 .nav a.lien:hover{background:var(--terre-2);color:#fff}
 .nav a.lien.actif{background:var(--safran);color:var(--encre);font-weight:700}
-.nav label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--petale);padding:0 8px}
-.nav select{font-weight:700;color:var(--encre);background:var(--safran);border:1px solid var(--safran-fonce);border-radius:6px;padding:10px;cursor:pointer}
-.nav .liens{display:flex;flex-direction:column;gap:2px;flex:1}
-.nav .pied{margin-top:auto;padding:18px 12px 0;font-size:12px;color:var(--petale)}
+.nav .depliant{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:6px;background:transparent;color:var(--petale);font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:left;cursor:pointer}
+.nav .depliant:hover{background:var(--terre-2)}
+.nav .groupe-liens{display:flex;flex-direction:column;gap:2px}
+.nav .groupe-liens[hidden]{display:none}
+.nav .pied{margin-top:14px;padding:0 2px;font-size:11px;letter-spacing:-.01em;color:var(--petale);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .burger{display:none}
 
 .bandeau-demo{background:var(--safran-pale);color:var(--terre-fonce);font-size:13px;padding:6px 32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -50,6 +55,8 @@ h1{margin:0;font-family:var(--titre);font-size:32px;font-weight:600;letter-spaci
 h2{margin:0;font-family:var(--titre);font-size:19px;font-weight:600}
 h3{margin:0;font-family:var(--titre);font-size:16px;font-weight:600}
 .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.tete.en-ligne{flex-wrap:nowrap}
+.tete.en-ligne>form,.tete.en-ligne>.actions{flex:0 1 auto;min-width:0}
 .sur-titre{font-size:12px;color:var(--gris)}
 .carte{background:var(--carte);border-radius:8px;padding:18px}
 .muet{color:var(--gris)}
@@ -103,14 +110,16 @@ dialog .corps{padding:20px;display:flex;flex-direction:column;gap:12px}
 /* téléphone et tablette étroite */
 @media (max-width:900px){
   .app{flex-direction:column}
-  .nav{width:100%;height:auto;position:relative;padding:12px}
+  .nav{width:100%;height:auto;position:relative;padding:12px;overflow:visible}
   .nav .liens{display:none;flex-direction:column}
   .nav.ouvert .liens{display:flex}
   .burger{display:inline-flex;position:absolute;right:12px;top:16px;background:var(--terre-2);color:var(--creme);border:1px solid var(--terre-trait);border-radius:6px;padding:8px 12px;cursor:pointer}
   .nav .logo{padding-bottom:10px}
   .nav .logo img{width:150px}
+  .nav .choix-semaine{margin-bottom:0}
   .ecran{padding:20px 14px 48px}
   .grille-2,.grille-3,.grille-4{grid-template-columns:minmax(0,1fr)}
+  .tete.en-ligne{flex-wrap:wrap}
   .bandeau-demo,.barre-forme{padding-left:14px;padding-right:14px}
   .empile-tel{flex-direction:column!important;flex-wrap:nowrap!important}
   .empile-tel>*{flex:0 0 auto!important;width:100%!important}

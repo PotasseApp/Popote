@@ -117,8 +117,9 @@ complète).
 
 - Contenu : nom, note, entrées et plats des 14 services ; stockés en **identifiant de recette +
   titre** (le titre sert de secours et de message quand la recette a disparu).
-- **Nouvelle semaine** : par défaut, **copie du menu de la semaine précédente** (entrées et plats
-  seulement ; ni chefs, ni nombres de repas, ni thèmes). Décision du 08/12/2026, 23:20.
+- **Nouvelle semaine** : par défaut, **copie du menu de la semaine en cours**, c'est-à-dire celle
+  choisie dans le sélecteur « Semaine » (entrées et plats seulement ; ni chefs, ni nombres de repas,
+  ni thèmes). Décision du 08/12/2026, 23:20, précisée le 09/12/2026 (avant : la semaine précédente).
 - **Charger un menu type écrase tout le menu** de la semaine (plus de choix « remplir les
   vides »). Décision du 08/12/2026, 23:20.
 - Recette disparue, non validée ou sans identifiant : case laissée **vide** et listée dans le
