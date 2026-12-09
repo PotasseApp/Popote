@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-09 (soir, 6) — Titre du menu
+
+- Le titre affiche la semaine en cours (« Menu 51/26 ») et suit les flèches.
+
 ## 2026-12-09 (soir, 5) — Menu centré
 
 - Flèches de semaine centrées entre le titre et les boutons.
