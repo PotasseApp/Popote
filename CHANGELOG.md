@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 2026-12-09 (après-midi, 3) — ROTA : tout le mois d'un coup d'œil
+
+- Fenêtre « Chefs de cuisine (ROTA) » : calendrier du mois choisi dans un cadre qui défile (midi et
+  soir pour chaque jour, « manquant » en rouge, semaine choisie en jaune).
+- Bouton **« + Mois suivant »** à côté des onglets de mois.
+
 ## 2026-12-09 (après-midi, 2) — La ROTA se lit vraiment dans le prototype
 
 - Fenêtre « Chefs de cuisine (ROTA) » : onglets par mois calculés à partir des semaines (et des
