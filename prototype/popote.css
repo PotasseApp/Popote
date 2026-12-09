@@ -56,6 +56,8 @@ h2{margin:0;font-family:var(--titre);font-size:19px;font-weight:600}
 h3{margin:0;font-family:var(--titre);font-size:16px;font-weight:600}
 .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
 .tete.en-ligne{flex-wrap:nowrap}
+.ligne-creation{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:640px){.ligne-creation{flex-wrap:wrap;white-space:normal}}
 .tete.en-ligne>form,.tete.en-ligne>.actions{flex:0 1 auto;min-width:0}
 .sur-titre{font-size:12px;color:var(--gris)}
 .carte{background:var(--carte);border-radius:8px;padding:18px}
