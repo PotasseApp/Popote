@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-09 (soir, 4) — Flèches de semaine à droite
+
+- Flèches doubles « » sur fond jaune, à droite du titre Menu.
+
 ## 2026-12-09 (soir, 3) — Retouches Menu
 
 - « 50 — Prénom » passe en haut de chaque case, au-dessus des recettes.
