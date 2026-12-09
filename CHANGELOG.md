@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 2026-12-09 (soir, 3) — Retouches Menu
+
+- « 50 — Prénom » passe en haut de chaque case, au-dessus des recettes.
+- Fenêtre du plat : plus de sous-titre (jour · service). Menu validé : phrase « Si le site ne répond plus… » retirée.
+
 ## 2026-12-09 (soir, 2) — Flèches de semaine
 
 - Flèches **‹ Menu ›** : passent à la semaine précédente ou suivante (désactivées aux bouts).

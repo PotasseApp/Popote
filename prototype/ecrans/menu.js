@@ -47,7 +47,7 @@
       const p = e.plat, f = P.fiche(p.nom);
       const fermerX = `<button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none">${FERMER}</button>`;
       const entete = `<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
-          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: var(--gris)">${h(p.service)}</span><h2 id="titre-fenetre" style="margin: 0; font-size: 24px">${h(p.nom)}</h2></div>${fermerX}</div>`;
+          <h2 id="titre-fenetre" style="margin: 0; font-size: 24px">${h(p.nom)}</h2>${fermerX}</div>`;
       if (e.fenetre === 'choixPlat') {
         const gros = 'flex: 1 1 200px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 16px; font-weight: 700';
         corps = entete + `<div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -82,7 +82,6 @@
           ${ligne('Sauvegardé sur le Drive', `Dossier Popote › Semaines › ${h(n)} : menu, allergènes et les ${v.fiches || 0} fiches cuisine`, true)}
           ${ligne('Mail envoyé au responsable restauration', `Pièces jointes : menu et allergènes, fiches cuisine (${v.fiches || 0} pages)`, true)}
         </ul>
-        <span style="font-size: 13px; color: var(--gris)">Si le site ne répond plus, tout est dans le Drive et dans ce mail.</span>
         <div class="actions" style="justify-content: flex-end"><button type="button" class="btn btn-accent" data-action="fermer">Fermer</button></div>`;
     } else if (e.fenetre === 'recette' && e.edit) {
       largeur = 600;
@@ -189,7 +188,7 @@
 
   /* Case d'un plat : seulement le nom, centré ; un clic propose « Voir la recette » ou « Changer de recette ». */
   const bouton = (p, h) => `<button type="button" data-action="${p.vide ? 'changer' : 'cliquerPlat'}" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" aria-label="${h(p.role)} : ${p.vide ? 'à choisir' : h(p.nom)}" style="flex: 1 1 0; min-height: 44px; text-align: center; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25"><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span>${p.brouillon ? '<b style="font-size: 10.5px; color: #B42318">brouillon</b>' : ''}</button>`;
-  const pied = (s, h) => `<div title="${h(String(s.repas).replace(/<[^>]+>/g, ''))} — ${h(s.chef)}" style="margin-top: auto; display: flex; flex-wrap: nowrap; gap: 0 4px; font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; min-width: 0"><span style="color: #2B1D17; font-weight: 700">${s.repas}</span><span style="font-weight: 700">—</span><span style="font-weight: 700; color: ${s.chef === 'manquant' ? '#B42318' : '#2B1D17'}">${h(s.chef)}</span></div>`;
+  const pied = (s, h) => `<div title="${h(String(s.repas).replace(/<[^>]+>/g, ''))} — ${h(s.chef)}" style="display: flex; justify-content: center; flex-wrap: nowrap; gap: 0 4px; font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; min-width: 0"><span style="color: #2B1D17; font-weight: 700">${s.repas}</span><span style="font-weight: 700">—</span><span style="font-weight: 700; color: ${s.chef === 'manquant' ? '#B42318' : '#2B1D17'}">${h(s.chef)}</span></div>`;
 
   Popote.ecran('menu', {
     titre: 'Menu',
@@ -215,9 +214,9 @@
           <span style="display: flex; align-items: center; justify-content: center; background: var(--terre-fonce); color: #FFFFFF; border-bottom: 2px solid #FFFFFF; padding: 6px 2px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-align: center; line-height: 1.1">PETIT<br>DÉJ.</span>
           ${[0, 1, 2, 3, 4, 5, 6].map(i => { const pd = P.petitDej(sem, i); return `<div style="padding: 6px 5px; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">${pd ? pd.total + ' pers.' : '<span class="inconnu">?</span>'}</div>`; }).join('')}
           <span style="display: flex; align-items: center; justify-content: center; background: var(--terre); color: #FFFFFF; border-bottom: 2px solid #FFFFFF"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titre); font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Midi</span></span>
-          ${midi.map(s => `<div style="padding: 6px 5px; min-height: 0; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          ${midi.map(s => `<div style="padding: 6px 5px; min-height: 0; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${pied(s, h)}${s.plats.map(p => bouton(p, h)).join('')}</div>`).join('')}
           <span style="display: flex; align-items: center; justify-content: center; background: var(--terre); color: #FFFFFF;"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titre); font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Soir</span></span>
-          ${soir.map(s => `<div style="padding: 6px 5px; min-height: 0; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          ${soir.map(s => `<div style="padding: 6px 5px; min-height: 0; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${pied(s, h)}${s.plats.map(p => bouton(p, h)).join('')}</div>`).join('')}
         </div>
       </div>`;
 
