@@ -1,7 +1,55 @@
 /* Popote — écran « Menu » : grille de la semaine, vue d'une journée, changement d'une recette, menus types. */
 (function () {
   const IMPRIMANTE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>';
-  const MENUS_TYPES = ['Automne 1', 'Hiver 1', 'Hiver 2', 'Pic 100 couverts', 'Printemps 1'];
+  /* Menus types de démonstration : nom et petit bilan. */
+  const MENUS_TYPES = [['Automne 1', '14 services · 2 recettes en brouillon'], ['Hiver 1', '14 services · toutes validées'],
+    ['Hiver 2', '14 services · toutes validées'], ['Pic 100 couverts', '14 services · plats faciles à grande échelle'], ['Printemps 1', '12 services · 2 cases vides']];
+  const FERMER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const RADIO = 'accent-color: var(--terre); width: 18px; height: 18px; flex: none';
+  const choixCase = (on, contenu) => `<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: ${on ? '2px solid var(--safran-fonce)' : '1px solid #D9CBBE'}; background: ${on ? 'var(--safran-pale)' : '#FFFFFF'}; border-radius: 8px; cursor: pointer">${contenu}</label>`;
+
+  /* Fenêtres « Charger un menu type » et « Enregistrer comme menu type ». */
+  function fenetre(e, P) {
+    const h = P.h;
+    if (!e.fenetre) return '';
+    const tete = (id, titre) => `<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+        <h2 id="${id}" style="margin: 0; font-size: 24px">${titre}</h2>
+        <button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none">${FERMER}</button>
+      </div>`;
+    let corps;
+    if (e.fenetre === 'charger') {
+      corps = `${tete('titre-fenetre', 'Charger un menu type')}
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="position: absolute; left: -9999px">Menu type à charger</legend>
+          ${MENUS_TYPES.map(([nom, detail]) => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
+            <span style="display: flex; flex-direction: column"><b style="font-size: 15px">${h(nom)}</b><span style="font-size: 13px; color: var(--gris)">${h(detail)}</span></span>`)).join('')}
+        </fieldset>
+        <div class="actions" style="justify-content: flex-end">
+          <button type="button" class="btn" data-action="fermer">Annuler</button>
+          <button type="button" class="btn btn-accent" data-action="chargerMT">Charger « ${h(e.mtCharger)} »</button>
+        </div>`;
+    } else {
+      const nouveau = e.mtMode !== 'existant';
+      corps = `${tete('titre-fenetre', 'Enregistrer comme menu type')}
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+          <legend style="position: absolute; left: -9999px">Où enregistrer le menu</legend>
+          ${choixCase(nouveau, `<input type="radio" name="destination" value="nouveau" data-change="mtMode"${nouveau ? ' checked' : ''} style="${RADIO}"><b style="font-size: 15px">Nouveau menu type</b>`)}
+          ${nouveau ? `<label for="mt-nom" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--gris); padding-left: 44px">Nom du menu type
+            <input id="mt-nom" class="saisie" placeholder="ex. Hiver 3" value="${h(e.mtNom)}" data-change="mtNom" style="background: #FFFFFF; min-height: 44px"></label>` : ''}
+          ${choixCase(!nouveau, `<input type="radio" name="destination" value="existant" data-change="mtMode"${!nouveau ? ' checked' : ''} style="${RADIO}"><b style="font-size: 15px">Mettre à jour un menu type existant</b>`)}
+          ${!nouveau ? `<label for="mt-existant" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--gris); padding-left: 44px">Menu type à remplacer
+            <select id="mt-existant" class="saisie" data-change="mtExistant" style="background: #FFFFFF; min-height: 44px">${MENUS_TYPES.map(([n]) => `<option${n === e.mtExistant ? ' selected' : ''}>${h(n)}</option>`).join('')}</select></label>
+            <span style="padding-left: 44px; font-size: 13px; color: var(--terre-fonce); font-weight: 600">Son contenu actuel sera remplacé par le menu de la semaine ${h(P.semaine().num)}.</span>` : ''}
+        </fieldset>
+        <div class="actions" style="justify-content: flex-end">
+          <button type="button" class="btn" data-action="fermer">Annuler</button>
+          <button type="button" class="btn btn-accent" data-action="enregistrerMT">Enregistrer</button>
+        </div>`;
+    }
+    return `<div style="position: fixed; inset: 0; z-index: 40; background: rgba(43, 29, 23, .45); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <section role="dialog" aria-modal="true" aria-labelledby="titre-fenetre" style="width: 560px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; background: #FFFFFF; border-radius: 10px; border-top: 4px solid var(--terre); box-shadow: 0 20px 60px rgba(43, 29, 23, .25); padding: 24px; display: flex; flex-direction: column; gap: 16px">${corps}</section>
+    </div>`;
+  }
   const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   /* Services de la semaine travaillée. Un service vide (null) propose une entrée et un plat à choisir. */
@@ -40,7 +88,7 @@
 
   Popote.ecran('menu', {
     titre: 'Menu',
-    etat: () => ({ edit: null, jour: null, filtre: '', mtCharger: 'Hiver 1', mtEnregistrer: 'Nouveau menu type…', mtNom: '' }),
+    etat: () => ({ edit: null, jour: null, filtre: '', fenetre: null, mtCharger: 'Hiver 1', mtMode: 'nouveau', mtExistant: 'Hiver 1', mtNom: '' }),
     rendu(e, P) {
       const h = P.h;
       const { midi, soir, jours, sem } = services(e, P);
@@ -107,28 +155,17 @@
           <div class="tete" style="align-items: center">
             <h1>Menu · semaine ${h(P.semaine().num)}</h1>
             <div class="actions">
+              <button type="button" class="btn" data-action="ouvrir" data-f="charger" aria-haspopup="dialog">Charger un menu type</button>
+              <button type="button" class="btn" data-action="ouvrir" data-f="enregistrer" aria-haspopup="dialog">Enregistrer comme menu type</button>
               <button type="button" class="btn" data-action="hasard">Compléter au hasard</button>
               <button type="button" class="btn btn-accent" data-action="valider">Valider le menu</button>
             </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px">
-            <form data-action="chargerMT" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 10px 14px">
-              <label for="mt-charger" style="font-weight: 600">Charger un menu type</label>
-              <select id="mt-charger" class="saisie" data-change="mtCharger" style="flex: 1 1 160px; min-width: 0">${MENUS_TYPES.map(m => `<option${m === e.mtCharger ? ' selected' : ''}>${h(m)}</option>`).join('')}</select>
-              <button type="submit" class="btn">Charger</button>
-            </form>
-            <form data-action="enregistrerMT" style="flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 10px 14px">
-              <label for="mt-enregistrer" style="font-weight: 600">Enregistrer ce menu comme menu type</label>
-              <select id="mt-enregistrer" class="saisie" data-change="mtEnregistrer" style="flex: 1 1 200px; min-width: 0">${['Nouveau menu type…'].concat(MENUS_TYPES.map(m => 'Mettre à jour « ' + m + ' »')).map(o => `<option${o === e.mtEnregistrer ? ' selected' : ''}>${h(o)}</option>`).join('')}</select>
-              <label for="mt-nom" style="position: absolute; left: -9999px">Nom du nouveau menu type</label>
-              <input id="mt-nom" class="saisie" placeholder="Nom, ex. Hiver 3" value="${h(e.mtNom)}" data-change="mtNom" style="flex: 1 1 140px; min-width: 0">
-              <button type="submit" class="btn btn-sombre">Enregistrer</button>
-            </form>
-          </div>
           ${e.jour === null ? grille : vueJour}
         </section>
         ${panneau}
-      </div>`;
+      </div>
+      ${fenetre(e, P)}`;
     },
     actions: {
       ouvrirJour(e, d) { e.jour = Number(d.i); e.edit = null; },
@@ -173,14 +210,18 @@
         sem.fait = Math.max(sem.fait, 2);
         P.message('Menu de la semaine ' + sem.num + ' validé : les fiches sont prêtes dans Impressions.');
       },
-      mtCharger(e, d) { e.mtCharger = d.valeur; return false; },
-      mtEnregistrer(e, d) { e.mtEnregistrer = d.valeur; return false; },
+      ouvrir(e, d) { e.fenetre = d.f; e.edit = null; },
+      fermer(e) { e.fenetre = null; },
+      mtCharger(e, d) { e.mtCharger = d.valeur; },
+      mtMode(e, d) { e.mtMode = d.valeur; },
+      mtExistant(e, d) { e.mtExistant = d.valeur; },
       mtNom(e, d) { e.mtNom = d.valeur; return false; },
-      chargerMT(e, d, el, ev, P) { P.message('Démo : « ' + e.mtCharger + ' » remplace tout le menu de la semaine (rien n’arrive validé).'); return false; },
+      chargerMT(e, d, el, ev, P) { e.fenetre = null; P.message('Démo : « ' + e.mtCharger + ' » remplace tout le menu de la semaine (rien n’arrive validé).'); },
       enregistrerMT(e, d, el, ev, P) {
-        const nom = e.mtEnregistrer === 'Nouveau menu type…' ? (e.mtNom.trim() || 'sans nom') : e.mtEnregistrer.replace('Mettre à jour ', '');
-        P.message('Démo : menu enregistré comme menu type ' + (nom.startsWith('«') ? nom : '« ' + nom + ' »') + '.');
-        return false;
+        const champ = document.getElementById('mt-nom'); if (champ) e.mtNom = champ.value;
+        const nom = e.mtMode === 'existant' ? e.mtExistant : (e.mtNom.trim() || 'sans nom');
+        e.fenetre = null;
+        P.message('Démo : menu enregistré comme menu type « ' + nom + ' ».');
       }
     }
   });
