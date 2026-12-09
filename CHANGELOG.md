@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 2026-12-09 (soir, 5) — Menu centré
+
+- Flèches de semaine centrées entre le titre et les boutons.
+- Bandeaux MIDI / SOIR limités aux recettes (ne couvrent plus la ligne « 50 — Prénom »).
+
 ## 2026-12-09 (soir, 4) — Flèches de semaine à droite
 
 - Flèches doubles « » sur fond jaune, à droite du titre Menu.
