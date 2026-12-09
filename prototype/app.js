@@ -22,7 +22,7 @@
  */
 (function () {
   'use strict';
-  const CLE = 'popote-demo-v2';
+  const CLE = 'popote-demo-v3'; /* v3 : vraies recettes (09/12/2026) */
   const ecrans = {};
   let etat = null;
 
@@ -201,7 +201,7 @@
     /* Recettes validées pour un rôle (Entrée / Plat). */
     recettesValidees(role) {
       const F = window.POPOTE_FICHES || {};
-      return Object.keys(F).filter(n => F[n].valide && (!role || F[n].type === role)).sort((a, b) => a.localeCompare(b, 'fr'));
+      return Object.keys(F).filter(n => F[n].valide && (!role || F[n].type === role || (role === 'Plat' && F[n].type === 'Repas complet'))).sort((a, b) => a.localeCompare(b, 'fr'));
     },
     forme(id) {
       const def = ecrans[id]; if (!def || !def.formes) return null;

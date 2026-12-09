@@ -277,7 +277,7 @@ ${oeufs}
       const sem = P.semaine();
       if (param === 'apercu') return vueApercu(e, P, pages(e, sem, P), '#/menu');
       if (param && param.startsWith('fiche')) {
-        const s = param.split('/')[1] || 'lasagnes-aux-epinards';
+        const s = param.split('/')[1] || slug(Object.keys(window.POPOTE_FICHES || {})[0] || '');
         const x = fichesSemaine(sem, P).find(f => slug(f.nom) === s)
           || { nom: Object.keys(window.POPOTE_FICHES || {}).find(n => slug(n) === s) || s, service: '', role: '' };
         return vueApercu(e, P, [{ html: pageFiche(x, sem, P, e.cases.hygiene) }], '#/recette/' + s);

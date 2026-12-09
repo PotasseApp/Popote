@@ -1,20 +1,19 @@
-/* Popote — Fiche recette (édition). Données de démonstration, fictives. */
+/* Popote — Fiche recette (édition) : fiches reprises de la Bibliothèque de recettes. */
 (function () {
   'use strict';
   const BASES = ['Tous', 'Végétariens', 'VSG'];
 
-  /* Fiche complète pour la démo : lasagnes aux épinards (quantités par personne). */
-  const LASAGNES = [
-    ['Feuilles de lasagne', '60', 'g', 'Végétariens'], ['Feuilles de lasagne sans gluten', '60', 'g', 'VSG'],
-    ['Épinards', '150', 'g', 'Tous'], ['Oignons', '40', 'g', 'Tous'], ['Ail', '0,125', 'gousse', 'Tous'],
-    ['Ricotta', '60', 'g', 'Végétariens'], ['Tofu soyeux', '70', 'g', 'VSG'], ['Beurre', '12', 'g', 'Végétariens'],
-    ['Farine de blé', '12', 'g', 'Végétariens'], ['Lait', '0,12', 'L', 'Végétariens'], ["Huile d'olive", '10', 'ml', 'VSG'],
-    ['Fécule de maïs', '10', 'g', 'VSG'], ['Boisson soja nature', '0,12', 'L', 'VSG'], ['Fromage râpé à présure végétale', '15', 'g', 'Végétariens']
-  ];
-  const PHASES = ['Émincer oignons et ail, faire suer 10 min.', "Ajouter les épinards, cuire jusqu'à évaporation de l'eau, assaisonner.",
-    'Béchamel : beurre fondu et farine, puis le lait froid en fouettant ; muscade.', 'Mélanger la ricotta à la moitié des épinards.',
-    'Monter en 3 couches : béchamel, feuilles, épinards ; finir béchamel et fromage.', 'Four 180 °C, 40 min ; vérifier la cuisson au couteau.'];
-  const ALL_LASAGNES = { 'Gluten': 'oui', 'Crustacés': 'non', 'Œufs': 'non', 'Poissons': 'non', 'Arachides': 'non', 'Soja': 'oui', 'Lait': 'oui', 'Moutarde': 'non', 'Sésame': 'non', 'Lupin': 'non', 'Mollusques': 'non' };
+  /* Résultat de la vérification de la reprise (09/12/2026) : bloquants puis points à vérifier. */
+  function verifs(P, r) {
+    const fd = P.fiche(r.titre); if (!fd || !fd.problemes) return '';
+    const b = fd.problemes.filter(p => p[0] === 'bloquant'), v = fd.problemes.filter(p => p[0] === 'à vérifier');
+    if (!b.length && !v.length) return '';
+    const li = (l, c) => l.map(p => `<li style="color:${c}">${P.h(p[1])}</li>`).join('');
+    return `<section class="carte" style="padding:16px;display:flex;flex-direction:column;gap:8px;border-top:3px solid ${b.length ? 'var(--rouge)' : 'var(--orange)'}">
+      <h2>${b.length ? 'À corriger avant validation' : 'Points à vérifier'}</h2>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px">${li(b, 'var(--rouge)')}${li(v, 'inherit')}</ul>
+    </section>`;
+  }
 
   function source(P, param) {
     const R = window.POPOTE_RECETTES || { liste: [], slug: s => s };
@@ -23,14 +22,13 @@
     if (connue) return connue;
     const F = window.POPOTE_FICHES || {};
     const nom = Object.keys(F).find(n => R.slug(n) === param);
-    if (nom) return { slug: param, titre: nom, type: F[nom].type, regime: 'Végétarien', statut: F[nom].valide ? 'Validée' : 'Brouillon', validation: F[nom].valide ? 'Resp. recettes' : 'à valider', depuisFiche: true };
+    if (nom) return { slug: param, titre: nom, type: F[nom].type, regime: F[nom].regime || 'Végétarien', statut: F[nom].valide ? 'Validée' : 'Brouillon', validation: F[nom].valide ? 'vérifiée' : 'à valider', depuisFiche: true };
     return { slug: param, titre: param, type: 'Plat', regime: 'Végétarien', statut: 'Brouillon', validation: 'fiche absente' };
   }
 
   /* Réponses initiales aux 14 allergènes : rien n'est pré-coché, sauf ce que la recette déclare. */
   function reponsesInitiales(P, r) {
     const A = P.D.allergenes || [];
-    if (r.slug === 'lasagnes-aux-epinards') return Object.assign({}, ALL_LASAGNES);
     if (r.nouvelle || r.allergenesAlerte) {
       const rep = {};
       if (r.allergenesAlerte) A.forEach((a, i) => { if (i < A.length - 3) rep[a] = 'non'; });
@@ -52,16 +50,16 @@
 
   function fiche(e, P, r) {
     const fd = donnees(P, r);
-    if (!e.fiches[r.slug] && fd && r.slug !== 'lasagnes-aux-epinards' && !r.allergenesAlerte) {
+    if (!e.fiches[r.slug] && fd && !r.allergenesAlerte) {
       e.fiches[r.slug] = { statut: r.statut, reponses: reponsesFiche(P, fd),
         lignes: fd.ing.map(l => [l[0], String(l[1]).replace('.', ','), l[2], BASE[l[3]]]),
         champs: { type: r.type, regime: r.regime === 'Vegan' ? 'Vegan' : 'Végétarien', difficulte: 'Facile', veille: 'Non' } };
     }
     if (!e.fiches[r.slug]) {
       e.fiches[r.slug] = {
-        statut: r.slug === 'lasagnes-aux-epinards' ? 'Brouillon' : r.statut,
+        statut: r.statut,
         reponses: reponsesInitiales(P, r),
-        lignes: r.slug === 'lasagnes-aux-epinards' ? LASAGNES.map(l => l.slice()) : (fd ? fd.ing.map(l => [l[0], String(l[1]).replace('.', ','), l[2], BASE[l[3]]]) : []),
+        lignes: (fd ? fd.ing.map(l => [l[0], String(l[1]).replace('.', ','), l[2], BASE[l[3]]]) : []),
         champs: { type: r.type, regime: r.regime === 'Vegan' ? 'Vegan' : 'Végétarien', difficulte: 'Facile', veille: 'Non' }
       };
     }
@@ -72,7 +70,6 @@
   function referentiel(e) {
     const ref = {};
     Object.values(window.POPOTE_FICHES || {}).forEach(f => f.ing.forEach(l => { if (!ref[l[0]]) ref[l[0]] = l[2]; }));
-    LASAGNES.forEach(l => { if (!ref[l[0]]) ref[l[0]] = l[2]; });
     Object.assign(ref, e.nouveaux || {});
     return ref;
   }
@@ -143,7 +140,7 @@
       const n = sansReponse.length;
       const dessous = P.forme('recette') === 'dessous';
       const valide = f.statut === 'Validée';
-      const lasagnes = r.slug === 'lasagnes-aux-epinards';
+      const bloq = ((P.fiche(r.titre) || {}).problemes || []).filter(p => p[0] === 'bloquant').length;
 
       const lignes = f.lignes.length ? f.lignes.map((l, i) => `<tr>
           <th scope="row" style="font-weight:600">${P.h(l[0])}</th>
@@ -170,20 +167,20 @@
           <h1>${P.h(r.titre)}</h1>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
             <span class="chip ${valide ? 'ok' : 'attention'}">${valide ? 'Validée' : 'Brouillon'}</span>
-            <span style="font-size:13px;color:var(--gris)">${valide ? 'Validée à l’instant par le responsable recettes (démo)' : lasagnes ? 'Validée le 03/12 · repassée en brouillon après modification le 08/12' : P.h(r.validation)}</span>
+            <span style="font-size:13px;color:var(--gris)">${valide ? 'Validée à l’instant par le responsable recettes (démo)' : P.h(r.validation)}</span>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
           <div class="actions">
             ${donnees(P, r) ? `<a class="btn" href="#/impressions/fiche/${P.h(r.slug)}">Voir la fiche imprimée</a>` : ''}
-            <button type="button" class="btn ${n || valide ? '' : 'btn-accent'}" data-action="valider"${n || valide ? ' disabled' : ''}>${valide ? 'Recette validée' : 'Valider la recette'}</button>
+            <button type="button" class="btn ${n || valide || bloq ? '' : 'btn-accent'}" data-action="valider"${n || valide || bloq ? ' disabled' : ''}>${valide ? 'Recette validée' : 'Valider la recette'}</button>
           </div>
-          <span style="font-size:12px;font-weight:600;color:${n ? 'var(--rouge)' : 'var(--vert)'}" role="status">${n ? `${n} allergène${n > 1 ? 's' : ''} sans réponse` : valide ? 'Proposée dans les menus' : 'Les 14 allergènes sont répondus'}</span>
+          <span style="font-size:12px;font-weight:600;color:${n || (bloq && !valide) ? 'var(--rouge)' : 'var(--vert)'}" role="status">${n ? `${n} allergène${n > 1 ? 's' : ''} sans réponse` : valide ? 'Proposée dans les menus' : bloq ? 'À corriger avant validation' : 'Les 14 allergènes sont répondus'}</span>
         </div>
       </div>
 
       <div class="carte grille-4" style="padding:14px 16px">
-        ${sel('ty', 'Type', 'type', f.champs.type, ['Entrée', 'Plat'])}
+        ${sel('ty', 'Type', 'type', f.champs.type, ['Entrée', 'Plat', 'Repas complet'])}
         ${sel('rg', 'Régime', 'regime', f.champs.regime, ['Végétarien', 'Vegan'])}
         ${sel('df', 'Difficulté', 'difficulte', f.champs.difficulte, ['Facile', 'Moyen', 'Demande un savoir-faire'])}
         ${sel('mp', 'À préparer la veille', 'veille', f.champs.veille, ['Non', 'Oui'])}
@@ -203,8 +200,9 @@
           </section>
           <section class="carte" style="padding:16px;display:flex;flex-direction:column;gap:8px">
             <h2>Phases</h2>
-            ${(lasagnes ? PHASES : (donnees(P, r) || {}).phases || []).length ? `<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">${(lasagnes ? PHASES : donnees(P, r).phases).map(p => `<li>${P.h(p)}</li>`).join('')}</ol>` : '<p class="muet" style="margin:0">Phases à saisir.</p>'}
+            ${((donnees(P, r) || {}).phases || []).length ? `<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">${donnees(P, r).phases.map(p => `<li>${P.h(p)}</li>`).join('')}</ol>` : '<p class="muet" style="margin:0">Phases à saisir.</p>'}
           </section>
+          ${verifs(P, r)}
         </div>
         <div style="flex:1 1 300px;width:100%;min-width:0;display:flex;flex-direction:column;gap:18px">
           <section class="carte" style="padding:16px;display:flex;flex-direction:column;gap:8px">

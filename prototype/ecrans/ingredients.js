@@ -1,24 +1,13 @@
-/* Popote — Ingrédients (référentiel commun). Données de démonstration, fictives. */
+/* Popote — Ingrédients (référentiel commun), repris de la Bibliothèque de recettes. */
 (function () {
   'use strict';
-  /* nom, unité, synonymes, zone · emplacement, sécurité, fournisseur, produit, remplacé en VSG par */
-  const INGREDIENTS = [
-    ['Lait de coco', 'L', 'crème de coco', 'Réserve · C2', '2 L', 'Cadencier Hyper U', 'carton 12 × 400 ml = 4,8 L', '—'],
-    ['Persil', 'kg', 'persil plat', 'Chambre froide · F1', '', 'Mme Ledru', 'botte ≈ 0,1 kg', '—'],
-    ['Feuilles de lasagne', 'kg', 'pâtes à lasagne', 'Réserve · A3', '1 kg', 'Promocash', 'boîte de 3 kg', 'Feuilles de lasagne sans gluten'],
-    ['Ricotta', 'kg', '—', 'Chambre froide · F3', '0,5 kg', 'Cadencier Hyper U', 'pot de 1 kg', 'Tofu soyeux'],
-    ['Lait', 'L', 'lait demi-écrémé', 'Réserve · B1', '6 L', 'Promocash', 'pack 6 × 1 L', 'Boisson soja nature'],
-    ['Riz basmati', 'kg', 'riz', '', '2 kg', 'Promocash', 'sac de 5 kg', '—'],
-    ['Oignons', 'kg', 'oignon jaune', 'Légumes · L1', '2 kg', 'Cadencier Hyper U', 'filet de 12 kg', '—'],
-    ['Épinards', 'kg', "pousses d'épinard", 'Chambre froide · F2', '0,5 kg', 'Mme Ledru', 'au kg', '—'],
-    ['Tofu soyeux', 'kg', '—', 'Chambre froide · F3', '', '', '', '—']
-  ];
-  const FUSIONS = [
-    ['Pommes de terre', 'Pommes de terre · Pomme de terre · Pommes de terre à chair ferme (3 lignes, 11 recettes)'],
-    ['Riz', 'Riz · Riz basmati · Riz long · Riz thaï (4 lignes) — garder basmati à part ?'],
-    ['Persil', 'Persil · Persil plat (2 lignes, cadencier sur « Persil »)']
-  ];
-  const NON_ALIMENTS = [['Utiliser papier cuisson', 'Déplacer en phase'], ['Eau', 'Retirer'], ['Cuillère à soupe de moutarde', 'Renommer : Moutarde']];
+  /* Référentiel repris de la Bibliothèque de recettes (ingredients-ref.js).
+     nom, unité, synonymes, zone · emplacement, sécurité, fournisseur, produit, remplacé en VSG par */
+  const REF = window.POPOTE_INGREDIENTS || [];
+  const INGREDIENTS = REF.map(i => [i.nom, i.unite, (i.synonymes || []).join(', ') || '—', i.zone || '',
+    i.stock_securite && Number(i.stock_securite) ? i.stock_securite + ' ' + i.unite : '', i.fournisseur || '', i.conditionnement || '', i.remplacant_vsg || '—']);
+  const FUSIONS = (window.POPOTE_REF_NETTOYAGE || {}).fusions || [];
+  const NON_ALIMENTS = (window.POPOTE_REF_NETTOYAGE || {}).nonAliments || [];
 
   const cmp = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
   const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

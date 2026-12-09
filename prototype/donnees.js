@@ -1,4 +1,4 @@
-/* Popote — données de démonstration, entièrement fictives.
+/* Popote — données de démonstration (semaines, repas, chefs, fournisseurs) ; le menu utilise les vraies recettes.
  * Nombres de repas : laissés en « [N] » tant qu'ils ne viennent pas de KBS2.
  * Prénoms : « Prénom » ou noms marqués (fictif).
  */
@@ -25,19 +25,26 @@ window.POPOTE_DONNEES = {
   jours: ['Ven. 18', 'Sam. 19', 'Dim. 20', 'Lun. 21', 'Mar. 22', 'Mer. 23', 'Jeu. 24'],
   themes: ['', '', '', '', '', '', 'Réveillon'],
 
-  /* Menu de la semaine 51/26 : [entrée, plat]. */
+  /* Menu de la semaine 51/26 : [entrée, plat], pris parmi les recettes validées. */
   menu: {
-    midi: [['Velouté de potimarron', 'Dahl de lentilles corail'], ['Salade de betteraves', 'Couscous de légumes'], ['Houmous, crudités', 'Gratin dauphinois'],
-      ['Salade de lentilles', 'Chili sin carne'], ['Soupe de lentilles', 'Pizza maison'], ['Taboulé', 'Falafels, tahini'], ['Œufs mimosa', 'Hachis parmentier végétal']],
-    soir: [['Carottes au cumin', 'Lasagnes aux épinards'], ['Soupe de pois chiches', 'Tajine de légumes'], ['Velouté de poireaux', 'Risotto aux champignons'],
-      ['Crème de courgettes', 'Pâtes au pesto'], ['Minestrone', 'Polenta, légumes rôtis'], ['Soupe à l’oignon', 'Tarte aux poireaux'], ['Velouté de châtaignes', 'Wellington de légumes']]
+    midi: [["Coleslaw vegan", "Burger végétarien et Frites"],
+      ["Céleri rémoulade", "Cake méditerranéen poivron-tomate"],
+      ["Fondue aux poireaux", "Cake printanier petits pois-menthe"],
+      ["Gaspacho", "Chili sin Carne, riz"],
+      ["Houmous", "Clafoutis d'automne"],
+      ["Macédoine de légumes", "Couscous végétarien"],
+      ["Salade de betteraves", "Curry aux légumes et lait de coco vegan"]],
+    soir: [["Salade de chou blanc, pommes, raisins, graines", "Curry de butternut, pois chiches et épices douces"],
+      ["Salade de chou rouge", "Dahl de lentilles corail au lait de coco"],
+      ["Salade de concombre à la menthe", "Dahl de lentilles corail aux épinards"],
+      ["Salade de haricots verts et tomates", "Dahl de pois cassés aux carottes et lait de coco"],
+      ["Salade de lentilles vertes aux tomates séchées", "Flan de semoule et courgettes"],
+      ["Salade de pois chiches au concombre et à la feta", "Galettes de millet"],
+      ["Salade grecque", "Gratin de sarrasin aux poireaux"]]
   },
   /* Chefs lus dans la ROTA (lundi soir : personne). */
   chefs: { midi: ['Prénom', 'Prénom', 'Prénom', 'Prénom', 'Prénom', 'Prénom', 'Prénom'], soir: ['Prénom', 'Prénom', 'Prénom', '', 'Prénom', 'Prénom', 'Prénom'] },
 
-  /* Recettes validées proposées quand on change une case. */
-  recettesValidees: ['Curry vert de légumes', 'Gnocchis à la sauge', 'Moussaka végétale', 'Chakchouka', 'Gratin de chou-fleur',
-    'Soupe de lentilles', 'Salade de betteraves', 'Riz cantonais aux légumes', 'Dahl de lentilles corail', 'Lasagnes aux épinards'],
 
   /* Fournisseurs, dans l'ordre de passage des commandes. */
   fournisseurs: [

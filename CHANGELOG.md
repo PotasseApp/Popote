@@ -1,5 +1,19 @@
 # Journal des changements
 
+## 2026-12-09 (soir, 7) — Vraies recettes et vrai référentiel
+
+- **Bibliothèque** : les 77 recettes réelles de la « Bibliothèque de recettes » (Google Sheets) remplacent les
+  fiches fictives (`prototype/fiches.js`, généré). Chaque ligne vérifiée deux fois (agents puis vérification
+  indépendante) : portions par personne (cl → ml pour les liquides), base Tous / Végétariens / VSG,
+  allergènes (cachés compris), phases. **42 validées, 35 en brouillon** : la liste de ce qui bloque est dans
+  `docs/09-reprise-bibliotheque.md`, et chaque fiche affiche « À corriger avant validation » / « Points à vérifier ».
+  Une recette avec un point bloquant ne peut pas être validée.
+- **Ingrédients** : le référentiel réel (175 ingrédients, fournisseurs, remplaçants VSG) remplace la liste
+  fictive (`prototype/ingredients-ref.js`). Numéro de téléphone de particulier exclu.
+- **Menu de démo** et menus types refaits avec des recettes validées ; type « Repas complet » accepté comme plat.
+- **Besoins** calculés pour de vrai : menu × couverts × quantités par personne, fournisseur du référentiel.
+- Données de démo enregistrées dans le navigateur remises à zéro (nouvelle clé `popote-demo-v3`).
+
 ## 2026-12-09 (soir, 6) — Titre du menu
 
 - Le titre affiche la semaine en cours (« Menu 51/26 ») et suit les flèches.

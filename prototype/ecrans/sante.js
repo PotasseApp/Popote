@@ -10,7 +10,7 @@
     ['Nombre de repas (PDF KBS)', 'ok', 'Dernier import : jeu. 17/12 à 14:02', 'PDF importé, 7 jours sur 7 lus'],
     ['Appli de comptage', 'ok', 'Dernière synchro : il y a 12 min', '142 / 188 comptés · aucune synchro en échec'],
     ['ROTA du mois', 'att', 'Décembre lue le 17/12', 'Janvier pas encore collée — utile dès la semaine 01/27'],
-    ['Bibliothèque de recettes', 'ok', 'Dernière modification : hier 18:40', '52 validées · 4 en brouillon'],
+    ['Bibliothèque de recettes', 'ok', 'Dernière modification : hier 18:40', (() => { const F = window.POPOTE_FICHES || {}, v = Object.values(F).filter(f => f.valide).length; return v + ' validées · ' + (Object.keys(F).length - v) + ' en brouillon'; })()],
     ['Alerte du matin', 'inc', 'Dernière preuve d’envoi : il y a 3 jours', 'Le statut « envoyé » du script ne suffit pas'],
     ['Sauvegarde', 'ok', 'Cette nuit à 03:00', 'Copie hors du serveur vérifiée dimanche'],
     ['Dossier de secours', 'ok', 'Généré jeu. 10/12 à 16:21', 'Enregistré sur le Drive : menu, allergènes, fiches, liste de courses']

@@ -1,18 +1,37 @@
 /* Popote — Besoins (étape 3) : ce qu'il faut commander = besoin de la semaine + sécurité (pas d'inventaire). */
 (function () {
-  /* [nom, besoin de la semaine, sécurité, à commander, note commande, qté forcée, note forcée, fournisseur] */
-  const R = [
-    ['Épinards', '8,1 kg', '0,5 kg', '8,6 kg', '', '', '', 'Mme Ledru'],
-    ['Lait de coco', '46 boîtes', '4 boîtes', '50 boîtes', 'arrondi : 5 cartons de 12 (60)', '', '', 'Cadencier Hyper U'],
-    ['Tofu ferme', '4,0 kg', '1 kg', '5,0 kg', '', '', '', 'Promocash'],
-    ['Feta', '1,8 kg', 'non renseignée', '1,8 kg', '', '', '', 'Promocash'],
-    ['Oignons', '9,4 kg', '2 kg', '11,4 kg', '', '12 kg', 'filet de 12 kg · responsable · 17/12', 'Cadencier Hyper U'],
-    ['Lentilles corail', '4,5 kg', '1 kg', '5,5 kg', 'arrondi : 2 sacs de 5 kg', '', '', 'Promocash'],
-    ['Tofu soyeux', '0,42 kg', '0', '0,42 kg', '', '', '', 'À classer'],
-    ['Feuilles de lasagne SG', '0,36 kg', '0,5 kg', '0,86 kg', '', '', '', 'Drive Hyper U'],
-    ['Œufs', '172 pièces', '0', '172 pièces', 'petit-déjeuner : 0,7 par végétarien, chaque dîner', '', '', 'Promocash'],
-    ['Salade verte', '30 pièces', '0', '30 pièces', 'accompagnement : 1 pour 12, un service par jour', '', '', 'Mme Ledru']
-  ];
+  /* Besoins calculés depuis le menu de la semaine et les fiches reprises de la bibliothèque :
+     quantité par personne × couverts du service (T = tous, S = total − VSG, G = VSG).
+     Sécurité et fournisseur viennent du référentiel des ingrédients. Couverts inconnus = « inconnu ».
+     Ligne : [nom, besoin de la semaine, sécurité, à commander, note commande, qté forcée, note forcée, fournisseur] */
+  const NOM_FOURN = { 'Drive - Hyper U': 'Drive Hyper U', 'Cadencier - Hyper U': 'Cadencier Hyper U' };
+  const nb = v => Number(v).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+  function calculer(P) {
+    const sem = P.semaine(), tot = {}, inconnu = {};
+    ['midi', 'soir'].forEach(m => sem.menu[m].forEach((x, i) => {
+      if (!x) return;
+      const c = P.couverts(sem, m, i);
+      x.forEach(nom => {
+        const f = nom && P.fiche(nom); if (!f) return;
+        f.ing.forEach(l => {
+          const k = l[0] + '|' + l[2];
+          const n = !c ? null : l[3] === 'T' ? c.total : l[3] === 'G' ? c.vsg : c.std;
+          if (n == null) { inconnu[k] = true; tot[k] = tot[k] || 0; return; }
+          tot[k] = (tot[k] || 0) + l[1] * n;
+        });
+      });
+    }));
+    const ref = {}; (window.POPOTE_INGREDIENTS || []).forEach(i => { ref[i.nom] = i; });
+    return Object.keys(tot).map(k => {
+      const [nom, u] = k.split('|'), t = tot[k], r = ref[nom] || {};
+      const v = u === 'g' ? [t / 1000, 'kg'] : u === 'ml' ? [t / 1000, 'L'] : [Math.ceil(t - 1e-9), 'pièces'];
+      const besoin = (inconnu[k] ? 'au moins ' : '') + nb(v[0]) + ' ' + v[1];
+      const secu = Number(String(r.stock_securite || '').replace(',', '.')) || 0;
+      const secuTxt = secu ? nb(secu) + ' ' + (r.unite || v[1]) : 'non renseignée';
+      const cmd = (inconnu[k] ? 'au moins ' : '') + nb(v[0] + (r.unite === v[1] ? secu : 0)) + ' ' + v[1];
+      return [nom, besoin, secuTxt, cmd, inconnu[k] ? 'couverts inconnus sur un service' : '', '', '', NOM_FOURN[r.fournisseur] || r.fournisseur || 'À classer'];
+    });
+  }
   const FOURNISSEURS = ['Drive Hyper U', 'Mme Ledru', 'Cadencier Hyper U', 'Promocash', 'Biocoop', 'Sans fournisseur'];
   const cmp = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
 
@@ -21,13 +40,13 @@
     etat: () => ({ col: 'nom', sens: 1, fourn: {}, secu: {} }),
     actions: {
       trier(e, d) { if (e.col === d.col) e.sens = -e.sens; else { e.col = d.col; e.sens = 1; } },
-      recalculer(e, d, el, ev, P) { P.message('Besoins recalculés depuis le menu et les repas (démo : chiffres inchangés).'); },
+      recalculer(e, d, el, ev, P) { P.message('Besoins recalculés depuis le menu et les repas.'); },
       classer(e, d, el, ev, P) { e.fourn[d.nom] = d.valeur; P.message(d.nom + ' → ' + d.valeur); },
       securite(e, d) { e.secu[d.nom] = d.valeur; }
     },
     rendu(e, P) {
       const h = P.h, O = 'var(--orange)';
-      const lignes = R.map(r => {
+      const lignes = calculer(P).map(r => {
         const fourn = e.fourn[r[0]] || r[7];
         const secuSaisie = e.secu[r[0]];
         const nr = r[2] === 'non renseignée' && !secuSaisie;

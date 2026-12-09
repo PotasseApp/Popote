@@ -37,7 +37,7 @@
       let panneau = '';
       if (e.edit) {
         const f = e.filtre.trim().toLowerCase();
-        const choix = P.D.recettesValidees.filter(r => !f || r.toLowerCase().includes(f));
+        const choix = P.recettesValidees().filter(r => !f || r.toLowerCase().includes(f));
         panneau = `
         <aside style="flex: 1 1 260px; min-width: 0; background: var(--carte); border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12px; color: #7A6A62">${h(e.edit.service)}</span>

@@ -1,20 +1,21 @@
-/* Popote — Recettes (bibliothèque). Données de démonstration, fictives. */
+/* Popote — Recettes (bibliothèque) : fiches reprises de la Bibliothèque de recettes du centre. */
 (function () {
   'use strict';
   const slug = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-  /* vsg : [libellé, niveau] — niveau ok / attention / alerte. Pas de texte de dérivation :
-     seulement l'état des lignes « VSG » qui servent au calcul des quantités. */
-  const RECETTES = [
-    { titre: 'Lasagnes aux épinards', type: 'Plat', regime: 'Végétarien', allergenes: 'gluten, lait', vsg: ['lignes VSG ✓', 'ok'], statut: 'Brouillon', validation: 'repassée en brouillon le 08/12', mots: 'épinards ricotta lasagne béchamel tofu' },
-    { titre: 'Dahl de lentilles corail', type: 'Plat', regime: 'Vegan', allergenes: 'aucun', vsg: ['déjà VSG', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 21/11', mots: 'lentilles lait de coco riz' },
-    { titre: 'Couscous de légumes', type: 'Plat', regime: 'Végétarien', allergenes: 'gluten, céleri', vsg: ['lignes VSG ✓', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 14/11', mots: 'semoule pois chiches carottes courgettes' },
-    { titre: 'Tarte aux poireaux', type: 'Plat', regime: 'Végétarien', allergenes: 'gluten, lait, œufs', vsg: ['aucune ligne VSG', 'alerte'], statut: 'Validée', validation: 'Resp. recettes · 02/10', mots: 'poireaux pâte brisée crème œufs' },
-    { titre: 'Risotto aux champignons', type: 'Plat', regime: 'Végétarien', allergenes: 'lait, céleri', vsg: ['à compléter', 'attention'], statut: 'Validée', validation: 'Resp. recettes · 28/10', mots: 'riz arborio champignons parmesan' },
-    { titre: 'Wellington de légumes', type: 'Plat', regime: 'Végétarien', allergenes: '3 non répondus', allergenesAlerte: true, vsg: ['à compléter', 'attention'], statut: 'Brouillon', validation: 'importée le 06/12', mots: 'pâte feuilletée champignons lentilles' },
-    { titre: 'Velouté de châtaignes', type: 'Entrée', regime: 'Vegan', allergenes: 'céleri', vsg: ['déjà VSG', 'ok'], statut: 'Brouillon', validation: 'importée le 06/12', mots: 'châtaignes céleri oignons' },
-    { titre: 'Falafels, tahini', type: 'Plat', regime: 'Vegan', allergenes: 'sésame', vsg: ['déjà VSG', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 09/11', mots: 'pois chiches tahini sésame persil' }
-  ].map(r => Object.assign(r, { slug: slug(r.titre) }));
+  /* Liste construite depuis les fiches reprises de la Bibliothèque de recettes (fiches.js).
+     vsg : [libellé, niveau] — niveau ok / attention / alerte, d'après les lignes « VSG ». */
+  const F = window.POPOTE_FICHES || {};
+  const RECETTES = Object.keys(F).sort((a, b) => a.localeCompare(b, 'fr')).map(titre => {
+    const f = F[titre], bases = new Set(f.ing.map(l => l[3]));
+    const all = [...new Set(f.ing.filter(l => l[3] !== 'G').flatMap(l => l[4] ? l[4].split(',').map(x => x.trim()) : []))];
+    const pb = f.problemes || [], nb = pb.filter(p => p[0] === 'bloquant').length, nv = pb.filter(p => p[0] === 'à vérifier').length;
+    const vsg = bases.has('G') ? ['lignes VSG ✓', 'ok'] : !bases.has('S') ? ['déjà VSG', 'ok'] : ['aucune ligne VSG', 'alerte'];
+    return { titre, type: f.type, regime: f.regime, allergenes: all.length ? all.join(', ').toLowerCase() : 'aucun', vsg,
+      statut: f.valide ? 'Validée' : 'Brouillon',
+      validation: nb ? nb + ' point' + (nb > 1 ? 's' : '') + ' bloquant' + (nb > 1 ? 's' : '') : nv ? 'vérifiée · ' + nv + ' point' + (nv > 1 ? 's' : '') + ' à vérifier' : 'vérifiée',
+      mots: f.ing.map(l => l[0]).join(' ') };
+  }).map(r => Object.assign(r, { slug: slug(r.titre) }));
 
   /* Partagé avec l'écran Fiche recette (recette.js). */
   window.POPOTE_RECETTES = { liste: RECETTES, slug };
@@ -69,7 +70,7 @@
       return `
       <div class="tete" style="align-items:center">
         <div style="display:flex;flex-direction:column">
-          <span class="sur-titre">Bibliothèque · 56 recettes · 52 validées · 4 en brouillon</span>
+          <span class="sur-titre">Bibliothèque · ${RECETTES.length} recettes · ${RECETTES.filter(r => r.statut === 'Validée').length} validées · ${RECETTES.filter(r => r.statut !== 'Validée').length} en brouillon</span>
           <h1>Recettes</h1>
         </div>
         <div class="actions">
@@ -86,7 +87,7 @@
             <button type="submit" class="btn">Chercher</button>
           </div>
         </div>
-        ${select('ty', 'Type', 'type', e.type, ['Tous', 'Entrée', 'Plat'])}
+        ${select('ty', 'Type', 'type', e.type, ['Tous', 'Entrée', 'Plat', 'Repas complet'])}
         ${select('re', 'Régime', 'regime', e.regime, ['Tous', 'Végétarien', 'Vegan'])}
         ${select('st', 'Statut', 'statut', e.statut, ['Tous', 'Validée', 'Brouillon'])}
         <label style="display:flex;align-items:center;gap:8px;min-height:40px;font-weight:600"><input type="checkbox" style="width:18px;height:18px" data-change="sansVsg"${e.sansVsg ? ' checked' : ''}> Version VSG incomplète</label>
