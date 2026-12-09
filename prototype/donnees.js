@@ -45,7 +45,7 @@ window.POPOTE_DONNEES = {
     { id: 'ledru', ordre: '6', nom: 'Mme Ledru', mode: 'SMS + QR code' },
     { id: 'cadencier', ordre: '7', nom: 'Cadencier Hyper U', mode: 'Bon PDF + brouillon Gmail' },
     { id: 'promocash', ordre: '', nom: 'Promocash', mode: 'Bon PDF' },
-    { id: 'manjushri', ordre: '', nom: 'Manjushri', mode: 'Manuel' },
+    { id: 'biocoop', ordre: '', nom: 'Biocoop', mode: 'Manuel' },
     { id: 'sans', ordre: '', nom: 'Sans fournisseur', mode: 'Lignes à classer' }
   ],
 

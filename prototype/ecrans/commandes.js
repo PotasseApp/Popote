@@ -52,7 +52,7 @@
         ['ledru', 'Mme Ledru', 'étape 6 · SMS', e.smsCopie ? 'Copié' : 'À envoyer', e.smsCopie ? 'var(--vert)' : 'var(--orange)'],
         ['cadencier', 'Cadencier Hyper U', 'étape 7 · ' + (3 + ajout('Cadencier Hyper U')) + ' lignes', e.gmail ? 'Brouillon créé' : 'Brouillon', e.gmail ? 'var(--vert)' : '#4A3A32'],
         ['promocash', 'Promocash', (6 + ajout('Promocash')) + ' lignes · à la main', 'À faire', '#4A3A32'],
-        ['manjushri', 'Manjushri', (2 + ajout('Manjushri')) + ' lignes', 'À faire', '#4A3A32'],
+        ['biocoop', 'Biocoop', (2 + ajout('Biocoop')) + ' lignes', 'À faire', '#4A3A32'],
         ...e.ajoutes.map(f => [f.id, f.nom, (ajout(f.nom)) + ' ligne(s)', 'Nouveau', '#4A3A32']),
         ['sans', 'Sans fournisseur', restants.length ? restants.length + ' ingrédients non ventilés' : 'tout est ventilé', restants.length ? 'À ventiler' : 'Vide', restants.length ? 'var(--orange)' : 'var(--vert)']
       ];
@@ -86,7 +86,7 @@
           </table>
           <div class="actions"><button type="button" class="btn btn-sombre" data-action="gmail">Créer le brouillon Gmail</button><button type="button" class="btn" data-action="pdf" data-quoi="bon du cadencier">Voir le bon PDF</button></div>`),
         promocash: () => simple('Promocash', (6 + ajout('Promocash')) + ' lignes · bon PDF · commande à la main'),
-        manjushri: () => simple('Manjushri', (2 + ajout('Manjushri')) + ' lignes · bon PDF'),
+        biocoop: () => simple('Biocoop', (2 + ajout('Biocoop')) + ' lignes · bon PDF'),
         sans: () => section(entete('Sans fournisseur', restants.length ? chip(restants.length + ' à ventiler', '#FDE7D3', 'var(--orange)') : chip('Tout est ventilé', 'var(--vert-fond)', 'var(--vert)')) + (restants.length ? `
           <span style="font-size: 13px; color: var(--gris)">Ces ingrédients ne partent dans aucune commande tant qu'on ne leur a pas choisi un fournisseur.</span>
           <table class="t">

@@ -33,7 +33,7 @@ Nouvelle entité `produits_fournisseur` : ce que le fournisseur vend, relié à 
 | Drive - Hyper U | `liste_pdf` | Liste PDF à cocher ; commande passée en ligne par l'équipe, pas d'e-mail |
 | Mme Ledru | `sms` | Texte + lien `sms:` + QR SMSTO ; pas d'envoi SMS payant |
 | Cadencier - Hyper U | `brouillon_email_pdf` | Bon PDF + brouillon d'e-mail relu et envoyé par l'utilisateur (plus d'envoi direct) |
-| Promocash, Manjushri | `manuel` | Section de la liste ; bon PDF générique possible |
+| Promocash, Biocoop | `manuel` | Section de la liste ; bon PDF générique possible |
 
 Ordre de passage le vendredi : Drive, Mme Ledru, cadencier (`ordre_commande`). Délai et heure limite
 par fournisseur : **À COMPLÉTER** (exemple noté : Hyper U la veille avant 12 h — à confirmer).

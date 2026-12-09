@@ -97,6 +97,8 @@
     if (!f) return `<article class="feuille">${tete}<div class="alerte">Fiche absente de la bibliothèque : pas d'ingrédients ni d'allergènes à imprimer.</div></article>`;
 
     const aS = allergenesDe(f, 'S'), aG = allergenesDe(f, 'G');
+    /* Salade et œufs : une seule fois par service, sur la fiche du plat. */
+    const acc = x.m && x.role && x.role.toLowerCase() === 'plat' ? P.accompagnements(sem, x.m, x.i) : {};
     const sansVsg = f.ing.some(l => l[3] === 'S') && !f.ing.some(l => l[3] === 'G');
     const cell = (v, gras) => v == null ? '<td class="nb"><span class="inconnu">inconnu</span></td>' : `<td class="nb" style="${gras && v !== '—' ? 'font-weight:700' : 'color:#7A6A62'}">${h(v)}</td>`;
     const lignes = f.ing.map(l => {
@@ -119,11 +121,13 @@
           <th scope="col" class="nb" style="width:18%">Standard (${nStd == null ? '?' : nStd})</th><th scope="col" class="nb" style="width:18%">VSG (${nVsg == null ? '?' : nVsg})</th></tr></thead>
         <tbody>${lignes}</tbody>
       </table>
+      ${acc.salade !== undefined ? `<div style="border:.5mm solid #2B1D17;border-radius:2mm;padding:2mm 3.5mm"><b>Accompagnement :</b> ${acc.salade == null ? '<span class="inconnu">salades vertes : couverts inconnus</span>' : `<b>${acc.salade}</b> salade${acc.salade > 1 ? 's' : ''} verte${acc.salade > 1 ? 's' : ''}`} <span style="color:#7A6A62">(1 pour 12 personnes)</span></div>` : ''}
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6mm;row-gap:1.5mm">
         ${f.phases.map((p, i) => `<span><b>${i + 1}.</b> ${h(p)}</span>`).join('')}
       </div>
       <div style="margin-top:auto;display:flex;flex-direction:column;gap:2.5mm">
-        <div style="border:.5mm dashed #2B1D17;border-radius:2mm;padding:2mm 3.5mm"><b>Reste(s) à passer :</b> ____________________________________________</div>
+        ${acc.oeufs !== undefined ? `<div style="border:.6mm solid #7E3424;background:#FDF3DC;border-radius:2mm;padding:2mm 3.5mm"><b style="color:#7E3424">Pour le petit-déjeuner de demain :</b> ${acc.oeufs == null ? '<span class="inconnu">œufs durs : végétariens inconnus</span>' : `<b>${acc.oeufs}</b> œufs durs`} <span style="color:#7A6A62">(0,7 par végétarien) · à garder au frigo</span></div>` : ''}
+        <div style="border:.5mm solid #2B1D17;border-radius:2mm;padding:2mm 3.5mm;min-height:32mm;display:flex;flex-direction:column;gap:5mm;background:repeating-linear-gradient(#fff 0 6.5mm,#CFC3B8 6.5mm 6.8mm)"><b style="background:#fff;align-self:flex-start;padding-right:2mm">Retour cuisinier :</b></div>
         ${hygiene ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 4mm;border-top:.6mm solid #2B1D17;padding-top:2mm">
           <span>Plat témoin ☐</span><span>T° à cœur : ___ °C</span><span>Sortie four : ___ h ___</span><span>Refroid. : ______</span><span>Initiales : ____</span></div>` : ''}
       </div>

@@ -49,7 +49,7 @@
 | « Renommer un ingrédient dans toutes les recettes » | Modifier le libellé (une seule ligne) ; fusion = rattacher les synonymes et les lignes à un id |
 | « Changer l'unité partout » | Unité canonique fixée à la création ; changement = migration contrôlée (rare) |
 | Substituts éparpillés (« Pâtes sans gluten », « Tortillas Sans Gluten »…) | `ingredient_substitutions` (lien ingrédient → substitut, par régime) |
-| `_Référentiel fournisseurs` (« Drive - Hyper U », « Cadencier - Hyper U », Mme Ledru, Promocash, Manjushri ; lignes d'aide « # ») | `fournisseurs` (mode, ordre, délai, heure limite) |
+| `_Référentiel fournisseurs` (« Drive - Hyper U », « Cadencier - Hyper U », Mme Ledru, Promocash, Biocoop ; lignes d'aide « # ») | `fournisseurs` (mode, ordre, délai, heure limite) |
 | `_Courses permanentes` (libellé libre, quantité fixe ou par repas d'un service) | `courses_permanentes` → `ingredient_id` obligatoire |
 | `_Repas KBS` + PDF du dossier « 📥 Repas KBS (PDF) » | Lecture directe KBS2 (`repas_prevus`, `source = kbs2`) |
 | `_Config semaine` (B1 : fichier semaine actif, B2 : nom) | Disparaît : une seule base |

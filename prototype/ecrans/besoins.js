@@ -9,9 +9,11 @@
     ['Oignons', '9,4 kg', '2 kg', '11,4 kg', '', '12 kg', 'filet de 12 kg · responsable · 17/12', 'Cadencier Hyper U'],
     ['Lentilles corail', '4,5 kg', '1 kg', '5,5 kg', 'arrondi : 2 sacs de 5 kg', '', '', 'Promocash'],
     ['Tofu soyeux', '0,42 kg', '0', '0,42 kg', '', '', '', 'À classer'],
-    ['Feuilles de lasagne SG', '0,36 kg', '0,5 kg', '0,86 kg', '', '', '', 'Drive Hyper U']
+    ['Feuilles de lasagne SG', '0,36 kg', '0,5 kg', '0,86 kg', '', '', '', 'Drive Hyper U'],
+    ['Œufs', '172 pièces', '0', '172 pièces', 'petit-déjeuner : 0,7 par végétarien, chaque dîner', '', '', 'Promocash'],
+    ['Salade verte', '30 pièces', '0', '30 pièces', 'accompagnement : 1 pour 12, un service par jour', '', '', 'Mme Ledru']
   ];
-  const FOURNISSEURS = ['Drive Hyper U', 'Mme Ledru', 'Cadencier Hyper U', 'Promocash', 'Manjushri', 'Sans fournisseur'];
+  const FOURNISSEURS = ['Drive Hyper U', 'Mme Ledru', 'Cadencier Hyper U', 'Promocash', 'Biocoop', 'Sans fournisseur'];
   const cmp = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
 
   Popote.ecran('besoins', {
@@ -32,7 +34,7 @@
         const sm = r[2].match(/^([\d,]+)\s*(.*)$/);
         return {
           nom: r[0], besoin: r[1],
-          secuVal: secuSaisie != null ? secuSaisie : (sm ? sm[1] : ''), secuUnite: sm && sm[2] ? sm[2] : (r[1].includes('boîte') ? 'boîtes' : 'kg'), nr,
+          secuVal: secuSaisie != null ? secuSaisie : (sm ? sm[1] : ''), secuUnite: sm && sm[2] ? sm[2] : r[1].replace(/^[\d,]+\s*/, ''), nr,
           cmd: r[3], cmdNote: r[4], force: r[5], forceNote: r[6], fourn, classer: fourn === 'À classer'
         };
       }).sort((a, b) => e.sens * (cmp(a[e.col], b[e.col]) || cmp(a.nom, b.nom)));

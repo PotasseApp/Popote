@@ -22,7 +22,7 @@
 | 8 | Imprimer | Depuis le 07/12 : **une seule fenêtre à cases à cocher** — « Menu + Allergènes » et chacune des 14 fiches, « Tout cocher » (remplace 8 et 8b) | Idem |
 
 Ordre réel des commandes : **Drive Hyper U → Mme Ledru → cadencier Hyper U**, puis les autres
-fournisseurs à la main (Promocash, Biocoop, Manjushri…). L'ordre des sections de la liste de
+fournisseurs à la main (Promocash, Biocoop…). L'ordre des sections de la liste de
 courses suit l'ordre des fournisseurs dans le référentiel.
 
 ## Cycle hebdomadaire (pratique réelle — à valider avec le responsable restauration)

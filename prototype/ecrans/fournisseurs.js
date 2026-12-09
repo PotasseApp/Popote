@@ -10,7 +10,7 @@
       produits: [P_('LAIT COCO 400ML X12', 'Lait de coco', 'carton 12 × 400 ml'), P_('OIGNON JAUNE FILET 12KG', 'Oignons', 'filet 12 kg'), P_('PERSIL PLAT BOTTE', 'Persil', 'botte'), P_('EPINARD BRANCHE SURG 2,5KG', '', 'sachet 2,5 kg')] },
     { ordre: '4', nom: 'Promocash', mode: 'Bon PDF', contact: '[contact]', limite: '[heure limite]', livraison: '[jour]',
       produits: [P_('Riz basmati 5 kg', 'Riz basmati', 'sac 5 kg')] },
-    { ordre: '5', nom: 'Manjushri', mode: 'Manuel', contact: '[contact]', limite: 'sans heure limite', livraison: '[jour]',
+    { ordre: '5', nom: 'Biocoop', mode: 'Manuel', contact: '[contact]', limite: 'sans heure limite', livraison: '[jour]',
       produits: [P_('Tofu ferme 1 kg', 'Tofu ferme', 'bloc 1 kg')] },
     { ordre: '—', nom: 'Sans fournisseur', mode: 'Lignes à classer', contact: '—', limite: '—', livraison: '—', produits: [] }
   ];

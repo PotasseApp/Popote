@@ -138,6 +138,15 @@
       const vsg = r.vsg == null || r.vsg === '' ? null : Number(r.vsg);
       return { total: Number(r.total), vsg, std: vsg == null ? null : Number(r.total) - vsg };
     },
+    /* Accompagnements ajoutés automatiquement (R3) :
+       salade verte 1 pour 12 couverts (arrondi au-dessus), un service par jour en alternance (vendredi soir, samedi midi…) ;
+       œufs durs pour le petit-déjeuner du lendemain : 0,7 par végétarien, à chaque dîner. null = couverts inconnus. */
+    accompagnements(s, moment, i) {
+      const c = P.couverts(s || P.semaine(), moment, i), out = {};
+      if ((i % 2 === 0) === (moment === 'soir')) out.salade = c ? Math.ceil(c.total / 12) : null;
+      if (moment === 'soir') out.oeufs = c && c.std != null ? Math.ceil(c.std * 0.7 - 1e-9) : null;
+      return out;
+    },
     fiche(nom) { return (window.POPOTE_FICHES || {})[nom] || null; },
     /* Recettes validées pour un rôle (Entrée / Plat). */
     recettesValidees(role) {

@@ -1,5 +1,15 @@
 # Journal des changements
 
+## 2026-12-09 (midi, suite) — Repris du fichier « Semaine 50/26 »
+
+- Fournisseur **Biocoop** à la place de Manjushri (prototype et docs).
+- **Accompagnements** sur la fiche du plat : salade verte 1 pour 12, un service par jour en
+  alternance ; à chaque dîner, encadré à part « Pour le petit-déjeuner de demain » avec les œufs durs
+  (0,7 par végétarien). Œufs et salade verte apparaissent dans Besoins.
+- Fiche recette : « Reste(s) à passer » remplacé par un grand cadre ligné **« Retour cuisinier »** à
+  remplir à la main.
+- Règle R19 : une seule unité par ingrédient.
+
 ## 2026-12-09 (fin de matinée, suite) — Page de chargement
 
 - À l'ouverture : logo Popote en grand sur fond terre cuite, barre de chargement safran, puis fondu

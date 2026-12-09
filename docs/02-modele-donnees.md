@@ -276,7 +276,7 @@ premières ont été réécrites plutôt que complétées par des `ALTER`.
   réarbitrer**, pas à construire).
 - `fournisseurs.mode_commande` : `liste_pdf` (Drive - Hyper U), `brouillon_email_pdf`
   (Cadencier - Hyper U, relu avant envoi), `sms` (Mme Ledru, lien `sms:` + QR SMSTO, pas de SMS
-  payant), `manuel` (Promocash, Manjushri). `email_pdf` (envoi direct) reste possible mais
+  payant), `manuel` (Promocash, Biocoop). `email_pdf` (envoi direct) reste possible mais
   n'est utilisé par personne : choix volontaire du 20/10/2026.
 - `ordre_commande`, `delai_jours`, `heure_limite` : ordre de passage du vendredi (drive, Mme
   Ledru, cadencier) et alerte si une commande n'est pas partie à temps. Heures réelles :

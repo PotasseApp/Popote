@@ -8,7 +8,7 @@
 |---|---|---|
 | R1 | Nombre de repas par jour et service ; VSG = « végétarien SG » + « végétalien SG » de KBS (fusionnés) ; végétarien = total − VSG ; date et heure de lecture affichées ; le chiffre KBS est affiché tel quel, la **marge de sécurité** (aucune / pourcentage / par tranche) ne s'applique qu'au calcul | `NombreRepas`, `MargeRepas` (implémentée) |
 | R2 | Quantité = portion par personne × repas du service **après marge** (R1), **multiplicateur choisi par ligne** : total, végétariens (hors VSG) ou VSG (voir R12) ; g→kg ÷1000, cl→L ÷100 ; affichage au dixième à partir de 1, au millième en dessous | `QuantitesFiche` |
-| R3 | Salade 1 pour 12, arrondi supérieur, un service par jour en alternance midi / soir ; pain un dîner sur deux (simple consigne) ; œufs 0,7 par végétarien au dîner | `Accompagnements` |
+| R3 | Salade verte 1 pour 12, arrondi supérieur, un service par jour en alternance (vendredi soir, samedi midi, dimanche soir…) ; pain un dîner sur deux (simple consigne) ; œufs durs 0,7 par végétarien à chaque dîner, pour le petit-déjeuner du lendemain, imprimés à part sur la fiche du plat (« Pour le petit-déjeuner de demain ») | `Accompagnements` |
 | R4 | Menu aléatoire : cases vides seulement, pas de doublon dans la semaine, évite la semaine précédente, toujours une entrée et un plat (plus de repas complet depuis le 09/12/2026) ; plus de thème par origine (pays supprimés le 08/12/2026) | `TirageMenu` |
 | R5 | Allergènes du service = union des allergènes de ses recettes ; **recette non validée refusée** ; recréer une seule fiche met à jour les allergènes de ce seul service | `Allergenes` |
 | R6 | **Besoin net** — voir ci-dessous | `CalculBesoins` |
@@ -24,6 +24,7 @@
 | R16 | **Suivi de la semaine** : chaque étape enregistre horodatage et détail ; jamais bloquant ; remis à zéro par la nouvelle semaine | à créer |
 | R17 | **Écran de santé** : alertes visibles hors du canal surveillé | `SanteSysteme` (à créer) |
 | R18 | **Profil « gros événement »** : à définir avec le responsable restauration | — |
+| R19 | **Une seule unité par ingrédient** (ex. Ail en kg, jamais aussi en gousses) : la recette se saisit dans cette unité ou est convertie à la saisie ; la liste de courses ne peut donc jamais avoir deux lignes pour le même ingrédient | `Ingredients` (à écrire) |
 
 ## R6 — Besoin net (implémentée, `app/Services/CalculBesoins.php`)
 
@@ -59,7 +60,7 @@ de lundi midi à jeudi soir, besoin N 20 kg, sécurité 3 kg → projeté 5 kg �
 | Drive - Hyper U | PDF à cocher (5) | lignes cochées pour ce fournisseur et non marquées « acheté », ordre alphabétique, ajusté en largeur, plusieurs pages acceptées ; pas d'e-mail |
 | Mme Ledru | SMS (6) | texte prêt à copier + lien `sms:` + QR `SMSTO:` ; **caractères GSM-7 uniquement** (un tiret cadratin fait passer un SMS de 160 à 70 caractères : 8 articles = 5 SMS au lieu de 2) ; formulation retenue « Bonjour, Voici la commande pour jeudi : … Merci beaucoup ! Gyaltsen » ; pas d'envoi SMS payant |
 | Cadencier - Hyper U | bon du magasin (7) + brouillon d'e-mail (7b) | quantités d'un même produit **additionnées** ; produit sans correspondance signalé (à passer sur le Drive) ; **brouillon** prérempli avec le PDF, relu et envoyé par l'utilisateur, jamais d'envoi direct |
-| Autres (Promocash, Biocoop, Manjushri…) | à la main aujourd'hui | cible : bon PDF générique par fournisseur |
+| Autres (Promocash, Biocoop…) | à la main aujourd'hui | cible : bon PDF générique par fournisseur |
 
 Communs : signature « Gyaltsèn — Centre de Méditation Kadampa » (sauf SMS, voir ci-dessus) ;
 la **date de la semaine est contrôlée** avant 6 et 7 (absente → alerte, rien n'est écrit) ;

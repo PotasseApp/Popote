@@ -26,6 +26,7 @@ du fichier semaine). Le dépôt n'a qu'un contrôleur `Comptage` vide et un écr
 
 **Décisions du 09/12/2026 (maquettes)** : **plus d'inventaire** : on ne compte pas les stocks,
 on calcule les besoins (à commander = besoin de la semaine + sécurité, arrondi au conditionnement).
+Fournisseur « Biocoop » (et non Manjushri). Marge de sécurité : le pourcentage seul (18 % aujourd'hui). Fiche : « Retour cuisinier » à remplir à la main. Coût estimé : plus tard. Une seule unité par ingrédient (R19).
 L'écran « Inventaire » et l'étape 2c sont retirés du prototype ; l'appli téléphone reste accessible
 depuis Besoins, son rôle est à redéfinir. **Plus de « repas complet »** : chaque service a une entrée
 et un plat. Les documents 01 à 07 décrivent encore l'ancien fonctionnement et sont à reprendre.

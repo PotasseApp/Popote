@@ -21,6 +21,9 @@
   /* Menus types de démonstration : nom et petit bilan. */
   const OEIL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const MENUS_TYPES = ['Automne 1', 'Hiver 1', 'Hiver 2', 'Pic 100 couverts', 'Printemps 1'];
+  /* Icônes réduites pour l'en-tête des jours. */
+  const OEIL_P = OEIL.replace(/width="14" height="14"/, 'width="13" height="13"');
+  const IMPRIMANTE_P = IMPRIMANTE.replace(/width="14" height="14"/, 'width="13" height="13"');
   const FERMER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const RADIO = 'accent-color: var(--terre); width: 18px; height: 18px; flex: none';
   const choixCase = (on, contenu) => `<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: ${on ? '2px solid var(--safran-fonce)' : '1px solid #D9CBBE'}; background: ${on ? 'var(--safran-pale)' : '#FFFFFF'}; border-radius: 8px; cursor: pointer">${contenu}</label>`;
@@ -152,12 +155,12 @@
         <div style="display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); overflow-wrap: anywhere; hyphens: auto">
           <span style="padding: 12px; background: #FBF7F1; border-bottom: 1px solid #EDE3D8"></span>
           ${jours.map((j, i) => `
-          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 6px 6px; display: flex; flex-direction: column; gap: 2px">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px">
-              <span style="font-weight: 700; white-space: nowrap">${h(j)}</span>
-              <span style="display: flex; gap: 4px; flex: none; margin-left: auto">
-                <button type="button" data-action="ouvrirJour" data-i="${i}" aria-label="Voir la journée du ${h(j)}" title="Voir la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 28px; height: 28px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${OEIL}</button>
-                <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 28px; height: 28px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE}</button>
+          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 6px 5px; display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px">
+              <span style="font-weight: 700; font-size: 13px; white-space: nowrap">${h(j)}</span>
+              <span style="display: flex; gap: 3px; flex: none; margin-left: auto">
+                <button type="button" data-action="ouvrirJour" data-i="${i}" aria-label="Voir la journée du ${h(j)}" title="Voir la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 24px; height: 24px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${OEIL_P}</button>
+                <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 24px; height: 24px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE_P}</button>
               </span>
             </div>
           </div>`).join('')}
