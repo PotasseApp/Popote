@@ -25,6 +25,7 @@
 | R17 | **Écran de santé** : alertes visibles hors du canal surveillé | `SanteSysteme` (à créer) |
 | R18 | **Profil « gros événement »** : à définir avec le responsable restauration | — |
 | R19 | **Une seule unité par ingrédient** (ex. Ail en kg, jamais aussi en gousses) : la recette se saisit dans cette unité ou est convertie à la saisie ; la liste de courses ne peut donc jamais avoir deux lignes pour le même ingrédient | `Ingredients` (à écrire) |
+| R20 | **Validation du menu = copie de secours** : « Valider et imprimer » télécharge le PDF, range dans le Drive du centre (dossier Popote › Semaines › nn-aa) le menu, le tableau des allergènes et toutes les fiches cuisine, et les envoie par mail au responsable restauration (adresse dans les paramètres, jamais dans le dépôt). But : tout retrouver si le site plante. Un échec d'envoi ou de dépôt est affiché et journalisé, jamais silencieux | `Validation` (à écrire) |
 
 ## R6 — Besoin net (implémentée, `app/Services/CalculBesoins.php`)
 

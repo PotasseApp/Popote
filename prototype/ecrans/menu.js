@@ -7,7 +7,11 @@
       const I = Popote.imprimables;
       const liste = [{ html: I.pageMenu(sem, P) }].concat(I.pagesAllergenes(sem, P).map(html => ({ html })));
       const n = await I.telechargerPDF(liste, 'Menu ' + sem.num.replace('/', '-') + '.pdf');
-      P.message('Menu de la semaine ' + sem.num + ' validé et téléchargé en PDF (' + n + ' pages).');
+      /* Vraie version : le serveur range aussi menu, allergènes et toutes les fiches dans le Drive
+         et les envoie par mail au responsable restauration (R20). Ici : récapitulatif de démo. */
+      const e = P.etatEcran('menu');
+      e.fenetre = 'valide'; e.valide = { pages: n, fiches: I.fichesSemaine(sem, P).length };
+      P.rendre();
     } catch (err) {
       console.error(err);
       P.message('Le PDF n’a pas pu être fabriqué ici : ouvre l’aperçu et utilise Ctrl+P.');
@@ -39,7 +43,19 @@
         </span>
       </div>`;
     let corps, largeur = 560;
-    if (e.fenetre === 'recette' && e.edit) {
+    if (e.fenetre === 'valide') {
+      const sem = P.semaine(), v = e.valide || {}, n = sem.num.replace('/', '-');
+      const OK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--vert)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg>';
+      const ligne = (t, d, demo) => `<li style="display: flex; gap: 10px; align-items: flex-start">${OK}<span style="display: flex; flex-direction: column"><b>${t}${demo ? ' <span style="font-weight: 400; font-size: 12px; color: var(--gris)">(démo)</span>' : ''}</b><span style="font-size: 13px; color: var(--gris)">${d}</span></span></li>`;
+      corps = `<h2 id="titre-fenetre" style="margin: 0; font-size: 24px">Menu de la semaine ${h(sem.num)} validé</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+          ${ligne('PDF téléchargé', `Menu ${h(n)}.pdf : menu affiché et tableau des allergènes (${v.pages || '?'} pages)`)}
+          ${ligne('Sauvegardé sur le Drive', `Dossier Popote › Semaines › ${h(n)} : menu, allergènes et les ${v.fiches || 0} fiches cuisine`, true)}
+          ${ligne('Mail envoyé au responsable restauration', `Pièces jointes : menu et allergènes, fiches cuisine (${v.fiches || 0} pages)`, true)}
+        </ul>
+        <span style="font-size: 13px; color: var(--gris)">Si le site ne répond plus, tout est dans le Drive et dans ce mail.</span>
+        <div class="actions" style="justify-content: flex-end"><button type="button" class="btn btn-accent" data-action="fermer">Fermer</button></div>`;
+    } else if (e.fenetre === 'recette' && e.edit) {
       largeur = 600;
       const sem = P.semaine(), jours = P.jours(sem);
       const ou = {};

@@ -79,7 +79,7 @@
         <form data-action="creer" class="ligne-creation" style="display: flex; gap: 10px; align-items: center; justify-content: flex-end; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 10px 14px">
           <label for="nouvelle-semaine" style="position: absolute; left: -9999px">Nouvelle semaine à préparer</label>
           <select id="nouvelle-semaine" class="saisie" data-change="aCreer" style="background: #FFFFFF; border-color: #D9CBBE">${proposees.map(o => `<option value="${h(o.num)}"${o.num === e.aCreer ? ' selected' : ''}>${h(o.num)} · ${h(o.dates)}</option>`).join('')}</select>
-          <label style="display: flex; gap: 6px; align-items: center; font-size: 13px"><input type="checkbox" data-change="copier"${e.copier ? ' checked' : ''}> Copier le menu de la ${h(cur.num)}</label>
+          <label style="display: flex; gap: 6px; align-items: center; font-size: 13px"><input type="checkbox" data-change="copier"${e.copier ? ' checked' : ''}> Copier la semaine ${h(cur.num)}</label>
           <button type="submit" class="btn btn-accent">Créer</button>
         </form>
       </div>

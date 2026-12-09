@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 2026-12-09 (après-midi) — Validation du menu : copie de secours
+
+- « Valider et imprimer » affiche un récapitulatif : PDF téléchargé ; sauvegarde sur le Drive
+  (menu, allergènes, toutes les fiches) et mail au responsable restauration, simulés dans la démo.
+  Règle R20 ajoutée (le serveur fera le dépôt Drive et l'envoi ; adresse dans les paramètres).
+- Semaines : « Copier la semaine 51/26 » (au lieu de « Copier le menu de la 51/26 »).
+- Tests : `ChefsRota` 8 tests OK, dont la lecture de l'onglet « Tableau Rotation ».
+
 ## 2026-12-09 (midi, 3) — ROTA de novembre, menu latéral
 
 - **ROTA** : `ChefsRota::lireTableau()` lit l'onglet « Tableau Rotation » (missions en lignes, jours en
