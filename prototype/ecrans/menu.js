@@ -31,9 +31,12 @@
   function fenetre(e, P) {
     const h = P.h;
     if (!e.fenetre) return '';
-    const tete = (id, titre) => `<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+    const tete = (id, titre, reglages) => `<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
         <h2 id="${id}" style="margin: 0; font-size: 24px">${titre}</h2>
-        <button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none">${FERMER}</button>
+        <span style="display: flex; gap: 8px; flex: none">
+          ${reglages ? `<a href="#/menus-types" class="btn" data-action="reglagesMT" aria-label="Paramètres des menus types" title="Paramètres des menus types" style="width: 44px; height: 44px; padding: 0; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>` : ''}
+          <button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center">${FERMER}</button>
+        </span>
       </div>`;
     let corps, largeur = 560;
     if (e.fenetre === 'recette' && e.edit) {
@@ -75,7 +78,7 @@
           </span>
         </div>`;
     } else if (e.fenetre === 'charger') {
-      corps = `${tete('titre-fenetre', 'Charger un menu type')}
+      corps = `${tete('titre-fenetre', 'Charger un menu type', true)}
         <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
           <legend style="position: absolute; left: -9999px">Menu type à charger</legend>
           ${P.nomsMenusTypes().map(nom => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
@@ -263,6 +266,7 @@
       },
       ouvrir(e, d) { e.fenetre = d.f; e.edit = null; },
       fermer(e) { e.fenetre = null; e.edit = null; },
+      reglagesMT(e, d, el, ev, P) { e.fenetre = null; P.aller('menus-types'); return false; },
       mtCharger(e, d) { e.mtCharger = d.valeur; },
       mtMode(e, d) { e.mtMode = d.valeur; },
       mtExistant(e, d) { e.mtExistant = d.valeur; },
