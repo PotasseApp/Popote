@@ -46,18 +46,18 @@
       const { midi, soir, jours, sem } = services(e, P);
 
       const grille = `
-      <div class="defile" style="background: var(--carte); border-radius: 8px">
-        <div style="display: grid; grid-template-columns: 80px repeat(7, minmax(120px, 1fr)); min-width: 980px">
+      <div style="background: var(--carte); border-radius: 8px; overflow: hidden">
+        <div style="display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); overflow-wrap: anywhere; hyphens: auto">
           <span style="padding: 12px; background: #FBF7F1; border-bottom: 1px solid #EDE3D8"></span>
           ${jours.map((j, i) => `
-          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 10px 6px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
             <button type="button" data-action="ouvrirJour" data-i="${i}" style="text-align: left; cursor: pointer; background: none; border: 0; padding: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">${h(j)}</span><span style="font-size: 12px; color: #7A6A62">${h(sem.themes[i])}</span><span style="font-size: 12px; font-weight: 600; text-decoration: underline">Voir la journée</span></button>
-            <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; gap: 6px; align-items: center">${IMPRIMANTE}Imprimer</button>
+            <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; min-width: 44px; min-height: 36px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">${IMPRIMANTE}</button>
           </div>`).join('')}
-          <span style="padding: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-bottom: 1px solid #EDE3D8">Midi</span>
-          ${midi.map(s => `<div style="padding: 10px; min-height: 140px; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
-          <span style="padding: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62">Soir</span>
-          ${soir.map(s => `<div style="padding: 10px; min-height: 140px; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          <span style="padding: 12px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-bottom: 1px solid #EDE3D8">Midi</span>
+          ${midi.map(s => `<div style="padding: 8px 6px; min-height: 140px; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          <span style="padding: 12px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62">Soir</span>
+          ${soir.map(s => `<div style="padding: 8px 6px; min-height: 140px; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
         </div>
       </div>`;
 
