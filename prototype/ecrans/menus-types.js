@@ -2,12 +2,12 @@
 (function () {
   const MENUS = [['Automne 1', 'octobre 2026 · 52 couverts'], ['Hiver 1', 'décembre 2026 · 50 couverts'], ['Hiver 2', 'janvier 2026 · 48 couverts'], ['Pic 100 couverts', 'Célébration · 104 couverts'], ['Printemps 1', 'avril 2026 · 55 couverts']];
   const JOURS = ['Ven.', 'Sam.', 'Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.'];
-  const MIDI = [['Velouté de potimarron', 'Dahl de lentilles corail'], ['Repas complet', 'Couscous de légumes'], ['Houmous, crudités', 'Gratin dauphinois'], ['Salade de lentilles', 'Chili sin carne'], ['Repas complet', 'Pizza maison'], ['Taboulé', 'Falafels, tahini'], ['Œufs mimosa', 'Hachis parmentier végétal']];
+  const MIDI = [['Velouté de potimarron', 'Dahl de lentilles corail'], ['Salade de betteraves', 'Couscous de légumes'], ['Houmous, crudités', 'Gratin dauphinois'], ['Salade de lentilles', 'Chili sin carne'], ['Soupe de lentilles', 'Pizza maison'], ['Taboulé', 'Falafels, tahini'], ['Œufs mimosa', 'Hachis parmentier végétal']];
   const SOIR = [['Carottes au cumin', 'Lasagnes aux épinards'], ['Soupe de pois chiches', 'Tajine de légumes'], ['Velouté de poireaux', 'Risotto aux champignons'], ['Crème de courgettes', 'Pâtes au pesto'], ['Minestrone', 'Gratin de cardons', true], ['Soupe à l’oignon', 'Tarte aux poireaux'], ['Velouté de châtaignes', 'Wellington de légumes']];
 
   function cellules(e, moment, liste) {
     return liste.map((x, i) => {
-      const brut = x[0] === 'Repas complet' ? [['Repas complet', x[1]]] : [['Entrée', x[0]], ['Plat', x[1]]];
+      const brut = [['Entrée', x[0]], ['Plat', x[1]]];
       return brut.map((b, pos) => {
         const cle = e.choix + '-' + moment + '-' + i + '-' + pos;
         const absent = x[2] && pos === brut.length - 1 && !e.changes[cle];

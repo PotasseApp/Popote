@@ -58,7 +58,7 @@
       s52 = nouvelleSemaine('52/26', '2026-12-25'), s01 = nouvelleSemaine('01/27', '2027-01-01');
     Object.assign(s50, { etat: 'service', fait: 7, menu: { midi: decale(copie(menu.midi), 3), soir: decale(copie(menu.soir), 3) },
       chefs: { midi: vide7('Prénom'), soir: vide7('Prénom') }, repas: repasFictifs(3, 7) });
-    Object.assign(s51, { etat: 'prepa', fait: 4, themes: copie(D.themes || vide7('')), menu: copie(menu), chefs: copie(D.chefs || s51.chefs), repas: repasFictifs(8, 7) });
+    Object.assign(s51, { etat: 'prepa', fait: 3, themes: copie(D.themes || vide7('')), menu: copie(menu), chefs: copie(D.chefs || s51.chefs), repas: repasFictifs(8, 7) });
     s51.repas.soir[6] = null; /* jeudi soir absent du PDF KBS : « inconnu » */
     Object.assign(s52, { etat: 'menu', fait: 2, menu: { midi: copie(menu.midi), soir: copie(menu.soir).map((x, i) => i < 2 ? x : null) }, repas: repasFictifs(5, 3) });
     return [s50, s51, s52, s01];
@@ -71,6 +71,8 @@
     try { const t = localStorage.getItem(CLE); etat = t ? JSON.parse(t) : etatInitial(); }
     catch (e) { etat = etatInitial(); }
     if (!Array.isArray(etat.semaines) || !etat.semaines.length) etat.semaines = semainesInitiales();
+    /* Plus de « repas complet » : l'ancienne case devient entrée à choisir + plat. */
+    etat.semaines.forEach(s => ['midi', 'soir'].forEach(m => ((s.menu || {})[m] || []).forEach((x, i, l) => { if (x && x[0] === 'Repas complet') l[i] = ['', x[1]]; })));
   }
   function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* navigation privée */ } }
 
@@ -82,10 +84,19 @@
       if (v == null || v === '' || Number.isNaN(v)) return '<span class="inconnu">inconnu</span>';
       return Number(v).toLocaleString('fr-FR', { maximumFractionDigits: dec == null ? 2 : dec });
     },
-    /* Semaines enregistrées (dans ce navigateur), de la plus ancienne à la plus récente. */
-    semaines() {
-      return etat.semaines.slice().sort((a, b) => a.debut.localeCompare(b.debut))
+    /* Semaines enregistrées (dans ce navigateur), de la plus ancienne à la plus récente. Les archivées sont cachées sauf si tout. */
+    semaines(tout) {
+      return etat.semaines.filter(s => tout || !s.archivee).sort((a, b) => a.debut.localeCompare(b.debut))
         .map(s => Object.assign(s, { dates: datesTexte(s.debut) }));
+    },
+    semainesArchivees() { return P.semaines(true).filter(s => s.archivee); },
+    /* Archive (ou désarchive) une semaine : elle disparaît des cartes et du sélecteur, sans être effacée. */
+    archiverSemaine(num, oui) {
+      const s = etat.semaines.find(x => x.num === num); if (!s) return false;
+      if (oui && P.semaines().length <= 1) return false;
+      s.archivee = !!oui;
+      if (oui && etat.semaine === num) etat.semaine = P.semaines().slice(-1)[0].num;
+      sauver(); return true;
     },
     semaine() { const l = P.semaines(); return l.find(s => s.num === etat.semaine) || l[l.length - 1]; },
     choisirSemaine(num) { etat.semaine = num; sauver(); rendre(); },
@@ -93,7 +104,7 @@
     joursLongs(s) { return vide7(0).map((x, i) => { const d = jourN((s || P.semaine()).debut, i); return JL[d.getDay()] + ' ' + d.getDate() + ' ' + MC[d.getMonth()]; }); },
     /* Les 3 semaines suivant la dernière, pas encore créées. */
     semainesACreer() {
-      const l = P.semaines(), der = l[l.length - 1], out = [];
+      const l = P.semaines(true), der = l[l.length - 1], out = [];
       let num = der.num, debut = der.debut;
       for (let k = 0; k < 3; k++) {
         const d = jourN(debut, 7), dAvant = jourN(debut, 0);
@@ -115,9 +126,10 @@
       return s;
     },
     supprimerSemaine(num) {
+      if (P.semaines().length <= 1 && P.semaines().some(s => s.num === num)) return false;
       etat.semaines = etat.semaines.filter(s => s.num !== num);
       if (etat.semaine === num) etat.semaine = P.semaines().slice(-1)[0].num;
-      sauver();
+      sauver(); return true;
     },
     /* Couverts d'un service : { total, vsg, std } ou null si inconnu (jamais de zéro silencieux). */
     couverts(s, moment, i) {
@@ -127,17 +139,19 @@
       return { total: Number(r.total), vsg, std: vsg == null ? null : Number(r.total) - vsg };
     },
     fiche(nom) { return (window.POPOTE_FICHES || {})[nom] || null; },
-    /* Recettes validées pour un rôle (Entrée / Plat / Repas complet). */
+    /* Recettes validées pour un rôle (Entrée / Plat). */
     recettesValidees(role) {
       const F = window.POPOTE_FICHES || {};
-      return Object.keys(F).filter(n => F[n].valide && (!role || F[n].type === role || (role === 'Repas complet' && F[n].type === 'Plat'))).sort((a, b) => a.localeCompare(b, 'fr'));
+      return Object.keys(F).filter(n => F[n].valide && (!role || F[n].type === role)).sort((a, b) => a.localeCompare(b, 'fr'));
     },
     forme(id) {
       const def = ecrans[id]; if (!def || !def.formes) return null;
       return etat.formes[id] || def.formes[0][0];
     },
     etatEcran(id) {
-      if (!etat.ecrans[id]) etat.ecrans[id] = ecrans[id] && ecrans[id].etat ? ecrans[id].etat() : {};
+      const def = ecrans[id] && ecrans[id].etat ? ecrans[id].etat() : {};
+      /* État enregistré par une version plus ancienne : on complète les champs nouveaux. */
+      etat.ecrans[id] = Object.assign(def, etat.ecrans[id] || {});
       return etat.ecrans[id];
     },
     aller(chemin) { location.hash = '#/' + chemin; },
@@ -159,7 +173,7 @@
 
   /* Menu latéral : liens de la semaine, puis deux menus dépliants. La page Semaines s'ouvre par le logo. */
   const MENU = [
-    ['', [['menu', 'Menu'], ['repas', 'Repas et chefs'], ['inventaire', 'Inventaire'], ['besoins', 'Besoins'], ['commandes', 'Commandes'], ['impressions', 'Impressions']]],
+    ['', [['menu', 'Menu'], ['repas', 'Repas et chefs'], ['besoins', 'Besoins'], ['commandes', 'Commandes'], ['impressions', 'Impressions']]],
     ['Bibliothèque', [['recettes', 'Recettes'], ['ingredients', 'Ingrédients'], ['menus-types', 'Menus types']]],
     ['Système', [['sante', 'Santé du système'], ['maintenance', 'Maintenance / Dev']]]
   ];

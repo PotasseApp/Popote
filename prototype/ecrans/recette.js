@@ -125,7 +125,7 @@
       </div>
 
       <div class="carte grille-4" style="padding:14px 16px">
-        ${sel('ty', 'Type', 'type', f.champs.type, ['Entrée', 'Plat', 'Repas complet'])}
+        ${sel('ty', 'Type', 'type', f.champs.type, ['Entrée', 'Plat'])}
         ${sel('rg', 'Régime', 'regime', f.champs.regime, ['Végétarien', 'Vegan'])}
         ${sel('df', 'Difficulté', 'difficulte', f.champs.difficulte, ['Facile', 'Moyen', 'Demande un savoir-faire'])}
         ${sel('mp', 'À préparer la veille', 'veille', f.champs.veille, ['Non', 'Oui'])}

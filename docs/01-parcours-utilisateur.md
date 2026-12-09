@@ -77,7 +77,7 @@ Mode guidé (piste n° 4 de la page Notion, à arbitrer) : un bouton « Prochain
 ce suivi et explique chaque action en une phrase — pour un responsable pas encore autonome.
 
 ## Écran « Menu »
-Grille 7 jours × 2 services (midi, soir), deux cases par service (entrée ou repas complet /
+Grille 7 jours × 2 services (midi, soir), deux cases par service (entrée /
 plat), ligne chef, bandeau thème. Une **seule liste alphabétique** de recettes validées (pas de
 tri entrée / plat à la saisie). Alerte si un service n'a pas d'option VSG possible (voir R12).
 

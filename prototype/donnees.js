@@ -25,10 +25,10 @@ window.POPOTE_DONNEES = {
   jours: ['Ven. 18', 'Sam. 19', 'Dim. 20', 'Lun. 21', 'Mar. 22', 'Mer. 23', 'Jeu. 24'],
   themes: ['', '', '', '', '', '', 'Réveillon'],
 
-  /* Menu de la semaine 51/26 : [haut, bas] ; « Repas complet » en haut = une seule recette. */
+  /* Menu de la semaine 51/26 : [entrée, plat]. */
   menu: {
-    midi: [['Velouté de potimarron', 'Dahl de lentilles corail'], ['Repas complet', 'Couscous de légumes'], ['Houmous, crudités', 'Gratin dauphinois'],
-      ['Salade de lentilles', 'Chili sin carne'], ['Repas complet', 'Pizza maison'], ['Taboulé', 'Falafels, tahini'], ['Œufs mimosa', 'Hachis parmentier végétal']],
+    midi: [['Velouté de potimarron', 'Dahl de lentilles corail'], ['Salade de betteraves', 'Couscous de légumes'], ['Houmous, crudités', 'Gratin dauphinois'],
+      ['Salade de lentilles', 'Chili sin carne'], ['Soupe de lentilles', 'Pizza maison'], ['Taboulé', 'Falafels, tahini'], ['Œufs mimosa', 'Hachis parmentier végétal']],
     soir: [['Carottes au cumin', 'Lasagnes aux épinards'], ['Soupe de pois chiches', 'Tajine de légumes'], ['Velouté de poireaux', 'Risotto aux champignons'],
       ['Crème de courgettes', 'Pâtes au pesto'], ['Minestrone', 'Polenta, légumes rôtis'], ['Soupe à l’oignon', 'Tarte aux poireaux'], ['Velouté de châtaignes', 'Wellington de légumes']]
   },

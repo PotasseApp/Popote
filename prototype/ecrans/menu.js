@@ -20,8 +20,7 @@
 
   /* Menus types de démonstration : nom et petit bilan. */
   const OEIL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const MENUS_TYPES = [['Automne 1', '14 services · 2 recettes en brouillon'], ['Hiver 1', '14 services · toutes validées'],
-    ['Hiver 2', '14 services · toutes validées'], ['Pic 100 couverts', '14 services · plats faciles à grande échelle'], ['Printemps 1', '12 services · 2 cases vides']];
+  const MENUS_TYPES = ['Automne 1', 'Hiver 1', 'Hiver 2', 'Pic 100 couverts', 'Printemps 1'];
   const FERMER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const RADIO = 'accent-color: var(--terre); width: 18px; height: 18px; flex: none';
   const choixCase = (on, contenu) => `<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: ${on ? '2px solid var(--safran-fonce)' : '1px solid #D9CBBE'}; background: ${on ? 'var(--safran-pale)' : '#FFFFFF'}; border-radius: 8px; cursor: pointer">${contenu}</label>`;
@@ -34,15 +33,53 @@
         <h2 id="${id}" style="margin: 0; font-size: 24px">${titre}</h2>
         <button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none">${FERMER}</button>
       </div>`;
-    let corps;
-    if (e.fenetre === 'charger') {
+    let corps, largeur = 560;
+    if (e.fenetre === 'recette' && e.edit) {
+      largeur = 600;
+      const sem = P.semaine(), jours = P.jours(sem);
+      const ou = {};
+      ['midi', 'soir'].forEach(m => sem.menu[m].forEach((x, i) => (x || []).forEach(n => { if (n && !ou[n]) ou[n] = 'placée ' + jours[i].toLowerCase() + ' ' + m; })));
+      const type = e.typeListe || e.edit.role;
+      const f = e.filtre.trim().toLowerCase();
+      const liste = P.recettesValidees(type).filter(r => !f || r.toLowerCase().includes(f));
+      const choisi = e.choixRecette || e.edit.nom || '';
+      const libRole = e.edit.role === 'Entrée' ? 'l’entrée' : 'le plat';
+      corps = `<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <h2 id="titre-fenetre" style="margin: 0; font-size: 24px">${e.edit.nom ? 'Changer ' + libRole : 'Choisir ' + libRole}</h2>
+            <span style="font-size: 14px; color: var(--gris)">${h(e.edit.service)}${e.edit.nom ? ` · actuellement <b style="color: var(--encre)">${h(e.edit.nom)}</b>` : ''}</span>
+          </div>
+          <button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none">${FERMER}</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <label for="cherche-recette" style="position: absolute; left: -9999px">Chercher une recette</label>
+          <input id="cherche-recette" type="search" class="saisie" placeholder="Chercher une recette…" value="${h(e.filtre)}" data-change="filtrer" style="flex: 1 1 220px; min-height: 42px; background: #FFFFFF">
+          <div role="group" aria-label="Type de recette" style="display: flex; background: #FFFFFF; border: 1px solid #D9CBBE; border-radius: 8px; padding: 3px">
+            ${['Entrée', 'Plat'].map(t => `<button type="button" data-action="typeListe" data-t="${t}" aria-pressed="${t === type}" style="background: ${t === type ? 'var(--safran)' : 'transparent'}; color: var(--encre); border: 0; border-radius: 6px; padding: 8px 12px; font: inherit; font-weight: 600; cursor: pointer">${t}</button>`).join('')}
+          </div>
+        </div>
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px; max-height: 330px; overflow-y: auto">
+          <legend style="position: absolute; left: -9999px">Recette à placer</legend>
+          ${liste.length ? liste.map(r => `<label style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px; border: ${r === choisi ? '2px solid var(--safran-fonce)' : '1px solid #D9CBBE'}; background: ${r === choisi ? 'var(--safran-pale)' : '#FFFFFF'}; border-radius: 8px; cursor: pointer">
+            <input type="radio" name="recette" value="${h(r)}" data-change="choixRecette"${r === choisi ? ' checked' : ''} style="${RADIO}">
+            <b style="flex: 1; font-size: 15px; font-weight: ${r === choisi ? 700 : 600}">${h(r)}</b><span style="font-size: 12px; color: var(--gris)">${r === e.edit.nom ? 'actuelle' : h(ou[r] || '')}</span>
+          </label>`).join('') : '<span class="muet">Aucune recette validée ne correspond.</span>'}
+        </fieldset>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+          ${e.edit.nom ? '<button type="button" class="btn" data-action="viderCase" style="color: #B3261E">Vider la case</button>' : '<span></span>'}
+          <span style="display: flex; gap: 8px">
+            <button type="button" class="btn" data-action="fermer">Annuler</button>
+            <button type="button" class="btn btn-accent" data-action="placerRecette"${choisi && choisi !== e.edit.nom ? '' : ' disabled'}>${choisi && choisi !== e.edit.nom ? 'Placer « ' + h(choisi) + ' »' : 'Placer'}</button>
+          </span>
+        </div>`;
+    } else if (e.fenetre === 'charger') {
       corps = `${tete('titre-fenetre', 'Charger un menu type')}
         <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
           <legend style="position: absolute; left: -9999px">Menu type à charger</legend>
-          ${MENUS_TYPES.map(([nom, detail]) => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
-            <span style="display: flex; flex-direction: column"><b style="font-size: 15px">${h(nom)}</b><span style="font-size: 13px; color: var(--gris)">${h(detail)}</span></span>`)).join('')}
+          ${MENUS_TYPES.map(nom => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
+            <b style="font-size: 15px">${h(nom)}</b>`)).join('')}
         </fieldset>
-        <div class="actions" style="justify-content: flex-end; flex-wrap: nowrap; flex: none">
+        <div class="actions" style="justify-content: flex-end">
           <button type="button" class="btn" data-action="fermer">Annuler</button>
           <button type="button" class="btn btn-accent" data-action="chargerMT">Charger « ${h(e.mtCharger)} »</button>
         </div>`;
@@ -56,7 +93,7 @@
             <input id="mt-nom" class="saisie" placeholder="ex. Hiver 3" value="${h(e.mtNom)}" data-change="mtNom" style="background: #FFFFFF; min-height: 44px"></label>` : ''}
           ${choixCase(!nouveau, `<input type="radio" name="destination" value="existant" data-change="mtMode"${!nouveau ? ' checked' : ''} style="${RADIO}"><b style="font-size: 15px">Mettre à jour un menu type existant</b>`)}
           ${!nouveau ? `<label for="mt-existant" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--gris); padding-left: 44px">Menu type à remplacer
-            <select id="mt-existant" class="saisie" data-change="mtExistant" style="background: #FFFFFF; min-height: 44px">${MENUS_TYPES.map(([n]) => `<option${n === e.mtExistant ? ' selected' : ''}>${h(n)}</option>`).join('')}</select></label>
+            <select id="mt-existant" class="saisie" data-change="mtExistant" style="background: #FFFFFF; min-height: 44px">${MENUS_TYPES.map(n => `<option${n === e.mtExistant ? ' selected' : ''}>${h(n)}</option>`).join('')}</select></label>
             <span style="padding-left: 44px; font-size: 13px; color: var(--terre-fonce); font-weight: 600">Son contenu actuel sera remplacé par le menu de la semaine ${h(P.semaine().num)}.</span>` : ''}
         </fieldset>
         <div class="actions" style="justify-content: flex-end">
@@ -65,7 +102,7 @@
         </div>`;
     }
     return `<div style="position: fixed; inset: 0; z-index: 40; background: rgba(43, 29, 23, .45); display: flex; align-items: center; justify-content: center; padding: 16px">
-      <section role="dialog" aria-modal="true" aria-labelledby="titre-fenetre" style="width: 560px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; background: #FFFFFF; border-radius: 10px; border-top: 4px solid var(--terre); box-shadow: 0 20px 60px rgba(43, 29, 23, .25); padding: 24px; display: flex; flex-direction: column; gap: 16px">${corps}</section>
+      <section role="dialog" aria-modal="true" aria-labelledby="titre-fenetre" style="width: ${largeur}px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; background: #FFFFFF; border-radius: 10px; border-top: 4px solid var(--terre); box-shadow: 0 20px 60px rgba(43, 29, 23, .25); padding: 24px; display: flex; flex-direction: column; gap: 16px">${corps}</section>
     </div>`;
   }
   const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -76,7 +113,7 @@
     const jours = P.jours(sem);
     const svc = (moment, i) => {
       const x = sem.menu[moment][i];
-      const brut = x && x[0] === 'Repas complet' ? [['Repas complet', x[1]]] : [['Entrée', x ? x[0] : ''], ['Plat', x ? x[1] : '']];
+      const brut = [['Entrée', x ? x[0] : ''], ['Plat', x ? x[1] : '']];
       const plats = brut.map((b, pos) => {
         const cle = moment + '-' + i + '-' + pos;
         const f = b[1] ? P.fiche(b[1]) : null;
@@ -96,8 +133,7 @@
   function placer(sem, cle, nom, role) {
     const [m, i, pos] = cle.split('-'); const j = Number(i);
     const x = sem.menu[m][j];
-    if (role === 'Repas complet') { sem.menu[m][j] = ['Repas complet', nom]; return; }
-    const v = x && x[0] !== 'Repas complet' ? x.slice() : ['', ''];
+    const v = x ? x.slice() : ['', ''];
     v[Number(pos)] = nom; sem.menu[m][j] = v;
   }
 
@@ -157,27 +193,13 @@
         </div>`;
       }
 
-      let panneau = '';
-      if (e.edit) {
-        const f = e.filtre.trim().toLowerCase();
-        const choix = P.recettesValidees(e.edit.role).filter(r => !f || r.toLowerCase().includes(f));
-        panneau = `
-        <aside style="flex: 1 1 280px; min-width: 0; background: var(--carte); border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; color: #7A6A62">${h(e.edit.service)}</span>
-          <h2 style="font-size: 17px">${e.edit.nom ? 'Changer : ' + h(e.edit.nom) : h(e.edit.role) + ' à choisir'}</h2>
-          <label for="cherche-recette" style="font-size: 12px; color: #7A6A62">Recettes validées · ${h(e.edit.role.toLowerCase())}</label>
-          <input id="cherche-recette" class="saisie" placeholder="Chercher une recette…" value="${h(e.filtre)}" data-change="filtrer">
-          ${choix.length ? choix.map(r => `<button type="button" data-action="choisirRecette" data-nom="${h(r)}" style="text-align: left; cursor: pointer; background: var(--carte); border: 1px solid #EDE3D8; border-radius: 6px; padding: 8px 10px; font-weight: 600">${h(r)}</button>`).join('') : '<span class="muet">Aucune recette validée ne correspond.</span>'}
-          <button type="button" data-action="annuler" style="margin-top: 4px; background: none; border: 0; color: #7A6A62; text-decoration: underline; cursor: pointer; align-self: flex-start">Annuler</button>
-        </aside>`;
-      }
 
       return `
       <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; align-content: flex-start">
         <section style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
           <div class="tete en-ligne" style="align-items: center">
             <h1 style="white-space: nowrap">Menu</h1>
-            <div class="actions" style="justify-content: flex-end">
+            <div class="actions" style="justify-content: flex-end; flex-wrap: nowrap; flex: none">
               <button type="button" class="btn" data-action="ouvrir" data-f="charger" aria-haspopup="dialog">Charger un menu type</button>
               <button type="button" class="btn" data-action="ouvrir" data-f="enregistrer" aria-haspopup="dialog">Enregistrer comme menu type</button>
               <button type="button" class="btn btn-accent" data-action="valider" title="Valide le menu et télécharge le PDF : menu de la semaine + tableau des allergènes" style="display: inline-flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Valider et imprimer</button>
@@ -185,19 +207,24 @@
           </div>
           ${e.jour === null ? grille : vueJour}
         </section>
-        ${panneau}
       </div>
       ${fenetre(e, P)}`;
     },
     actions: {
       ouvrirJour(e, d) { e.jour = Number(d.i); e.edit = null; },
       retour(e) { e.jour = null; e.edit = null; },
-      changer(e, d) { e.edit = { cle: d.cle, nom: d.nom, role: d.role || 'Plat', service: d.service }; e.filtre = ''; },
-      annuler(e) { e.edit = null; },
+      changer(e, d) { e.edit = { cle: d.cle, nom: d.nom, role: d.role || 'Plat', service: d.service }; e.filtre = ''; e.typeListe = null; e.choixRecette = null; e.fenetre = 'recette'; },
       filtrer(e, d) { e.filtre = d.valeur; },
-      choisirRecette(e, d, el, ev, P) {
-        if (e.edit) { placer(P.semaine(), e.edit.cle, d.nom, e.edit.role); P.message('« ' + d.nom + ' » placé dans le menu.'); }
-        e.edit = null;
+      typeListe(e, d) { e.typeListe = d.t; },
+      choixRecette(e, d) { e.choixRecette = d.valeur; },
+      placerRecette(e, d, el, ev, P) {
+        const nom = e.choixRecette;
+        if (e.edit && nom) { placer(P.semaine(), e.edit.cle, nom); P.message('« ' + nom + ' » placé dans le menu.'); }
+        e.edit = null; e.fenetre = null;
+      },
+      viderCase(e, d, el, ev, P) {
+        if (e.edit) { placer(P.semaine(), e.edit.cle, ''); P.message('Case vidée.'); }
+        e.edit = null; e.fenetre = null;
       },
       imprimerJour(e, d, el, ev, P) {
         const imp = P.etatEcran('impressions');
@@ -212,7 +239,6 @@
         const tirer = role => { const l = P.recettesValidees(role); const libres = l.filter(r => !pris.has(r)); const t = (libres.length ? libres : l); const r = t[Math.floor(Math.random() * t.length)]; pris.add(r); return r; };
         let n = 0;
         ['midi', 'soir'].forEach(m => sem.menu[m].forEach((x, i) => {
-          if (x && x[0] === 'Repas complet') { if (!x[1]) { x[1] = tirer('Repas complet'); n++; } return; }
           const v = x ? x.slice() : ['', ''];
           if (!v[0]) { v[0] = tirer('Entrée'); n++; }
           if (!v[1]) { v[1] = tirer('Plat'); n++; }
@@ -224,7 +250,7 @@
       valider(e, d, el, ev, P) {
         const sem = P.semaine();
         const cases = sem.menu.midi.concat(sem.menu.soir);
-        const vides = cases.filter(x => !x || !x[1] || (x[0] !== 'Repas complet' && !x[0])).length;
+        const vides = cases.filter(x => !x || !x[0] || !x[1]).length;
         const brouillons = [...new Set(cases.flat().filter(n => n && P.fiche(n) && !P.fiche(n).valide))];
         if (vides) { P.message(vides + ' service' + (vides > 1 ? 's' : '') + ' incomplet' + (vides > 1 ? 's' : '') + ' : complète le menu avant de le valider.'); return false; }
         if (brouillons.length) { P.message('Recette' + (brouillons.length > 1 ? 's' : '') + ' en brouillon : ' + brouillons.join(', ') + '. À valider ou remplacer.'); return false; }
@@ -234,7 +260,7 @@
         telechargerPDF(sem, P);
       },
       ouvrir(e, d) { e.fenetre = d.f; e.edit = null; },
-      fermer(e) { e.fenetre = null; },
+      fermer(e) { e.fenetre = null; e.edit = null; },
       mtCharger(e, d) { e.mtCharger = d.valeur; },
       mtMode(e, d) { e.mtMode = d.valeur; },
       mtExistant(e, d) { e.mtExistant = d.valeur; },

@@ -24,6 +24,12 @@ bibliothèque (webapp Apps Script, `doGet` + page HTML mobile, synchro vers `_Co
 du fichier semaine). Le dépôt n'a qu'un contrôleur `Comptage` vide et un écran
 « Inventaire » dans le prototype. Elle est à reprendre dans le lot 4.
 
+**Décisions du 09/12/2026 (maquettes)** : **plus d'inventaire** : on ne compte pas les stocks,
+on calcule les besoins (à commander = besoin de la semaine + sécurité, arrondi au conditionnement).
+L'écran « Inventaire » et l'étape 2c sont retirés du prototype ; l'appli téléphone reste accessible
+depuis Besoins, son rôle est à redéfinir. **Plus de « repas complet »** : chaque service a une entrée
+et un plat. Les documents 01 à 07 décrivent encore l'ancien fonctionnement et sont à reprendre.
+
 **Mise à jour du 08/12/2026 (branche `maj-2026-12`, voir `CHANGELOG.md`)** : les points de la
 section 2 sont désormais intégrés à la doc (00 → 08), au schéma (3 migrations) et aux ADR
 005 → 009 ; l'appli de comptage est documentée (`07-appli-comptage.md`) avec une copie de

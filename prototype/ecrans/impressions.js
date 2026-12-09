@@ -38,7 +38,7 @@
     const longs = P.joursLongs(sem), out = [];
     for (let i = 0; i < 7; i++) MOMENTS.forEach(([m, lib]) => {
       const x = sem.menu[m][i]; if (!x) return;
-      const l = x[0] === 'Repas complet' ? [['repas complet', x[1]]] : [['entrée', x[0]], ['plat', x[1]]];
+      const l = [['entrée', x[0]], ['plat', x[1]]];
       l.forEach(([role, nom]) => { if (nom) out.push({ nom, m, i, role, service: `${longs[i]} · ${lib}`, cle: `${sem.num}-${i}-${m}-${role}` }); });
     });
     return out;
@@ -134,7 +134,7 @@
   function pageMenu(sem, P) {
     const h = P.h, jours = P.joursLongs(sem);
     const cellule = x => !x ? '<span class="inconnu">à compléter</span>'
-      : (x[0] === 'Repas complet' ? `<b style="font-size:13.5pt">${h(x[1] || '')}</b>` : `<span style="font-size:12pt">${h(x[0] || '…')}</span><br><br><b style="font-size:13.5pt">${h(x[1] || '…')}</b>`);
+      : `<span style="font-size:12pt">${h(x[0] || '…')}</span><br><br><b style="font-size:13.5pt">${h(x[1] || '…')}</b>`;
     return `<article class="feuille paysage" aria-label="Menu de la semaine">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2mm;border-bottom:1mm solid #2B1D17;padding-bottom:3mm">
         <h1>Menu de la semaine</h1><span style="font-size:12pt;font-weight:600">${h(sem.num)} · du ${h(jours[0])} au ${h(jours[6])}</span>

@@ -8,7 +8,7 @@
   const RECETTES = [
     { titre: 'Lasagnes aux épinards', type: 'Plat', regime: 'Végétarien', allergenes: 'gluten, lait', vsg: ['lignes VSG ✓', 'ok'], statut: 'Brouillon', validation: 'repassée en brouillon le 08/12', mots: 'épinards ricotta lasagne béchamel tofu' },
     { titre: 'Dahl de lentilles corail', type: 'Plat', regime: 'Vegan', allergenes: 'aucun', vsg: ['déjà VSG', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 21/11', mots: 'lentilles lait de coco riz' },
-    { titre: 'Couscous de légumes', type: 'Repas complet', regime: 'Végétarien', allergenes: 'gluten, céleri', vsg: ['lignes VSG ✓', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 14/11', mots: 'semoule pois chiches carottes courgettes' },
+    { titre: 'Couscous de légumes', type: 'Plat', regime: 'Végétarien', allergenes: 'gluten, céleri', vsg: ['lignes VSG ✓', 'ok'], statut: 'Validée', validation: 'Resp. recettes · 14/11', mots: 'semoule pois chiches carottes courgettes' },
     { titre: 'Tarte aux poireaux', type: 'Plat', regime: 'Végétarien', allergenes: 'gluten, lait, œufs', vsg: ['aucune ligne VSG', 'alerte'], statut: 'Validée', validation: 'Resp. recettes · 02/10', mots: 'poireaux pâte brisée crème œufs' },
     { titre: 'Risotto aux champignons', type: 'Plat', regime: 'Végétarien', allergenes: 'lait, céleri', vsg: ['à compléter', 'attention'], statut: 'Validée', validation: 'Resp. recettes · 28/10', mots: 'riz arborio champignons parmesan' },
     { titre: 'Wellington de légumes', type: 'Plat', regime: 'Végétarien', allergenes: '3 non répondus', allergenesAlerte: true, vsg: ['à compléter', 'attention'], statut: 'Brouillon', validation: 'importée le 06/12', mots: 'pâte feuilletée champignons lentilles' },
@@ -86,7 +86,7 @@
             <button type="submit" class="btn">Chercher</button>
           </div>
         </div>
-        ${select('ty', 'Type', 'type', e.type, ['Tous', 'Entrée', 'Plat', 'Repas complet'])}
+        ${select('ty', 'Type', 'type', e.type, ['Tous', 'Entrée', 'Plat'])}
         ${select('re', 'Régime', 'regime', e.regime, ['Tous', 'Végétarien', 'Vegan'])}
         ${select('st', 'Statut', 'statut', e.statut, ['Tous', 'Validée', 'Brouillon'])}
         <label style="display:flex;align-items:center;gap:8px;min-height:40px;font-weight:600"><input type="checkbox" style="width:18px;height:18px" data-change="sansVsg"${e.sansVsg ? ' checked' : ''}> Version VSG incomplète</label>

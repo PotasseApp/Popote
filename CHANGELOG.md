@@ -1,5 +1,24 @@
 # Journal des changements
 
+## 2026-12-09 (midi) — Maquettes reportées dans le prototype
+
+- **Plus d'inventaire** : écran Inventaire et étape 2c retirés. **Besoins** : à commander = besoin de
+  la semaine + sécurité (colonnes « Compté », « Reste N-1 » et choix « à partir de » retirés) ;
+  bouton « Ouvrir l'appli téléphone ».
+- **Plus de « repas complet »** : chaque service a une entrée et un plat (menu, menus types,
+  recettes, fiches, impressions). Une ancienne case « repas complet » enregistrée dans le
+  navigateur devient « entrée à choisir » + plat.
+- **Menu** : un clic sur un plat ouvre la fenêtre « Changer la recette » (recherche, Entrée / Plat,
+  où la recette est déjà placée, Vider la case, Placer). « Charger un menu type » n'affiche plus que
+  les noms.
+- **Commandes** : liste des fournisseurs à gauche, fenêtre du fournisseur choisi à droite ;
+  « Sans fournisseur » liste les ingrédients non ventilés avec un fournisseur à choisir pour chacun,
+  « Retenir ce fournisseur » et « Ventiler ».
+- **Semaines** : boutons Archiver et Supprimer (avec confirmation) sur chaque carte ; les semaines
+  archivées sont listées en bas de page et peuvent être restaurées.
+- **Repas et chefs** : marge de sécurité à côté de « Nombre de repas » ; « Total » ; dans la fenêtre
+  ROTA, une poubelle supprime le mois choisi (avec confirmation).
+
 ## 2026-12-09 (fin de matinée) — Menu : en-tête
 
 - Titre réduit à « Menu » (la semaine est déjà dans le menu de gauche).

@@ -1,7 +1,7 @@
 /* Popote — fiches recettes de démonstration (entièrement fictives).
  *
  * Une fiche par recette :
- *   type    : 'Entrée' | 'Plat' | 'Repas complet'
+ *   type    : 'Entrée' | 'Plat'
  *   valide  : false = brouillon (allergènes ou quantités non vérifiés)
  *   ing     : [nom, quantité POUR 1 PERSONNE, unité, base, allergènes]
  *             unité : 'g' | 'ml' | 'pièce' | 'gousse'
@@ -26,7 +26,7 @@ window.POPOTE_FICHES = {
       'Ajouter lentilles, tomates et 2 fois leur volume d’eau ; cuire 20 min en remuant.', 'Ajouter le lait de coco, rectifier l’assaisonnement.',
       'Cuire le riz à part (1,5 volume d’eau, 12 min) ; parsemer de coriandre au service.'] },
 
-  'Couscous de légumes': { type: 'Repas complet', valide: true, ing: [
+  'Couscous de légumes': { type: 'Plat', valide: true, ing: [
     ['Semoule de blé', 80, 'g', 'S', 'Gluten'], ['Quinoa', 70, 'g', 'G'], ['Pois chiches cuits', 80, 'g', 'T'], ['Carottes', 80, 'g', 'T'],
     ['Courgettes', 80, 'g', 'T'], ['Navets', 50, 'g', 'T'], ['Oignons', 30, 'g', 'T'], ['Concentré de tomate', 10, 'g', 'T'],
     ['Bouillon de légumes', 250, 'ml', 'T', 'Céleri'], ['Ras el hanout', 2, 'g', 'T'], ["Huile d'olive", 8, 'ml', 'T']],
@@ -60,7 +60,7 @@ window.POPOTE_FICHES = {
     phases: ['Réhydrater les protéines de soja 10 min dans l’eau chaude, égoutter.', 'Faire revenir oignons et poivrons, ajouter épices et soja.',
       'Ajouter tomates, haricots et maïs ; mijoter 30 min.', 'Cuire le riz à part, 12 min.'] },
 
-  'Pizza maison': { type: 'Repas complet', valide: true, ing: [
+  'Pizza maison': { type: 'Plat', valide: true, ing: [
     ['Farine de blé', 110, 'g', 'S', 'Gluten'], ['Levure boulangère', 2, 'g', 'S'], ['Mélange pâte à pizza sans gluten', 120, 'g', 'G'],
     ['Sauce tomate', 60, 'g', 'T'], ['Mozzarella', 60, 'g', 'S', 'Lait'], ['Fromage végétal', 40, 'g', 'G'], ['Poivrons', 40, 'g', 'T'],
     ['Champignons de Paris', 40, 'g', 'T'], ['Olives noires', 10, 'g', 'T'], ['Origan', 0.5, 'g', 'T'], ['Salade verte', 30, 'g', 'T']],

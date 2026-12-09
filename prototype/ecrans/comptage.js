@@ -1,4 +1,4 @@
-/* Popote — appli de comptage pour téléphone (étape 2c). Écran plein, sans menu latéral. */
+/* Popote — appli de comptage pour téléphone (ouverte depuis Besoins). Écran plein, sans menu latéral. */
 (function () {
   const ZONES = ['Réserve', 'Chambre froide', 'Légumes', 'Congélateur'];
   const LISTE = [['Beurre', 'besoin 2,4 kg · dernier 3 kg', '3', 'ok'], ['Crème végétale', 'besoin 6 L · dernier 2 L', '2', 'manque'], ['Feta', 'besoin 1,8 kg · DLC courte', '2', 'ok'],
@@ -9,7 +9,7 @@
 
   Popote.ecran('comptage', {
     titre: 'Comptage',
-    nav: 'inventaire',
+    nav: 'besoins',
     sansNav: true,
     formes: [['scan', 'Scan'], ['liste', 'Liste']],
     etat: () => ({ popup: true, sem: null, zone: 'Chambre froide', qte: 12, kg: false, attente: 12, epuise: false }),
@@ -95,7 +95,7 @@
       </div>` : '';
 
       return `
-      <a href="#/inventaire" style="align-self: center; width: 100%; max-width: 390px; font-size: 13px; color: var(--gris)">← Retour à Popote</a>
+      <a href="#/besoins" style="align-self: center; width: 100%; max-width: 390px; font-size: 13px; color: var(--gris)">← Retour à Popote</a>
       <div style="position: relative; width: 100%; max-width: 390px; height: 844px; max-height: calc(100vh - 120px); min-height: 620px; background: var(--fond); color: var(--encre); font-size: 15px; line-height: 1.35; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; border: 8px solid var(--ardoise); box-shadow: 0 10px 40px rgba(0,0,0,.18)">
         <div style="background: var(--ardoise); color: #fff; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 10px">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">

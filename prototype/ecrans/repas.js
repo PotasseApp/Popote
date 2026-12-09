@@ -10,14 +10,14 @@
 
   Popote.ecran('repas', {
     titre: 'Repas et chefs',
-    etat: () => ({ chefsOuvert: false, mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
+    etat: () => ({ chefsOuvert: false, suppMois: false, mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
     rendu(e, P) {
       const h = P.h;
       const sem = P.semaine();
       const jours = P.jours(sem).map((n, i) => ({ nom: n, i }));
 
       const marge = `
-      <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 14px; background: #FBF7F1; border: 1px solid #EDE3D8; border-radius: 8px">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 6px 12px; background: #FBF7F1; border: 1px solid #EDE3D8; border-radius: 8px">
         <span style="font-weight: 600">Marge de sécurité</span>
         <div role="group" aria-label="Type de marge" style="display: flex; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 3px">
           ${MARGES.map(m => `<button type="button" data-action="marge" data-mode="${m[0]}" aria-pressed="${e.marge === m[0]}" style="background: ${e.marge === m[0] ? 'var(--safran)' : 'transparent'}; color: var(--encre); border: 0; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer">${m[1]}</button>`).join('')}
@@ -32,7 +32,7 @@
         const c = P.couverts(sem, m, j.i);
         const lib = (m === 'midi' ? 'Déjeuner' : 'Dîner') + ' du ' + j.nom;
         return `<div style="display: flex; flex-direction: ${enLigne ? 'row' : 'column'}; flex-wrap: wrap; gap: 4px 8px; align-items: ${enLigne ? 'center' : 'flex-start'}">
-          <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-total" inputmode="numeric" aria-label="${h(lib)} : total des repas" value="${h(r.total == null ? '' : r.total)}" placeholder="total" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="total" style="${saisie}; font-weight: 700">total</label>
+          <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-total" inputmode="numeric" aria-label="${h(lib)} : total des repas" value="${h(r.total == null ? '' : r.total)}" placeholder="Total" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="total" style="${saisie}; font-weight: 700">Total</label>
           <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-vsg" inputmode="numeric" aria-label="${h(lib)} : dont VSG" value="${h(r.vsg == null ? '' : r.vsg)}" placeholder="VSG" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="vsg" style="${saisie}">VSG</label>
           ${c ? '' : '<span style="font-size: 12px"><span class="inconnu">inconnu</span></span>'}
         </div>`;
@@ -81,10 +81,10 @@
       </div>
 
       <section class="carte" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px">
           <h2>Nombre de repas</h2>
+          ${marge}
         </div>
-        ${marge}
         ${colonnes}
       </section>
 
@@ -103,7 +103,13 @@
             <div style="display: flex; gap: 8px">
               <input id="rota-lien" value="${h(lien)}" placeholder="Coller le lien de la ROTA du mois" data-change="lien" style="flex: 1; min-width: 0; padding: 10px 12px; border: 1px ${lien ? 'solid #D9CBBE' : 'dashed var(--accent)'}; border-radius: 6px; background: ${lien ? '#F7F1E8' : '#fff'}">
               <button type="submit" class="btn btn-sombre">${lien ? 'Relire' : 'Lire'}</button>
+              ${lien ? `<button type="button" data-action="demanderSuppMois" aria-label="Supprimer le mois de ${h(m[1])}" title="Supprimer le mois" style="width: 44px; height: 44px; flex: none; border: 1px solid #D9CBBE; border-radius: 6px; background: #FFFFFF; color: #B3261E; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>` : ''}
             </div>
+            ${e.suppMois && lien ? `<div role="alert" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FDECEA; border-radius: 6px; padding: 8px 12px">
+              <span style="color: var(--rouge); font-weight: 600">Supprimer la ROTA de ${h(m[1])} et les chefs lus pour ce mois ?</span>
+              <button type="button" class="btn btn-danger" style="padding: 6px 10px" data-action="supprimerMois">Supprimer</button>
+              <button type="button" class="btn" style="padding: 6px 10px" data-action="annulerSuppMois">Annuler</button>
+            </div>` : ''}
           </form>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">${chefs}</div>
@@ -126,7 +132,10 @@
         sem.repas[d.m][+d.i] = r.total == null && r.vsg == null ? null : r;
       },
       champ(e, d) { e[d.nom] = d.valeur; },
-      mois(e, d) { e.mois = Number(d.i); },
+      mois(e, d) { e.mois = Number(d.i); e.suppMois = false; },
+      demanderSuppMois(e) { e.suppMois = true; },
+      annulerSuppMois(e) { e.suppMois = false; },
+      supprimerMois(e, d, el, ev, P) { e.liens[e.mois] = ''; e.suppMois = false; P.message('ROTA de ' + MOIS[e.mois][1] + ' supprimée : le mois est à recoller.'); },
       lien(e, d) { e.liens[e.mois] = d.valeur.trim(); },
       lire(e, d, el, ev, P) {
         const champ = el.querySelector('#rota-lien');
