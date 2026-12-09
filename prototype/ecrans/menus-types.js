@@ -1,9 +1,6 @@
 /* Popote — écran « Menus types » : liste, aperçu 7 jours × 2 services, changement d'une recette. */
 (function () {
-  const MENUS = [['Automne 1', 'octobre 2026 · 52 couverts'], ['Hiver 1', 'décembre 2026 · 50 couverts'], ['Hiver 2', 'janvier 2026 · 48 couverts'], ['Pic 100 couverts', 'Célébration · 104 couverts'], ['Printemps 1', 'avril 2026 · 55 couverts']];
   const JOURS = ['Ven.', 'Sam.', 'Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.'];
-  const MIDI = [['Velouté de potimarron', 'Dahl de lentilles corail'], ['Salade de betteraves', 'Couscous de légumes'], ['Houmous, crudités', 'Gratin dauphinois'], ['Salade de lentilles', 'Chili sin carne'], ['Soupe de lentilles', 'Pizza maison'], ['Taboulé', 'Falafels, tahini'], ['Œufs mimosa', 'Hachis parmentier végétal']];
-  const SOIR = [['Carottes au cumin', 'Lasagnes aux épinards'], ['Soupe de pois chiches', 'Tajine de légumes'], ['Velouté de poireaux', 'Risotto aux champignons'], ['Crème de courgettes', 'Pâtes au pesto'], ['Minestrone', 'Gratin de cardons', true], ['Soupe à l’oignon', 'Tarte aux poireaux'], ['Velouté de châtaignes', 'Wellington de légumes']];
 
   function cellules(e, moment, liste) {
     return liste.map((x, i) => {
@@ -25,7 +22,11 @@
     rendu(e, P) {
       const h = P.h;
       const forme = P.forme('menus-types');
+      const mt = P.menusTypes(), noms = P.nomsMenusTypes();
+      if (e.choix >= noms.length) e.choix = 0;
+      const MENUS = noms.map(n => [n, mt[n].detail || '']);
       const sel = MENUS[e.choix];
+      const MIDI = mt[sel[0]].midi.map(x => x || ['', '']), SOIR = mt[sel[0]].soir.map(x => x || ['', '']);
       const bouton = p => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : (p.absent ? '#FCEDEB' : '#fff')}; border: 1.5px solid ${p.on ? 'var(--accent)' : (p.absent ? '#F3B8B0' : '#EDE3D8')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #7A6A62">${h(p.role)}</span><span style="font-size: 12px; font-weight: 600; color: ${p.absent ? '#B42318' : '#2B1D17'}">${h(p.nom)}</span></button>`;
       const rangee = plats => plats.map(c => `<div style="padding: 6px; border-top: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px; min-height: 70px">${c.map(bouton).join('')}</div>`).join('');
 
@@ -84,9 +85,17 @@
       changer(e, d) { e.edit = { cle: d.cle, nom: d.nom, service: d.service }; e.filtre = ''; },
       annuler(e) { e.edit = null; },
       filtrer(e, d) { e.filtre = d.valeur; },
-      choisirRecette(e, d) { if (e.edit) e.changes[e.edit.cle] = d.nom; e.edit = null; },
+      choisirRecette(e, d, el, ev, P) {
+        if (e.edit) {
+          const [, moment, i, pos] = e.edit.cle.split('-');
+          const nom = P.nomsMenusTypes()[e.choix], t = P.menusTypes()[nom];
+          const v = (t[moment][+i] || ['', '']).slice(); v[+pos] = d.nom; t[moment][+i] = v;
+          P.sauver(); P.message('« ' + d.nom + ' » placé dans le menu type « ' + nom + ' ».');
+        }
+        e.edit = null;
+      },
       nouveau(e, d, el, ev, P) { P.message('Démo : un menu type vide serait créé ; le plus simple est d’enregistrer un menu depuis l’écran Menu.'); return false; },
-      enregistrer(e, d, el, ev, P) { P.message('Démo : modifications du menu type « ' + MENUS[e.choix][0] + ' » enregistrées.'); return false; }
+      enregistrer(e, d, el, ev, P) { P.message('Les changements du menu type « ' + P.nomsMenusTypes()[e.choix] + ' » sont enregistrés au fur et à mesure.'); return false; }
     }
   });
 })();

@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 2026-12-09 (midi) — Menus types qui fonctionnent
+
+- **Charger un menu type** remplace vraiment le menu de la semaine ; **Enregistrer comme menu type**
+  crée un nouveau menu type ou remplace un existant. Les menus types sont gardés dans le navigateur
+  (démo) et l'écran **Menus types** les affiche ; un changement de recette y est enregistré.
+- Menu : sous chaque service, « 47 — Prénom » (plus le mot « repas »).
+
 ## 2026-12-09 (fin de matinée, 3) — Cadencier, allergènes et fiche repris du fichier semaine
 
 - **Cadencier Hyper U (fruits et légumes)** repris tel quel du fichier semaine : 80 légumes et

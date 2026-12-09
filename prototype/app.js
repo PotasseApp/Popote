@@ -65,12 +65,21 @@
   }
 
   function etatInitial() {
-    return { semaine: (window.POPOTE_DONNEES || {}).semaineParDefaut || '51/26', semaines: semainesInitiales(), formes: {}, ecrans: {} };
+    return { semaine: (window.POPOTE_DONNEES || {}).semaineParDefaut || '51/26', semaines: semainesInitiales(), menusTypes: menusTypesInitiaux(), formes: {}, ecrans: {} };
+  }
+  /* Menus types de la démo : construits à partir du menu de la 51/26 (décalé d'un jour à l'autre). */
+  function menusTypesInitiaux() {
+    const D = window.POPOTE_DONNEES || {}, m = D.menu || { midi: [], soir: [] };
+    const dec = (t, n) => t.slice(n).concat(t.slice(0, n));
+    const fait = (n, detail) => ({ detail, midi: dec(copie(m.midi), n), soir: dec(copie(m.soir), n) });
+    return { 'Automne 1': fait(2, 'octobre 2026'), 'Hiver 1': fait(0, 'décembre 2026'), 'Hiver 2': fait(4, 'janvier 2026'),
+      'Pic 100 couverts': fait(1, 'Célébration · plats faciles à grande échelle'), 'Printemps 1': fait(5, 'avril 2026') };
   }
   function charger() {
     try { const t = localStorage.getItem(CLE); etat = t ? JSON.parse(t) : etatInitial(); }
     catch (e) { etat = etatInitial(); }
     if (!Array.isArray(etat.semaines) || !etat.semaines.length) etat.semaines = semainesInitiales();
+    if (!etat.menusTypes || typeof etat.menusTypes !== 'object') etat.menusTypes = menusTypesInitiaux();
     /* Plus de « repas complet » : l'ancienne case devient entrée à choisir + plat. */
     etat.semaines.forEach(s => ['midi', 'soir'].forEach(m => ((s.menu || {})[m] || []).forEach((x, i, l) => { if (x && x[0] === 'Repas complet') l[i] = ['', x[1]]; })));
   }
@@ -88,6 +97,22 @@
     semaines(tout) {
       return etat.semaines.filter(s => tout || !s.archivee).sort((a, b) => a.debut.localeCompare(b.debut))
         .map(s => Object.assign(s, { dates: datesTexte(s.debut) }));
+    },
+    /* Menus types : nom → { detail, midi[7], soir[7] } (chaque case : [entrée, plat] ou null). */
+    menusTypes() { return etat.menusTypes; },
+    nomsMenusTypes() { return Object.keys(etat.menusTypes).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })); },
+    /* Remplace tout le menu de la semaine par le menu type (rien n'arrive « validé »). */
+    chargerMenuType(nom) {
+      const t = etat.menusTypes[nom], s = P.semaine(); if (!t) return false;
+      s.menu = { midi: copie(t.midi), soir: copie(t.soir) };
+      if (s.etat === 'vide' || s.etat === 'prepa') s.etat = 'menu';
+      sauver(); return true;
+    },
+    /* Enregistre le menu de la semaine comme menu type (nouveau ou remplace un existant). */
+    enregistrerMenuType(nom) {
+      const s = P.semaine(), ancien = etat.menusTypes[nom];
+      etat.menusTypes[nom] = { detail: 'enregistré depuis la semaine ' + s.num, midi: copie(s.menu.midi), soir: copie(s.menu.soir) };
+      sauver(); return !!ancien;
     },
     semainesArchivees() { return P.semaines(true).filter(s => s.archivee); },
     /* Archive (ou désarchive) une semaine : elle disparaît des cartes et du sélecteur, sans être effacée. */

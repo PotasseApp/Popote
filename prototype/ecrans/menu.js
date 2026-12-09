@@ -20,7 +20,6 @@
 
   /* Menus types de démonstration : nom et petit bilan. */
   const OEIL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const MENUS_TYPES = ['Automne 1', 'Hiver 1', 'Hiver 2', 'Pic 100 couverts', 'Printemps 1'];
   /* Icônes réduites pour l'en-tête des jours. */
   const OEIL_P = OEIL.replace(/width="14" height="14"/, 'width="13" height="13"');
   const IMPRIMANTE_P = IMPRIMANTE.replace(/width="14" height="14"/, 'width="13" height="13"');
@@ -79,7 +78,7 @@
       corps = `${tete('titre-fenetre', 'Charger un menu type')}
         <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
           <legend style="position: absolute; left: -9999px">Menu type à charger</legend>
-          ${MENUS_TYPES.map(nom => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
+          ${P.nomsMenusTypes().map(nom => choixCase(nom === e.mtCharger, `<input type="radio" name="menu-type" value="${h(nom)}" data-change="mtCharger"${nom === e.mtCharger ? ' checked' : ''} style="${RADIO}">
             <b style="font-size: 15px">${h(nom)}</b>`)).join('')}
         </fieldset>
         <div class="actions" style="justify-content: flex-end">
@@ -96,7 +95,7 @@
             <input id="mt-nom" class="saisie" placeholder="ex. Hiver 3" value="${h(e.mtNom)}" data-change="mtNom" style="background: #FFFFFF; min-height: 44px"></label>` : ''}
           ${choixCase(!nouveau, `<input type="radio" name="destination" value="existant" data-change="mtMode"${!nouveau ? ' checked' : ''} style="${RADIO}"><b style="font-size: 15px">Mettre à jour un menu type existant</b>`)}
           ${!nouveau ? `<label for="mt-existant" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--gris); padding-left: 44px">Menu type à remplacer
-            <select id="mt-existant" class="saisie" data-change="mtExistant" style="background: #FFFFFF; min-height: 44px">${MENUS_TYPES.map(n => `<option${n === e.mtExistant ? ' selected' : ''}>${h(n)}</option>`).join('')}</select></label>
+            <select id="mt-existant" class="saisie" data-change="mtExistant" style="background: #FFFFFF; min-height: 44px">${P.nomsMenusTypes().map(n => `<option${n === e.mtExistant ? ' selected' : ''}>${h(n)}</option>`).join('')}</select></label>
             <span style="padding-left: 44px; font-size: 13px; color: var(--terre-fonce); font-weight: 600">Son contenu actuel sera remplacé par le menu de la semaine ${h(P.semaine().num)}.</span>` : ''}
         </fieldset>
         <div class="actions" style="justify-content: flex-end">
@@ -126,7 +125,7 @@
       const chef = sem.chefs[moment][i];
       const c = P.couverts(sem, moment, i);
       return { moment: moment === 'midi' ? 'Déjeuner' : 'Dîner', plats, chef: chef || 'manquant', chefC: chef ? '#4A3A32' : '#B42318',
-        repas: c ? c.total + ' repas' : '<span class="inconnu">repas inconnus</span>' };
+        repas: c ? String(c.total) : '<span class="inconnu">?</span>' };
     };
     const l = m => [0, 1, 2, 3, 4, 5, 6].map(i => svc(m, i));
     return { midi: l('midi'), soir: l('soir'), jours, sem };
@@ -141,7 +140,7 @@
   }
 
   const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; gap: 0; line-height: 1.25"><span style="font-size: 10.5px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
-  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 14px; line-height: 1.3"><span style="color: #2B1D17; font-weight: 700">${s.repas}</span><span style="font-weight: 700; color: ${s.chef === 'manquant' ? '#B42318' : '#2B1D17'}">${h(s.chef)}</span></div>`;
+  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 14px; line-height: 1.3"><span style="color: #2B1D17; font-weight: 700">${s.repas}</span><span style="font-weight: 700">—</span><span style="font-weight: 700; color: ${s.chef === 'manquant' ? '#B42318' : '#2B1D17'}">${h(s.chef)}</span></div>`;
 
   Popote.ecran('menu', {
     titre: 'Menu',
@@ -184,7 +183,7 @@
           <div class="grille-2" style="gap: 12px">
             ${[midi[i], soir[i]].map(s => `
             <div style="background: var(--carte); border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 10px">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: var(--titre); font-weight: 700; font-size: 18px">${h(s.moment)}</span><span style="font-size: 13px; color: #7A6A62">${s.repas} · <span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></span></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: var(--titre); font-weight: 700; font-size: 18px">${h(s.moment)}</span><span style="font-size: 13px; color: #7A6A62">${s.repas} repas · <span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></span></div>
               ${s.plats.map(p => `
               <div style="border: 1.5px solid ${p.on ? 'var(--accent)' : '#EDE3D8'}; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center">
                 <div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></div>
@@ -268,12 +267,19 @@
       mtMode(e, d) { e.mtMode = d.valeur; },
       mtExistant(e, d) { e.mtExistant = d.valeur; },
       mtNom(e, d) { e.mtNom = d.valeur; return false; },
-      chargerMT(e, d, el, ev, P) { e.fenetre = null; P.message('Démo : « ' + e.mtCharger + ' » remplace tout le menu de la semaine (rien n’arrive validé).'); },
+      chargerMT(e, d, el, ev, P) {
+        e.fenetre = null;
+        if (P.chargerMenuType(e.mtCharger)) P.message('Menu type « ' + e.mtCharger + ' » chargé : il remplace tout le menu de la semaine ' + P.semaine().num + '.');
+        else P.message('Menu type introuvable.');
+      },
       enregistrerMT(e, d, el, ev, P) {
         const champ = document.getElementById('mt-nom'); if (champ) e.mtNom = champ.value;
-        const nom = e.mtMode === 'existant' ? e.mtExistant : (e.mtNom.trim() || 'sans nom');
-        e.fenetre = null;
-        P.message('Démo : menu enregistré comme menu type « ' + nom + ' ».');
+        const nom = e.mtMode === 'existant' ? e.mtExistant : e.mtNom.trim();
+        if (!nom) { P.message('Donne un nom au menu type.'); return false; }
+        if (e.mtMode !== 'existant' && P.menusTypes()[nom]) { P.message('« ' + nom + ' » existe déjà : choisis « Mettre à jour un menu type existant ».'); return false; }
+        const remplace = P.enregistrerMenuType(nom);
+        e.fenetre = null; e.mtNom = ''; e.mtCharger = nom; e.mtExistant = nom;
+        P.message('Menu de la semaine ' + P.semaine().num + (remplace ? ' enregistré à la place de « ' : ' enregistré comme menu type « ') + nom + ' ».');
       }
     }
   });
