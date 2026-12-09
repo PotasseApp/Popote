@@ -1,5 +1,17 @@
 # Journal des changements
 
+## 2026-12-09 (après-midi, 6) — Import KBS réel
+
+- **Importer depuis KBS** lit pour de vrai un ou plusieurs PDF « Nombre de repas entre deux dates »,
+  dans le navigateur (pdf.js, `prototype/kbs.js`). Lecture par la **position** des nombres sur la
+  page (colonne de chaque jour, 12 nombres de haut en bas), donc indépendante de l'ordre du texte ;
+  ordre des services vérifié par les trois totaux du pied de page : sinon **import refusé**, rien
+  n'est écrit. VSG = végétarien sans gluten + végétalien sans gluten (comme le script Apps Script).
+- Les repas lus remplissent toutes les semaines concernées (déjeuner et dîner, total et VSG) ;
+  « PDF KBS importé … » affiche l'heure réelle de l'import.
+- Essayé sur les exports du 11/12 au 25/12 et du 25/12 au 08/01 : totaux 522/552/565 et 434/439/486
+  retrouvés ; texte du PDF mélangé au hasard : même résultat.
+
 ## 2026-12-09 (après-midi, 5) — Menu : cases épurées, voir ou changer un plat
 
 - Cases du menu : plus les mots « Entrée » et « Plat », nom du plat centré dans la case (« brouillon »

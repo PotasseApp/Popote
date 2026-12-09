@@ -115,9 +115,9 @@
       <div class="tete en-ligne" style="align-items: center">
         <h1 style="white-space: nowrap">Repas et chefs</h1>
         <div class="actions" style="justify-content: flex-end; flex-wrap: nowrap; flex: none">
-          <span style="font-size: 13px; color: #2E7D4F; font-weight: 600; max-width: 130px; text-align: right; line-height: 1.3">PDF KBS importé jeu. 17/12 à 14:02</span>
+          ${e.kbs ? `<span style="font-size: 13px; color: #2E7D4F; font-weight: 600; max-width: 150px; text-align: right; line-height: 1.3" title="${h(e.kbs.detail || '')}">PDF KBS importé ${h(e.kbs.quand)}</span>` : '<span style="font-size: 13px; color: var(--orange); font-weight: 600; max-width: 130px; text-align: right; line-height: 1.3">Aucun PDF KBS importé</span>'}
           <button type="button" class="btn" data-action="ouvrirChefs" aria-haspopup="dialog" style="padding: 10px 14px">Chefs de cuisine (ROTA)</button>
-          <button type="button" class="btn btn-accent" data-action="importer" style="padding: 10px 14px">Importer depuis KBS</button>
+          <label class="btn btn-accent" style="padding: 10px 14px; cursor: pointer">Importer depuis KBS<input type="file" accept="application/pdf,.pdf" multiple data-change="importerKBS" style="position: absolute; left: -9999px"></label>
         </div>
       </div>
 
@@ -220,7 +220,29 @@
         f.text().then(t => enregistrer(e, P, Popote.rota.depuisTexte(t, f.name), '')).catch(err => { e.rotaErreur = P.h(err.message); P.rendre(); });
         return false;
       },
-      importer(e, d, el, ev, P) { P.message('Démo : import du PDF KBS — le chiffre importé reste affiché tel quel.'); return false; }
+      /* PDF KBS « Nombre de repas entre deux dates » : lu dans le navigateur, vérifié par les totaux du pied de page. */
+      importerKBS(e, d, el, ev, P) {
+        const fichiers = [...(el.files || [])]; if (!fichiers.length) return false;
+        P.message('Lecture du PDF KBS…');
+        (async () => {
+          let services = 0; const lus = [], refus = [];
+          for (const f of fichiers) {
+            try {
+              const res = await Popote.kbs.lireFichier(f);
+              services += Popote.kbs.appliquer(P, res);
+              lus.push(res.debut.split('-').reverse().slice(0, 2).join('/') + ' → ' + res.fin.split('-').reverse().slice(0, 2).join('/'));
+            } catch (err) { refus.push(f.name + ' : ' + err.message); }
+          }
+          if (lus.length) {
+            const n = new Date();
+            e.kbs = { quand: n.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' à ' + n.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), detail: lus.join(' · ') };
+          }
+          P.sauver(); P.rendre();
+          if (refus.length) P.message('PDF refusé — ' + refus.join(' | '));
+          else P.message('PDF KBS lu (' + lus.join(', ') + ') : ' + services + ' services remplis dans les semaines' + (services ? '.' : ' (aucune semaine de Popote sur ces dates).'));
+        })();
+        return false;
+      }
     }
   });
 })();
