@@ -207,6 +207,9 @@
       ${liste.length ? `<div class="pages">${liste.map(p => `<div class="defile" style="max-width:100%">${p.html}</div>`).join('')}</div>` : '<div class="carte muet">Rien à imprimer : choisis au moins un document.</div>'}`;
   }
 
+  /* Pour les autres écrans (ex. « Valider et imprimer » du Menu) : les mêmes pages A4. */
+  Popote.imprimables = { STYLE, pageMenu, pagesAllergenes, pageFiche, fichesSemaine };
+
   Popote.ecran('impressions', {
     titre: 'Impressions',
     etat: () => ({ cases: { menu: true, allergenes: true, fiches: true, hygiene: true }, mode: 'toutes', jour: 0, choisies: {}, page: 0 }),

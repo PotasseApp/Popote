@@ -1,5 +1,18 @@
 # Journal des changements
 
+## 2026-12-09 (matin) — Menu et Repas repris des maquettes, PDF du menu
+
+- **Menu** : boutons à côté du titre (« Compléter au hasard » retiré) ; en-tête de jour sur une ligne
+  (œil = voir la journée, imprimante) ; thèmes de journée retirés de la grille ; bandes MIDI / SOIR
+  terre cuite ; nombre de repas et chef (sans « Chef : ») en 14 px gras ; grille fluide, sans défilement.
+- **« Valider et imprimer »** : vérifie le menu (aucune case vide, aucune recette en brouillon), le valide
+  puis **télécharge « Menu 51-26.pdf »** (menu de la semaine + tableau des allergènes, A4). Fabriqué dans le
+  navigateur avec html2canvas et jsPDF (`prototype/lib/`, MIT), chargés au premier clic ; en cas d'échec,
+  ouvre l'aperçu d'impression.
+- **Repas et chefs** : chefs (ROTA) dans une fenêtre ouverte par un bouton à côté de « Importer depuis KBS » ;
+  légende, phrase d'aide de la marge, option « Par tranche » et ligne « x végé · y VSG » retirées ;
+  marge « + … en % » ; grille fluide.
+
 ## 2026-12-09 (nuit, suite) — Menu latéral et page Semaines repris des maquettes
 
 - Maquettes des pages sur une toile Claude Design (« Popote — maquettes des pages »), reprises du prototype.

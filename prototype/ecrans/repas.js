@@ -5,12 +5,12 @@
     ['Janvier', 'janvier', '', 'à coller'],
     ['Février', 'février', '', 'à coller']
   ];
-  const MARGES = [['aucune', 'Aucune'], ['pct', 'Pourcentage'], ['tranche', 'Par tranche']];
+  const MARGES = [['aucune', 'Aucune'], ['pct', 'Pourcentage']];
   const champ = 'font-size: 14px; padding: 7px 8px; border: 1px solid #D9CBBE; border-radius: 6px; text-align: right; background: #fff';
 
   Popote.ecran('repas', {
     titre: 'Repas et chefs',
-    etat: () => ({ mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
+    etat: () => ({ chefsOuvert: false, mois: 0, marge: 'pct', pct: '', parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
     rendu(e, P) {
       const h = P.h;
       const sem = P.semaine();
@@ -22,13 +22,11 @@
         <div role="group" aria-label="Type de marge" style="display: flex; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 3px">
           ${MARGES.map(m => `<button type="button" data-action="marge" data-mode="${m[0]}" aria-pressed="${e.marge === m[0]}" style="background: ${e.marge === m[0] ? 'var(--safran)' : 'transparent'}; color: var(--encre); border: 0; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer">${m[1]}</button>`).join('')}
         </div>
-        ${e.marge === 'pct' ? `<label style="display: flex; gap: 6px; align-items: center">+ <input inputmode="decimal" placeholder="ex. 5" aria-label="Marge en pourcentage" value="${h(e.pct)}" data-change="champ" data-nom="pct" style="width: 64px; ${champ}"> % des repas de chaque service</label>` : ''}
-        ${e.marge === 'tranche' ? `<span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">+ <input inputmode="numeric" placeholder="ex. 2" aria-label="Repas ajoutés par tranche" value="${h(e.parTranche)}" data-change="champ" data-nom="parTranche" style="width: 56px; ${champ}"> repas par tranche de <input inputmode="numeric" placeholder="ex. 20" aria-label="Taille de la tranche, en couverts" value="${h(e.tranche)}" data-change="champ" data-nom="tranche" style="width: 56px; ${champ}"> couverts entamée</span>` : ''}
-        <span style="flex-basis: 100%; font-size: 12px; color: #7A6A62">Ajoutée aux repas importés pour calculer les besoins et les quantités des fiches ; le chiffre KBS reste affiché tel quel.</span>
+        ${e.marge === 'pct' ? `<label style="display: flex; gap: 6px; align-items: center">+ <input inputmode="decimal" placeholder="ex. 5" aria-label="Marge en pourcentage" value="${h(e.pct)}" data-change="champ" data-nom="pct" style="width: 64px; ${champ}"> en %</label>` : ''}
       </div>`;
 
       /* Saisie des couverts par service (en attendant la lecture directe dans KBS2). Vide = « inconnu », jamais 0. */
-      const saisie = 'width: 64px; font-size: 15px; padding: 5px 6px; border: 1px solid #D9CBBE; border-radius: 6px; text-align: right; background: #fff';
+      const saisie = 'width: 52px; font-size: 15px; padding: 5px 6px; border: 1px solid #D9CBBE; border-radius: 6px; text-align: right; background: #fff';
       const cellule = (m, j, enLigne) => {
         const r = sem.repas[m][j.i] || {};
         const c = P.couverts(sem, m, j.i);
@@ -36,13 +34,13 @@
         return `<div style="display: flex; flex-direction: ${enLigne ? 'row' : 'column'}; flex-wrap: wrap; gap: 4px 8px; align-items: ${enLigne ? 'center' : 'flex-start'}">
           <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-total" inputmode="numeric" aria-label="${h(lib)} : total des repas" value="${h(r.total == null ? '' : r.total)}" placeholder="total" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="total" style="${saisie}; font-weight: 700">total</label>
           <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #7A6A62"><input id="c-${m}-${j.i}-vsg" inputmode="numeric" aria-label="${h(lib)} : dont VSG" value="${h(r.vsg == null ? '' : r.vsg)}" placeholder="VSG" data-change="couverts" data-m="${m}" data-i="${j.i}" data-k="vsg" style="${saisie}">VSG</label>
-          <span style="font-size: 12px; color: #7A6A62">${c ? (c.std == null ? '<span class="inconnu">VSG inconnu</span>' : c.std + ' végé · ' + c.vsg + ' VSG') : '<span class="inconnu">inconnu</span>'}</span>
+          ${c ? '' : '<span style="font-size: 12px"><span class="inconnu">inconnu</span></span>'}
         </div>`;
       };
 
       const colonnes = `
-      <div class="defile">
-        <div style="display: grid; grid-template-columns: 110px repeat(7, minmax(110px, 1fr)); min-width: 960px; border-top: 1px solid #EDE3D8">
+      <div>
+        <div style="display: grid; grid-template-columns: 84px repeat(7, minmax(0, 1fr)); border-top: 1px solid #EDE3D8">
           <span style="padding: 10px 8px; border-bottom: 1px solid #EDE3D8"></span>
           ${jours.map(j => `<span style="padding: 10px 8px; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; font-weight: 700">${h(j.nom)}</span>`).join('')}
           <span style="padding: 10px 8px; border-bottom: 1px solid #EDE3D8; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62">Déjeuner</span>
@@ -79,6 +77,7 @@
         </div>
         <div class="actions">
           <span style="font-size: 13px; color: #2E7D4F; font-weight: 600">PDF KBS importé jeu. 17/12 à 14:02</span>
+          <button type="button" class="btn" data-action="ouvrirChefs" aria-haspopup="dialog" style="padding: 11px 16px">Chefs de cuisine (ROTA)</button>
           <button type="button" class="btn btn-accent" data-action="importer" style="padding: 11px 16px">Importer depuis KBS</button>
         </div>
       </div>
@@ -86,14 +85,17 @@
       <section class="carte" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px">
           <h2>Nombre de repas</h2>
-          <span style="font-size: 12px; color: #7A6A62">VSG = végétalien sans gluten · végétariens = total − VSG · saisie manuelle en attendant la lecture KBS2 · case vide = « inconnu »</span>
         </div>
         ${marge}
         ${colonnes}
       </section>
 
-      <section class="carte" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
-        <h2>Chefs de cuisine (ROTA)</h2>
+      ${e.chefsOuvert ? `<div style="position: fixed; inset: 0; z-index: 40; background: rgba(43, 29, 23, .45); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <section role="dialog" aria-modal="true" aria-labelledby="titre-chefs" style="width: 960px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; background: #FFFFFF; border-radius: 10px; border-top: 4px solid var(--terre); box-shadow: 0 20px 60px rgba(43, 29, 23, .25); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <h2 id="titre-chefs" style="margin: 0; font-size: 24px">Chefs de cuisine (ROTA)</h2>
+          <button type="button" class="btn" data-action="fermerChefs" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div role="tablist" aria-label="Mois de la ROTA" style="display: flex; flex-wrap: wrap; gap: 6px">
             ${MOIS.map((x, i) => { const on = i === e.mois; const lu = !!e.liens[i]; return `<button type="button" role="tab" aria-selected="${on}" data-action="mois" data-i="${i}" style="background: ${on ? 'var(--safran)' : 'var(--carte)'}; color: var(--encre); border: 1px solid ${on ? '#2B1D17' : '#D9CBBE'}; border-radius: 999px; padding: 9px 14px; font-weight: 600; cursor: pointer; display: flex; gap: 8px; align-items: baseline">${x[0]}<span style="font-size: 12px; font-weight: 700; color: ${on ? '#D9CBBE' : (lu ? '#2E7D4F' : '#A15C00')}">${lu ? (x[3] === 'à coller' ? 'collée' : x[3]) : 'à coller'}</span></button>`; }).join('')}
@@ -107,10 +109,14 @@
           </form>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">${chefs}</div>
-      </section>`;
+        <div class="actions" style="justify-content: flex-end"><button type="button" class="btn btn-accent" data-action="fermerChefs">Fermer</button></div>
+      </section>
+      </div>` : ''}`;
     },
     actions: {
       marge(e, d) { e.marge = d.mode; },
+      ouvrirChefs(e) { e.chefsOuvert = true; },
+      fermerChefs(e) { e.chefsOuvert = false; },
       couverts(e, d, el, ev, P) {
         const sem = P.semaine();
         const v = String(d.valeur).trim();

@@ -1,7 +1,48 @@
 /* Popote — écran « Menu » : grille de la semaine, vue d'une journée, changement d'une recette, menus types. */
 (function () {
   const IMPRIMANTE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>';
+  /* « Valider et imprimer » : menu + tableau des allergènes, téléchargés en un PDF A4.
+     Les pages sont celles d'Impressions ; html2canvas et jsPDF (prototype/lib) ne sont chargés qu'au premier clic. */
+  const chargerScript = src => new Promise((ok, ko) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('chargement ' + src)); document.head.appendChild(s);
+  });
+  async function telechargerPDF(sem, P) {
+    let zone;
+    try {
+      await chargerScript('prototype/lib/html2canvas.min.js');
+      await chargerScript('prototype/lib/jspdf.umd.min.js');
+      const I = Popote.imprimables;
+      zone = document.createElement('div');
+      zone.setAttribute('aria-hidden', 'true');
+      zone.style.cssText = 'position: fixed; left: -10000px; top: 0; width: 794px; background: #fff';
+      zone.innerHTML = I.STYLE + [I.pageMenu(sem, P)].concat(I.pagesAllergenes(sem, P)).map(h => `<div>${h}</div>`).join('');
+      document.body.appendChild(zone);
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const feuilles = [...zone.querySelectorAll('.feuille')];
+      for (let k = 0; k < feuilles.length; k++) {
+        feuilles[k].style.boxShadow = 'none';
+        const toile = await window.html2canvas(feuilles[k], { scale: 2, backgroundColor: '#ffffff', logging: false });
+        if (k) pdf.addPage();
+        pdf.addImage(toile.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+      }
+      pdf.save('Menu ' + sem.num.replace('/', '-') + '.pdf');
+      P.message('Menu de la semaine ' + sem.num + ' validé et téléchargé en PDF (' + feuilles.length + ' pages).');
+    } catch (err) {
+      console.error(err);
+      P.message('Le PDF n’a pas pu être fabriqué ici : ouvre l’aperçu et choisis « Enregistrer au format PDF ».');
+      const imp = P.etatEcran('impressions');
+      Object.assign(imp, { mode: 'toutes', page: 0 });
+      Object.assign(imp.cases, { menu: true, allergenes: true, fiches: false });
+      P.sauver(); P.aller('impressions/apercu');
+    } finally {
+      if (zone) zone.remove();
+    }
+  }
+
   /* Menus types de démonstration : nom et petit bilan. */
+  const OEIL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const MENUS_TYPES = [['Automne 1', '14 services · 2 recettes en brouillon'], ['Hiver 1', '14 services · toutes validées'],
     ['Hiver 2', '14 services · toutes validées'], ['Pic 100 couverts', '14 services · plats faciles à grande échelle'], ['Printemps 1', '12 services · 2 cases vides']];
   const FERMER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -84,7 +125,7 @@
   }
 
   const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; gap: 0; line-height: 1.25"><span style="font-size: 10.5px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
-  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 11.5px; line-height: 1.3"><span style="color: #7A6A62">${s.repas}</span><span style="font-weight: 600; color: ${s.chefC}">${s.chef === 'manquant' ? 'chef manquant' : 'Chef : ' + h(s.chef)}</span></div>`;
+  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 14px; line-height: 1.3"><span style="color: #2B1D17; font-weight: 700">${s.repas}</span><span style="font-weight: 700; color: ${s.chef === 'manquant' ? '#B42318' : '#2B1D17'}">${h(s.chef)}</span></div>`;
 
   Popote.ecran('menu', {
     titre: 'Menu',
@@ -101,13 +142,15 @@
           <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 6px 6px; display: flex; flex-direction: column; gap: 2px">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px">
               <span style="font-weight: 700; white-space: nowrap">${h(j)}</span>
-              <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE}</button>
+              <span style="display: flex; gap: 4px">
+                <button type="button" data-action="ouvrirJour" data-i="${i}" aria-label="Voir la journée du ${h(j)}" title="Voir la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${OEIL}</button>
+                <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE}</button>
+              </span>
             </div>
-            <span style="display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 12px"><button type="button" data-action="ouvrirJour" data-i="${i}" style="cursor: pointer; background: none; border: 0; padding: 0; font-weight: 600; text-decoration: underline; color: inherit">Voir la journée</button>${sem.themes[i] ? `<span style="color: #A15C00">${h(sem.themes[i])}</span>` : ''}</span>
           </div>`).join('')}
-          <span style="padding: 12px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-bottom: 1px solid #EDE3D8">Midi</span>
+          <span style="display: flex; align-items: center; justify-content: center; background: var(--terre); color: #FFFFFF; border-bottom: 2px solid #FFFFFF"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titre); font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Midi</span></span>
           ${midi.map(s => `<div style="padding: 6px 5px; min-height: 0; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
-          <span style="padding: 12px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62">Soir</span>
+          <span style="display: flex; align-items: center; justify-content: center; background: var(--terre); color: #FFFFFF;"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titre); font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Soir</span></span>
           ${soir.map(s => `<div style="padding: 6px 5px; min-height: 0; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
         </div>
       </div>`;
@@ -119,7 +162,7 @@
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
             <button type="button" class="btn" data-action="retour" style="padding: 8px 12px">← Toute la semaine</button>
-            <h2 style="font-size: 22px">${h(jours[i])} <span style="font-size: 14px; font-weight: 500; color: #A15C00">${h(sem.themes[i])}</span></h2>
+            <h2 style="font-size: 22px">${h(jours[i])}</h2>
             <button type="button" class="btn" data-action="imprimerJour" data-i="${i}" style="margin-left: auto; padding: 8px 12px">${IMPRIMANTE}Imprimer la journée</button>
           </div>
           <div class="grille-2" style="gap: 12px">
@@ -160,7 +203,7 @@
             <div class="actions" style="justify-content: flex-end">
               <button type="button" class="btn" data-action="ouvrir" data-f="charger" aria-haspopup="dialog">Charger un menu type</button>
               <button type="button" class="btn" data-action="ouvrir" data-f="enregistrer" aria-haspopup="dialog">Enregistrer comme menu type</button>
-              <button type="button" class="btn btn-accent" data-action="valider">Valider le menu</button>
+              <button type="button" class="btn btn-accent" data-action="valider" title="Valide le menu et télécharge le PDF : menu de la semaine + tableau des allergènes" style="display: inline-flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Valider et imprimer</button>
             </div>
           </div>
           ${e.jour === null ? grille : vueJour}
@@ -210,7 +253,8 @@
         if (brouillons.length) { P.message('Recette' + (brouillons.length > 1 ? 's' : '') + ' en brouillon : ' + brouillons.join(', ') + '. À valider ou remplacer.'); return false; }
         if (sem.etat === 'vide' || sem.etat === 'menu') sem.etat = 'prepa';
         sem.fait = Math.max(sem.fait, 2);
-        P.message('Menu de la semaine ' + sem.num + ' validé : les fiches sont prêtes dans Impressions.');
+        P.message('Menu de la semaine ' + sem.num + ' validé : préparation du PDF…');
+        telechargerPDF(sem, P);
       },
       ouvrir(e, d) { e.fenetre = d.f; e.edit = null; },
       fermer(e) { e.fenetre = null; },
