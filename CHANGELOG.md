@@ -4,7 +4,8 @@
 
 - Fenêtre « Chefs de cuisine (ROTA) » : calendrier du mois choisi dans un cadre qui défile (midi et
   soir pour chaque jour, « manquant » en rouge, semaine choisie en jaune).
-- Bouton **« + Mois suivant »** à côté des onglets de mois.
+- Bouton **« + Mois suivant »** à côté des onglets de mois ; petite croix en haut à droite de chaque
+  onglet pour supprimer un mois qui ne sert plus (avec confirmation ; remplace la poubelle).
 
 ## 2026-12-09 (après-midi, 2) — La ROTA se lit vraiment dans le prototype
 

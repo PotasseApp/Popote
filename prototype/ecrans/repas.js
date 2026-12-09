@@ -6,6 +6,7 @@
   function moisDisponibles(e, P) {
     const set = new Set(Object.keys(e.rota || {}));
     P.semaines().forEach(s => [0, 6].forEach(k => { const d = new Date(s.debut + 'T12:00:00'); d.setDate(d.getDate() + k); set.add(Popote.rota.iso(d).slice(0, 7)); }));
+    (e.masques || []).forEach(k => { if (!(e.rota || {})[k] || !(e.rota[k].lu || e.rota[k].lien)) set.delete(k); });
     return [...set].sort();
   }
   const MARGES = [['aucune', 'Aucune'], ['pct', 'Pourcentage']];
@@ -14,6 +15,7 @@
   /* Chefs lus : rangés dans les semaines, mois de la ROTA retenu (même s'il ne correspond pas à l'onglet choisi). */
   function enregistrer(e, P, res, lien) {
     const k = Popote.rota.iso(res.mois).slice(0, 7);
+    e.masques = (e.masques || []).filter(x => x !== k);
     const n = Popote.rota.appliquer(P, res);
     const maintenant = new Date();
     e.rota[k] = Object.assign(e.rota[k] || {}, { chefs: res.chefs, lien: lien || (e.rota[k] || {}).lien || '', lu: maintenant.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' ' + maintenant.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
@@ -25,7 +27,7 @@
 
   Popote.ecran('repas', {
     titre: 'Repas et chefs',
-    etat: () => ({ chefsOuvert: false, suppMois: false, moisCle: '', rota: {}, rotaErreur: '', parTranche: '', tranche: '' }),
+    etat: () => ({ chefsOuvert: false, suppMois: false, moisCle: '', rota: {}, masques: [], rotaErreur: '', parTranche: '', tranche: '' }),
     rendu(e, P) {
       const h = P.h;
       const sem = P.semaine();
@@ -77,6 +79,7 @@
       </div>`;
 
       const mois = moisDisponibles(e, P);
+      if (!mois.length) mois.push(Popote.rota.iso(new Date(sem.debut + 'T12:00:00')).slice(0, 7));
       if (!mois.includes(e.moisCle)) { const s0 = Popote.rota.iso(new Date(sem.debut + 'T12:00:00')).slice(0, 7); e.moisCle = mois.includes(s0) ? s0 : mois[0]; }
       const m = [null, libMois(e.moisCle)];
       const fiche = (e.rota || {})[e.moisCle] || {};
@@ -133,7 +136,7 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div role="tablist" aria-label="Mois de la ROTA" style="display: flex; flex-wrap: wrap; gap: 6px">
-            ${mois.map(k => { const on = k === e.moisCle, lu = (e.rota[k] || {}).lu; return `<button type="button" role="tab" aria-selected="${on}" data-action="mois" data-cle="${k}" style="background: ${on ? 'var(--safran)' : 'var(--carte)'}; color: var(--encre); border: 1px solid ${on ? 'var(--safran-fonce)' : '#D9CBBE'}; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start"><b style="text-transform: capitalize">${h(libMois(k))}</b><span style="font-size: 12px; color: ${lu ? 'var(--vert)' : 'var(--orange)'}">${lu ? 'lue ' + h(lu) : 'à lire'}</span></button>`; }).join('')}
+            ${mois.map(k => { const on = k === e.moisCle, lu = (e.rota[k] || {}).lu; return `<span style="position: relative; display: inline-flex"><button type="button" role="tab" aria-selected="${on}" data-action="mois" data-cle="${k}" style="background: ${on ? 'var(--safran)' : 'var(--carte)'}; color: var(--encre); border: 1px solid ${on ? 'var(--safran-fonce)' : '#D9CBBE'}; border-radius: 8px; padding: 8px 14px 8px 12px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start"><b style="text-transform: capitalize">${h(libMois(k))}</b><span style="font-size: 12px; color: ${lu ? 'var(--vert)' : 'var(--orange)'}">${lu ? 'lue ' + h(lu) : 'à lire'}</span></button><button type="button" data-action="demanderSuppMois" data-cle="${k}" aria-label="Supprimer le mois de ${h(libMois(k))}" title="Supprimer le mois" style="position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; padding: 0; border: 1px solid #D9CBBE; border-radius: 999px; background: #fff; color: #B3261E; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`; }).join('')}
             <button type="button" data-action="moisSuivant" title="Ajouter le mois suivant" style="background: #fff; color: var(--encre); border: 1.5px dashed var(--terre); border-radius: 8px; padding: 8px 12px; font: inherit; font-weight: 600; cursor: pointer; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Mois suivant</button>
           </div>
           <form data-action="lire" style="display: flex; flex-direction: column; gap: 6px">
@@ -141,7 +144,6 @@
             <div style="display: flex; gap: 8px">
               <input id="rota-lien" value="${h(lien)}" placeholder="Coller le lien de la ROTA du mois" data-change="lien" style="flex: 1; min-width: 0; padding: 10px 12px; border: 1px ${lien ? 'solid #D9CBBE' : 'dashed var(--accent)'}; border-radius: 6px; background: ${lien ? '#F7F1E8' : '#fff'}">
               <button type="submit" class="btn btn-sombre">${lien ? 'Relire' : 'Lire'}</button>
-              ${lien || fiche.lu ? `<button type="button" data-action="demanderSuppMois" aria-label="Supprimer le mois de ${h(m[1])}" title="Supprimer le mois" style="width: 44px; height: 44px; flex: none; border: 1px solid #D9CBBE; border-radius: 6px; background: #FFFFFF; color: #B3261E; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>` : ''}
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--gris)">
               <span>ou</span>
@@ -149,8 +151,8 @@
               <span>onglet « Tableau Rotation » : Fichier › Télécharger › CSV</span>
             </div>
             ${e.rotaErreur ? `<div role="alert" style="background: #FDECEA; border-radius: 6px; padding: 8px 12px; color: #7A1F17; font-size: 13px; display: flex; flex-direction: column; gap: 4px">${e.rotaErreur}</div>` : ''}
-            ${e.suppMois && (lien || fiche.lu) ? `<div role="alert" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FDECEA; border-radius: 6px; padding: 8px 12px">
-              <span style="color: var(--rouge); font-weight: 600">Supprimer la ROTA de ${h(m[1])} et les chefs lus pour ce mois ?</span>
+            ${e.suppMois ? `<div role="alert" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FDECEA; border-radius: 6px; padding: 8px 12px">
+              <span style="color: var(--rouge); font-weight: 600">Supprimer le mois de ${h(m[1])}, sa ROTA et ses chefs ?</span>
               <button type="button" class="btn btn-danger" style="padding: 6px 10px" data-action="supprimerMois">Supprimer</button>
               <button type="button" class="btn" style="padding: 6px 10px" data-action="annulerSuppMois">Annuler</button>
             </div>` : ''}
@@ -187,15 +189,16 @@
         const dern = moisDisponibles(e, P).slice(-1)[0];
         const [a, m] = dern.split('-').map(Number), n = new Date(a, m, 1);
         const k = Popote.rota.iso(n).slice(0, 7);
-        e.rota[k] = e.rota[k] || {}; e.moisCle = k; e.rotaErreur = ''; e.suppMois = false;
+        e.rota[k] = e.rota[k] || {}; e.moisCle = k; e.masques = (e.masques || []).filter(x => x !== k); e.rotaErreur = ''; e.suppMois = false;
         P.sauver(); P.message('Mois de ' + libMois(k) + ' ajouté : colle le lien de sa ROTA ou importe le fichier.');
       },
-      demanderSuppMois(e) { e.suppMois = true; },
+      demanderSuppMois(e, d) { if (d.cle) e.moisCle = d.cle; e.suppMois = true; },
       annulerSuppMois(e) { e.suppMois = false; },
       supprimerMois(e, d, el, ev, P) {
         const k = e.moisCle; delete e.rota[k]; e.suppMois = false;
+        e.masques = (e.masques || []).filter(x => x !== k).concat(k); e.moisCle = '';
         P.semaines(true).forEach(s => { for (let i = 0; i < 7; i++) { const dt = new Date(s.debut + 'T12:00:00'); dt.setDate(dt.getDate() + i); if (Popote.rota.iso(dt).slice(0, 7) === k) { s.chefs.midi[i] = ''; s.chefs.soir[i] = ''; } } });
-        P.sauver(); P.message('ROTA de ' + libMois(k) + ' supprimée : les chefs de ce mois sont effacés.');
+        P.sauver(); P.message('Mois de ' + libMois(k) + ' supprimé : sa ROTA et ses chefs sont effacés.');
       },
       lien(e, d) { e.rota[e.moisCle] = Object.assign(e.rota[e.moisCle] || {}, { lien: d.valeur.trim() }); },
       lire(e, d, el, ev, P) {
