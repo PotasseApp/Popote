@@ -71,14 +71,12 @@
       }).join('');
 
       return `
-      <div class="tete" style="align-items: center">
-        <div style="display: flex; flex-direction: column">
-          <h1>Repas et chefs</h1>
-        </div>
-        <div class="actions">
-          <span style="font-size: 13px; color: #2E7D4F; font-weight: 600">PDF KBS importé jeu. 17/12 à 14:02</span>
-          <button type="button" class="btn" data-action="ouvrirChefs" aria-haspopup="dialog" style="padding: 11px 16px">Chefs de cuisine (ROTA)</button>
-          <button type="button" class="btn btn-accent" data-action="importer" style="padding: 11px 16px">Importer depuis KBS</button>
+      <div class="tete en-ligne" style="align-items: center">
+        <h1 style="white-space: nowrap">Repas et chefs</h1>
+        <div class="actions" style="justify-content: flex-end; flex-wrap: nowrap; flex: none">
+          <span style="font-size: 13px; color: #2E7D4F; font-weight: 600; max-width: 130px; text-align: right; line-height: 1.3">PDF KBS importé jeu. 17/12 à 14:02</span>
+          <button type="button" class="btn" data-action="ouvrirChefs" aria-haspopup="dialog" style="padding: 10px 14px">Chefs de cuisine (ROTA)</button>
+          <button type="button" class="btn btn-accent" data-action="importer" style="padding: 10px 14px">Importer depuis KBS</button>
         </div>
       </div>
 
