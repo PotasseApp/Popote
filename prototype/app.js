@@ -194,7 +194,7 @@
     }).join('');
     nav.innerHTML = `
       <div class="tete-nav">
-        <a class="logo" href="#/semaine" aria-label="Popote — page Semaines"><img src="prototype/img/logo-popote.png" alt="Popote" width="200" height="68"></a>
+        <a class="logo" href="#/semaine" aria-label="Popote — page Semaines"><img src="prototype/img/logo-popote.png" alt="Popote" width="160" height="54"></a>
         <button type="button" class="burger" data-global="burger" aria-expanded="${nav.classList.contains('ouvert')}">Menu</button>
         <div class="choix-semaine">
           <label for="semaine-choisie">Semaine</label>
@@ -277,6 +277,20 @@
       const el = trouverAction(ev, 'data-change'); if (el) lancer(el, el.dataset.change, ev);
     });
     window.addEventListener('hashchange', () => { document.getElementById('nav').classList.remove('ouvert'); rendre(); });
+    const ecranChargement = document.getElementById('chargement');
+    if (!location.hash || location.hash === '#' || location.hash === '#/') {
+      /* Ouverture de l'appli : semaine qui contient aujourd'hui (sinon celle déjà choisie), puis son menu. */
+      const auj = isoDe(new Date());
+      const enCours = P.semaines().find(s => s.debut <= auj && auj <= isoDe(jourN(s.debut, 6)));
+      if (enCours) { etat.semaine = enCours.num; sauver(); }
+      history.replaceState(null, '', '#/menu');
+    }
     rendre();
+    if (ecranChargement) {
+      setTimeout(() => {
+        ecranChargement.classList.add('fin');
+        setTimeout(() => ecranChargement.remove(), 700);
+      }, 1400);
+    }
   }
 })();

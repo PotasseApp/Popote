@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 2026-12-09 (fin de matinée, suite) — Page de chargement
+
+- À l'ouverture : logo Popote en grand sur fond terre cuite, barre de chargement safran, puis fondu
+  vers le **Menu** de la semaine en cours (celle qui contient aujourd'hui, sinon la semaine choisie).
+- Menu latéral plus étroit : 200 px au lieu de 240 (logo 160 px), la ligne « Connecté » passe à la ligne.
+
 ## 2026-12-09 (midi) — Maquettes reportées dans le prototype
 
 - **Plus d'inventaire** : écran Inventaire et étape 2c retirés. **Besoins** : à commander = besoin de
