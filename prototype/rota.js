@@ -8,9 +8,26 @@
  *  - le fichier : onglet « Tableau Rotation » téléchargé en CSV (Fichier › Télécharger › CSV).
  * Rien n'est envoyé ailleurs : les prénoms restent dans ce navigateur. */
 (function () {
-  const MISSIONS = { 'chef cuisine du déjeuner': 'midi', 'chef cuisine du dîner': 'soir' };
-  const PAS_UN_CHEF = ['', 'N/A', 'À remplir', 'Bénévole'];
+  /* Lecture tolérante : on ne dépend ni de la place des lignes, ni de celle des colonnes,
+     ni des accents / majuscules / espaces des intitulés. */
+  const norme = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  /* Mission → moment. « Chef cuisine du déjeuner », « Chef de cuisine midi », « CHEF CUISINE DU DINER »… ; jamais « commis ». */
+  function momentDe(libelle) {
+    const t = norme(libelle);
+    if (!/\bchef\b/.test(t) || !/cuisin/.test(t) || /commis|petit[- ]?dej/.test(t)) return null;
+    if (/dejeuner|\bmidi\b/.test(t)) return 'midi';
+    if (/diner|\bsoir\b/.test(t)) return 'soir';
+    return null;
+  }
+  const PAS_UN_CHEF = ['', 'n/a', 'na', 'a remplir', 'benevole', 'benevoles', '-', '?', 'x', 'personne', 'ferme', 'pas de repas'];
+  const pasUnChef = v => PAS_UN_CHEF.includes(norme(v));
   const JOURS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
+  /* Une case d'en-tête de jour : « dim. 01 », « Dimanche 1 », « lun 2 »… → { abr, jour } */
+  function jourDe(t) {
+    const m = norme(t).match(/^(dim|lun|mar|mer|jeu|ven|sam)[a-z]*\.?\s*(\d{1,2})$/);
+    return m ? { abr: m[1], jour: Number(m[2]) } : null;
+  }
+  const MOIS_NOMS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
 
   /* CSV → tableau de lignes (gère les guillemets et les retours à la ligne dans une case). */
   function csv(texte) {
@@ -34,61 +51,75 @@
 
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
-  /* Le fichier ne dit pas son mois : on le retrouve avec le jour de la semaine du 1er
-     (« dim. 01 ») et le nombre de jours, en prenant le mois le plus proche d'aujourd'hui. */
-  function trouverMois(entetes) {
-    const premier = entetes[0];
+  /* Mois de la ROTA : d'abord un titre du type « ROTA MENSUELLE NOVEMBRE 2026 » s'il y en a un,
+     sinon le jour de la semaine du 1er et le nombre de jours, en prenant le mois le plus proche d'aujourd'hui. */
+  function trouverMois(entetes, lignes, titre) {
+    const textes = [titre || ''].concat(lignes.slice(0, 6).map(l => l.join(' ')));
+    for (const t of textes) {
+      const m = norme(t).match(new RegExp('(' + MOIS_NOMS.join('|') + ')\\s+(20\\d\\d)'));
+      if (m) {
+        const d = new Date(Number(m[2]), MOIS_NOMS.indexOf(m[1]), 1);
+        if (JOURS[d.getDay()] === entetes[0].abr) return d;
+      }
+    }
     const n = entetes.findIndex((t, k) => k > 0 && t.jour === 1);
     const nbJours = n > 0 ? n : entetes.length;
     const auj = new Date(), cands = [];
     for (let dm = -14; dm <= 14; dm++) {
       const d = new Date(auj.getFullYear(), auj.getMonth() + dm, 1);
       const fin = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-      if (JOURS[d.getDay()] === premier.abr && fin === nbJours) cands.push({ d, ecart: Math.abs(dm) });
+      if (JOURS[d.getDay()] === entetes[0].abr && entetes[0].jour === 1 && fin === nbJours) cands.push({ d, ecart: Math.abs(dm) });
     }
     cands.sort((a, b) => a.ecart - b.ecart);
     return cands.length ? cands[0].d : null;
   }
 
-  /* Lignes brutes de l'onglet → { mois: Date du 1er, chefs: { 'AAAA-MM-JJ': { midi, soir } } } */
-  function lireTableau(lignes) {
-    const iEnt = lignes.findIndex(l => (l[0] || '').trim() === 'POLE' && (l[2] || '').trim() === 'Liste des missions');
-    if (iEnt < 0) throw new Error('Onglet « Tableau Rotation » introuvable : la ligne POLE / Liste des missions manque.');
-    const cols = [];
-    lignes[iEnt].forEach((t, c) => {
-      const m = c >= 5 && String(t).trim().match(/^([a-zéû]+)\.?\s+(\d{1,2})$/i);
-      if (m) cols.push({ c, abr: m[1].toLowerCase().slice(0, 3), jour: Number(m[2]) });
+  /* Lignes brutes → { mois, chefs: { 'AAAA-MM-JJ': { midi, soir } }, alertes: [] }.
+     La ligne d'en-tête est celle qui a le plus de cases « jour » ; les lignes de mission sont
+     trouvées par leur intitulé, dans n'importe quelle colonne et dans n'importe quel ordre. */
+  function lireTableau(lignes, titre) {
+    let iEnt = -1, cols = [];
+    lignes.forEach((l, i) => {
+      const c = []; l.forEach((t, k) => { const j = jourDe(t); if (j) c.push(Object.assign({ c: k }, j)); });
+      if (c.length > cols.length && c.length >= 3) { iEnt = i; cols = c; }
     });
-    if (!cols.length) throw new Error('Aucune colonne de jour (« dim. 01 », « lun. 02 »…) dans la ROTA.');
-    const debut = trouverMois(cols);
-    if (!debut) throw new Error('Impossible de reconnaître le mois de cette ROTA.');
+    if (iEnt < 0) throw new Error('Aucune ligne de jours (« dim. 01 », « lun. 02 »…) dans ce fichier : est-ce bien l’onglet « Tableau Rotation » ?');
+    const debut = trouverMois(cols, lignes, titre);
+    if (!debut) throw new Error('Impossible de reconnaître le mois de cette ROTA (la première colonne de jour doit être le 1er du mois).');
     let mois = 0, prec = 0;
     cols.forEach(col => { if (col.jour < prec) mois++; prec = col.jour; col.date = iso(new Date(debut.getFullYear(), debut.getMonth() + mois, col.jour)); });
-    const chefs = {};
-    let trouve = { midi: false, soir: false };
-    lignes.slice(iEnt + 1).forEach(l => {
-      const moment = MISSIONS[(l[2] || '').trim().toLowerCase()];
+    const colsJour = new Set(cols.map(c => c.c));
+    const chefs = {}, alertes = [], vus = { midi: 0, soir: 0 };
+    lignes.forEach((l, i) => {
+      if (i === iEnt) return;
+      let moment = null;
+      for (let k = 0; k < l.length && !moment; k++) if (!colsJour.has(k)) moment = momentDe(l[k]);
       if (!moment) return;
-      trouve[moment] = true;
+      vus[moment]++;
       cols.forEach(col => {
-        const nom = (l[col.c] || '').trim();
-        if (PAS_UN_CHEF.includes(nom)) return;
-        (chefs[col.date] = chefs[col.date] || {})[moment] = nom;
+        const nom = String(l[col.c] || '').trim();
+        if (pasUnChef(nom)) return;
+        const j = (chefs[col.date] = chefs[col.date] || {});
+        if (j[moment] && j[moment] !== nom) { alertes.push(col.date + ' ' + moment + ' : deux noms (« ' + j[moment] + ' » et « ' + nom + ' »), le premier est gardé.'); return; }
+        j[moment] = nom;
       });
     });
-    if (!trouve.midi && !trouve.soir) throw new Error('Ni « Chef cuisine du déjeuner » ni « Chef cuisine du dîner » dans la ROTA.');
-    return { mois: debut, chefs, manque: !trouve.soir ? 'dîner' : (!trouve.midi ? 'déjeuner' : '') };
+    if (!vus.midi && !vus.soir) throw new Error('Ni chef du déjeuner ni chef du dîner trouvés dans la ROTA (lignes « Chef cuisine du déjeuner / du dîner »).');
+    if (!vus.soir) alertes.unshift('Aucune ligne « Chef cuisine du dîner » trouvée.');
+    if (!vus.midi) alertes.unshift('Aucune ligne « Chef cuisine du déjeuner » trouvée.');
+    if (vus.midi > 1 || vus.soir > 1) alertes.unshift('Plusieurs lignes de chef pour un même service : elles ont été fusionnées.');
+    return { mois: debut, chefs, alertes, manque: !vus.soir ? 'dîner' : (!vus.midi ? 'déjeuner' : '') };
   }
 
   /* Texte d'un fichier : CSV de l'onglet, ou export complet avec des « ## Sheet name: ». */
-  function depuisTexte(texte) {
+  function depuisTexte(texte, nomFichier) {
     const marque = '## Sheet name: Tableau Rotation';
     const i = texte.indexOf(marque);
     if (i >= 0) {
       const j = texte.indexOf('## Sheet name:', i + marque.length);
       texte = texte.slice(i + marque.length, j < 0 ? undefined : j);
     }
-    return lireTableau(csv(texte));
+    return lireTableau(csv(texte), nomFichier);
   }
 
   function idDepuisLien(lien) { const m = String(lien).match(/\/spreadsheets\/d\/([A-Za-z0-9_-]{25,})/); return m ? m[1] : null; }

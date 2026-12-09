@@ -18,13 +18,38 @@ namespace App\Services;
  */
 class ChefsRota
 {
-    /** Cases qui ne désignent personne : le service reste « chef manquant ». */
-    public const PAS_UN_CHEF = ['', 'N/A', 'À remplir', 'Bénévole'];
+    /** Cases qui ne désignent personne (comparées sans accents ni majuscules) : le service reste « chef manquant ». */
+    public const PAS_UN_CHEF = ['', 'n/a', 'na', 'a remplir', 'benevole', 'benevoles', '-', '?', 'x', 'personne', 'ferme', 'pas de repas'];
 
-    public const MISSIONS = [
-        'chef cuisine du déjeuner' => 'midi',
-        'chef cuisine du dîner'    => 'soir',
-    ];
+    public const MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+
+    /** Texte comparable : sans accents, minuscules, espaces simples. */
+    public static function norme(string $t): string
+    {
+        $t = \Normalizer::normalize($t, \Normalizer::FORM_D) ?: $t;
+        $t = preg_replace('/\p{Mn}+/u', '', $t);
+        return trim(preg_replace('/\s+/u', ' ', mb_strtolower($t)));
+    }
+
+    /**
+     * Intitulé de mission → 'midi' | 'soir' | null. Tolère les variantes
+     * (« Chef cuisine du déjeuner », « CHEF DE CUISINE - MIDI », « chef cuisine diner »), jamais « commis ».
+     */
+    public static function moment(string $libelle): ?string
+    {
+        $t = self::norme($libelle);
+        if (!preg_match('/\bchef\b/', $t) || !str_contains($t, 'cuisin') || preg_match('/commis|petit[- ]?dej/', $t)) {
+            return null;
+        }
+        if (preg_match('/dejeuner|\bmidi\b/', $t)) return 'midi';
+        if (preg_match('/diner|\bsoir\b/', $t)) return 'soir';
+        return null;
+    }
+
+    public static function pasUnChef(string $nom): bool
+    {
+        return in_array(self::norme($nom), self::PAS_UN_CHEF, true);
+    }
 
     /**
      * Filtre des lignes déjà lues de la ROTA.
@@ -35,9 +60,9 @@ class ChefsRota
     {
         $chefs = [];
         foreach ($lignes as $l) {
-            $moment = self::MISSIONS[mb_strtolower(trim($l['mission']))] ?? null;
+            $moment = self::moment($l['mission']);
             $nom = trim($l['benevole']);
-            if ($moment === null || in_array($nom, self::PAS_UN_CHEF, true)) {
+            if ($moment === null || self::pasUnChef($nom)) {
                 continue;
             }
             $chefs[$l['date']][$moment] = $nom;
@@ -47,44 +72,62 @@ class ChefsRota
     }
 
     /**
-     * Lit l'onglet « Tableau Rotation » tel qu'il est : ligne d'en-tête « POLE | Groupe | Liste des
-     * missions | Créneaux | Durée | dim. 01 | lun. 02 … », puis une ligne par mission. Le numéro
-     * du jour suffit : le mois et l'année sont ceux du fichier ROTA (la dernière colonne peut
-     * déborder sur le mois suivant, « mar. 01 » → elle est rattachée au mois suivant).
+     * Lit l'onglet « Tableau Rotation » sans dépendre de sa mise en page : la ligne d'en-tête est
+     * celle qui a le plus de cases « jour » (« dim. 01 », « Lundi 2 »…), où qu'elle soit ; les lignes
+     * de chef sont reconnues par leur intitulé, dans n'importe quelle colonne et n'importe quel ordre.
+     * Le mois est celui donné ($annee, $mois) ; une colonne qui repart à 1 passe au mois suivant.
+     * Les anomalies (ligne du dîner absente, deux noms pour un service…) vont dans $alertes.
      * @param array<array<string>> $lignes  valeurs brutes de l'onglet
+     * @param string[] $alertes
      * @return array<string,array{midi?:string,soir?:string}>  date Y-m-d => chefs
      */
-    public function lireTableau(array $lignes, int $annee, int $mois): array
+    public function lireTableau(array $lignes, int $annee, int $mois, array &$alertes = []): array
     {
-        $entete = null;
+        $entete = null; $cols = [];
         foreach ($lignes as $i => $l) {
-            if (isset($l[0], $l[2]) && trim($l[0]) === 'POLE' && trim($l[2]) === 'Liste des missions') { $entete = $i; break; }
+            $c = [];
+            foreach ($l as $k => $t) {
+                if (preg_match('/^(dim|lun|mar|mer|jeu|ven|sam)[a-z]*\.?\s*(\d{1,2})$/', self::norme((string) $t), $x)) {
+                    $c[$k] = (int) $x[2];
+                }
+            }
+            if (count($c) >= 3 && count($c) > count($cols)) { $entete = $i; $cols = $c; }
         }
         if ($entete === null) {
-            throw new \RuntimeException('Onglet « Tableau Rotation » : ligne d\'en-tête POLE / Liste des missions introuvable.');
+            throw new \RuntimeException('Aucune ligne de jours (« dim. 01 », « lun. 02 »…) : est-ce bien l\'onglet « Tableau Rotation » ?');
         }
-        $dates = [];
-        $precedent = 0; $m = $mois; $a = $annee;
-        foreach ($lignes[$entete] as $col => $titre) {
-            if (!preg_match('/^\s*\S+\s+(\d{1,2})\s*$/u', (string) $titre, $x) || $col < 5) {
-                continue;
-            }
-            $jour = (int) $x[1];
+        $dates = []; $precedent = 0; $m = $mois; $a = $annee;
+        foreach ($cols as $col => $jour) {
             if ($jour < $precedent) { $m++; if ($m > 12) { $m = 1; $a++; } }
             $precedent = $jour;
             $dates[$col] = sprintf('%04d-%02d-%02d', $a, $m, $jour);
         }
-        $plat = [];
-        foreach (array_slice($lignes, $entete + 1) as $l) {
-            $mission = $l[2] ?? '';
-            if (!isset(self::MISSIONS[mb_strtolower(trim($mission))])) {
-                continue;
+        $chefs = []; $vus = ['midi' => 0, 'soir' => 0];
+        foreach ($lignes as $i => $l) {
+            if ($i === $entete) continue;
+            $moment = null;
+            foreach ($l as $k => $t) {
+                if (!isset($cols[$k]) && ($moment = self::moment((string) $t)) !== null) break;
             }
+            if ($moment === null) continue;
+            $vus[$moment]++;
             foreach ($dates as $col => $date) {
-                $plat[] = ['mission' => $mission, 'date' => $date, 'benevole' => (string) ($l[$col] ?? '')];
+                $nom = trim((string) ($l[$col] ?? ''));
+                if (self::pasUnChef($nom)) continue;
+                if (isset($chefs[$date][$moment]) && $chefs[$date][$moment] !== $nom) {
+                    $alertes[] = "$date $moment : deux noms (« {$chefs[$date][$moment]} » et « $nom »), le premier est gardé.";
+                    continue;
+                }
+                $chefs[$date][$moment] = $nom;
             }
         }
-        return $this->extraire($plat);
+        if (!$vus['midi'] && !$vus['soir']) {
+            throw new \RuntimeException('Ni chef du déjeuner ni chef du dîner dans la ROTA.');
+        }
+        if (!$vus['soir']) array_unshift($alertes, 'Aucune ligne « Chef cuisine du dîner » trouvée.');
+        if (!$vus['midi']) array_unshift($alertes, 'Aucune ligne « Chef cuisine du déjeuner » trouvée.');
+        ksort($chefs);
+        return $chefs;
     }
 
     /**

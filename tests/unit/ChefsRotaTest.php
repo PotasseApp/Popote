@@ -37,10 +37,37 @@ final class ChefsRotaTest extends TestCase
             ['', '', 'Chef cuisine du dîner ', '16h00 - 20h00', '240', 'Noé (fictif)', 'Charlie (fictif)', 'À remplir', ''],
         ];
         $r = (new ChefsRota())->lireTableau($t, 2026, 11);
-        $this->assertSame(['midi' => 'Alix (fictif)', 'soir' => 'Noé (fictif)'], $r['2026-11-01']);
+        $this->assertEquals(['midi' => 'Alix (fictif)', 'soir' => 'Noé (fictif)'], $r['2026-11-01']);
         $this->assertSame(['soir' => 'Charlie (fictif)'], $r['2026-11-02']);
         $this->assertArrayNotHasKey('2026-11-30', $r);
         $this->assertSame(['midi' => 'Robin (fictif)'], $r['2026-12-01']);
+    }
+
+    /** Lignes dans un autre ordre, colonne ajoutée, intitulés réécrits : toujours reconnu. */
+    public function testResisteAuxChangementsDeMiseEnPage(): void
+    {
+        $t = [
+            ['Nouvelle colonne', '', '', 'CHEF CUISINE DINER', '16h', '', 'Noé (fictif)', 'Charlie (fictif)'],
+            ['', 'ROTA MENSUELLE NOVEMBRE 2026'],
+            ['x', 'Pôle', 'Groupe', 'Missions', 'Créneau', 'Durée', 'Dimanche 1', 'Lundi 2', 'mar 3', 'mer. 04', 'jeu. 05', 'ven. 06', 'sam. 07'],
+            ['x', 'Cuisine', 'Chef', 'Chef de cuisine - MIDI', '10h', '240', 'Alix (fictif)', 'bénévole', 'N/A'],
+            ['x', 'Cuisine', 'Chef', 'Commis de cuisine du dîner', '16h', '240', 'Sacha (fictif)'],
+        ];
+        $alertes = [];
+        $r = (new ChefsRota())->lireTableau($t, 2026, 11, $alertes);
+        $this->assertEquals(['midi' => 'Alix (fictif)', 'soir' => 'Noé (fictif)'], $r['2026-11-01']);
+        $this->assertSame(['soir' => 'Charlie (fictif)'], $r['2026-11-02']);
+        $this->assertSame([], $alertes);
+    }
+
+    public function testSignaleLaLigneDuDinerAbsente(): void
+    {
+        $alertes = [];
+        (new ChefsRota())->lireTableau([
+            ['POLE', 'Groupe', 'Liste des missions', 'C', 'D', 'dim. 01', 'lun. 02', 'mar. 03', 'mer. 04', 'jeu. 05', 'ven. 06', 'sam. 07'],
+            ['Cuisine', 'Chef', 'Chef cuisine du déjeuner', '', '', 'Alix (fictif)'],
+        ], 2026, 11, $alertes);
+        $this->assertSame(['Aucune ligne « Chef cuisine du dîner » trouvée.'], $alertes);
     }
 
     public function testIdentifiantDepuisLeLienColle(): void

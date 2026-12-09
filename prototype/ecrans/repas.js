@@ -19,10 +19,11 @@
     const n = Popote.rota.appliquer(P, res);
     const maintenant = new Date();
     e.rota[k] = Object.assign(e.rota[k] || {}, { chefs: res.chefs, lien: lien || (e.rota[k] || {}).lien || '', lu: maintenant.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' ' + maintenant.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
-    e.moisCle = k; e.rotaErreur = '';
+    e.moisCle = k;
+    e.rotaErreur = (res.alertes || []).length ? '<b>À vérifier dans la ROTA :</b>' + res.alertes.slice(0, 6).map(a => '<span>' + P.h(a) + '</span>').join('') : '';
     const jours = Object.keys(res.chefs).length;
     P.sauver(); P.rendre();
-    P.message('ROTA de ' + libMois(k) + ' lue : ' + jours + ' jours avec un chef' + (n ? ', ' + n + ' services remplis dans les semaines.' : ' (aucune semaine de Popote sur ce mois pour l’instant).') + (res.manque ? ' Attention : aucune ligne « Chef cuisine du ' + res.manque + ' ».' : ''));
+    P.message('ROTA de ' + libMois(k) + ' lue : ' + jours + ' jours avec un chef' + (n ? ', ' + n + ' services remplis dans les semaines.' : ' (aucune semaine de Popote sur ce mois pour l’instant).'));
   }
 
   Popote.ecran('repas', {
@@ -216,7 +217,7 @@
       },
       fichierRota(e, d, el, ev, P) {
         const f = el.files && el.files[0]; if (!f) return false;
-        f.text().then(t => enregistrer(e, P, Popote.rota.depuisTexte(t), '')).catch(err => { e.rotaErreur = P.h(err.message); P.rendre(); });
+        f.text().then(t => enregistrer(e, P, Popote.rota.depuisTexte(t, f.name), '')).catch(err => { e.rotaErreur = P.h(err.message); P.rendre(); });
         return false;
       },
       importer(e, d, el, ev, P) { P.message('Démo : import du PDF KBS — le chiffre importé reste affiché tel quel.'); return false; }

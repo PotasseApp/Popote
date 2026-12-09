@@ -1,5 +1,20 @@
 # Journal des changements
 
+## 2026-12-09 (après-midi, 4) — Lecture de la ROTA résistante aux changements
+
+- La ROTA est lue **sans dépendre de sa mise en page**, dans le prototype (`prototype/rota.js`) comme
+  sur le serveur (`ChefsRota::lireTableau`) : ligne d'en-tête = celle qui a le plus de cases « jour »,
+  où qu'elle soit ; lignes de chef reconnues par leur intitulé dans n'importe quelle colonne et
+  n'importe quel ordre ; intitulés tolérés sans accents, en majuscules ou reformulés (« Chef de
+  cuisine - MIDI », « chef cuisine diner ») ; jours « dim. 01 », « Dimanche 1 », « lun 2 » ;
+  « Commis » et « Petit-déjeuner » jamais pris pour un chef.
+- Mois lu dans un titre « … NOVEMBRE 2026 » s'il existe, sinon déduit des jours.
+- Anomalies signalées au lieu d'être tues : ligne du déjeuner ou du dîner absente, deux noms pour un
+  même service.
+- Essayé sur la ROTA de novembre avec lignes inversées, colonne ajoutée, colonnes POLE/Groupe
+  retirées, intitulés changés, jours sans point : même résultat à chaque fois (24 déjeuners,
+  22 dîners). Tests PHP : 41 OK.
+
 ## 2026-12-09 (après-midi, 3) — ROTA : tout le mois d'un coup d'œil
 
 - Fenêtre « Chefs de cuisine (ROTA) » : calendrier du mois choisi dans un cadre qui défile (midi et
