@@ -43,7 +43,36 @@
         </span>
       </div>`;
     let corps, largeur = 560;
-    if (e.fenetre === 'valide') {
+    if ((e.fenetre === 'choixPlat' || e.fenetre === 'voirRecette') && e.plat) {
+      const p = e.plat, f = P.fiche(p.nom);
+      const fermerX = `<button type="button" class="btn" data-action="fermer" aria-label="Fermer" style="width: 44px; height: 44px; padding: 0; justify-content: center; flex: none">${FERMER}</button>`;
+      const entete = `<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: var(--gris)">${h(p.service)}</span><h2 id="titre-fenetre" style="margin: 0; font-size: 24px">${h(p.nom)}</h2></div>${fermerX}</div>`;
+      if (e.fenetre === 'choixPlat') {
+        const gros = 'flex: 1 1 200px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 16px; font-weight: 700';
+        corps = entete + `<div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <button type="button" class="btn" data-action="voirRecette" style="${gros}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Voir la recette</button>
+            <button type="button" class="btn btn-accent" data-action="changerDepuisChoix" style="${gros}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Changer de recette</button>
+          </div>`;
+      } else {
+        const I = Popote.imprimables, A = P.D.allergenes || [];
+        const all = f && I ? [...new Set(I.allergenesDe(f, 'S').concat(I.allergenesDe(f, 'G')))].sort((x, y) => A.indexOf(x) - A.indexOf(y)) : [];
+        const R = window.POPOTE_RECETTES;
+        largeur = 640;
+        corps = entete + (!f ? '<span class="inconnu">Fiche absente de la bibliothèque.</span>' : `
+          ${f.valide ? '' : '<span style="color: #B42318; font-weight: 700">Recette en brouillon : à valider avant impression.</span>'}
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><b>Allergènes :</b>${all.length ? all.map(a => `<span class="pastille">${h(a)}</span>`).join('') : '<span>aucun</span>'}</div>
+          <div style="max-height: 320px; overflow-y: auto; border: 1px solid var(--trait); border-radius: 6px">
+            <table class="t" style="margin: 0"><thead style="position: sticky; top: 0; background: var(--carte)"><tr><th scope="col">Ingrédient</th><th scope="col" class="nb">Par personne</th></tr></thead>
+              <tbody>${f.ing.map(l => `<tr><th scope="row" style="font-weight: 500">${h(l[0])}</th><td class="nb">${h(String(l[1]).replace('.', ','))} ${h(l[2])}</td></tr>`).join('')}</tbody></table>
+          </div>
+          ${f.phases && f.phases.length ? `<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; max-height: 160px; overflow-y: auto">${f.phases.map(ph => `<li>${h(Array.isArray(ph) ? ph.join(' : ') : ph)}</li>`).join('')}</ol>` : ''}`) + `
+          <div class="actions" style="justify-content: space-between">
+            <button type="button" class="btn" data-action="cliquerPlatRetour">← Retour</button>
+            <span style="display: flex; gap: 8px">${R ? `<a class="btn" href="#/recette/${h(R.slug(p.nom))}">Ouvrir la fiche complète</a>` : ''}<button type="button" class="btn btn-accent" data-action="changerDepuisChoix">Changer de recette</button></span>
+          </div>`;
+      }
+    } else if (e.fenetre === 'valide') {
       const sem = P.semaine(), v = e.valide || {}, n = sem.num.replace('/', '-');
       const OK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--vert)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg>';
       const ligne = (t, d, demo) => `<li style="display: flex; gap: 10px; align-items: flex-start">${OK}<span style="display: flex; flex-direction: column"><b>${t}${demo ? ' <span style="font-weight: 400; font-size: 12px; color: var(--gris)">(démo)</span>' : ''}</b><span style="font-size: 13px; color: var(--gris)">${d}</span></span></li>`;
@@ -158,7 +187,8 @@
     v[Number(pos)] = nom; sem.menu[m][j] = v;
   }
 
-  const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; gap: 0; line-height: 1.25"><span style="font-size: 10.5px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
+  /* Case d'un plat : seulement le nom, centré ; un clic propose « Voir la recette » ou « Changer de recette ». */
+  const bouton = (p, h) => `<button type="button" data-action="${p.vide ? 'changer' : 'cliquerPlat'}" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" aria-label="${h(p.role)} : ${p.vide ? 'à choisir' : h(p.nom)}" style="flex: 1 1 0; min-height: 44px; text-align: center; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25"><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span>${p.brouillon ? '<b style="font-size: 10.5px; color: #B42318">brouillon</b>' : ''}</button>`;
   const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 14px; line-height: 1.3"><span style="color: #2B1D17; font-weight: 700">${s.repas}</span><span style="font-weight: 700">—</span><span style="font-weight: 700; color: ${s.chef === 'manquant' ? '#B42318' : '#2B1D17'}">${h(s.chef)}</span></div>`;
 
   Popote.ecran('menu', {
@@ -234,6 +264,10 @@
     actions: {
       ouvrirJour(e, d) { e.jour = Number(d.i); e.edit = null; },
       retour(e) { e.jour = null; e.edit = null; },
+      cliquerPlat(e, d) { e.plat = { cle: d.cle, nom: d.nom, role: d.role || 'Plat', service: d.service }; e.fenetre = 'choixPlat'; },
+      voirRecette(e) { e.fenetre = 'voirRecette'; },
+      cliquerPlatRetour(e) { e.fenetre = 'choixPlat'; },
+      changerDepuisChoix(e) { const p = e.plat; e.edit = { cle: p.cle, nom: p.nom, role: p.role, service: p.service }; e.filtre = ''; e.typeListe = null; e.choixRecette = null; e.fenetre = 'recette'; },
       changer(e, d) { e.edit = { cle: d.cle, nom: d.nom, role: d.role || 'Plat', service: d.service }; e.filtre = ''; e.typeListe = null; e.choixRecette = null; e.fenetre = 'recette'; },
       filtrer(e, d) { e.filtre = d.valeur; },
       typeListe(e, d) { e.typeListe = d.t; },

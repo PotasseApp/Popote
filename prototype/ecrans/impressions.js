@@ -267,7 +267,7 @@ ${oeufs}
   }
 
   /* Pour les autres écrans (ex. « Valider et imprimer » du Menu). */
-  Popote.imprimables = { STYLE, pageMenu, pagesAllergenes, pageFiche, fichesSemaine, telechargerPDF };
+  Popote.imprimables = { STYLE, pageMenu, pagesAllergenes, pageFiche, fichesSemaine, telechargerPDF, allergenesDe };
 
   Popote.ecran('impressions', {
     titre: 'Impressions',

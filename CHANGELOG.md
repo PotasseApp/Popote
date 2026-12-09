@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 2026-12-09 (après-midi, 5) — Menu : cases épurées, voir ou changer un plat
+
+- Cases du menu : plus les mots « Entrée » et « Plat », nom du plat centré dans la case (« brouillon »
+  reste signalé en petit).
+- Clic sur un plat : fenêtre avec deux choix, **Voir la recette** (allergènes, ingrédients par
+  personne, étapes, lien vers la fiche complète) ou **Changer de recette** (fenêtre existante).
+
 ## 2026-12-09 (après-midi, 4) — Lecture de la ROTA résistante aux changements
 
 - La ROTA est lue **sans dépendre de sa mise en page**, dans le prototype (`prototype/rota.js`) comme
