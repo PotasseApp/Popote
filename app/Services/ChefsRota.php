@@ -11,10 +11,16 @@ namespace App\Services;
  * plus le bouton « Mettre à jour maintenant ». Chaque changement est journalisé
  * (table chefs_changements) ; un changement sur un service dont la fiche est déjà imprimée
  * déclenche l'alerte « réimprimer ou corriger à la main ».
- * TODO : lecture du tableau dépivoté via l'API Google Sheets (lecture seule).
+ * Source lue : l'onglet « Tableau Rotation » (une ligne par mission, une colonne par jour), PAS le
+ * tableau dépivoté de « NE-PAS-MODIFIER-CONFIGURATION » : dans la ROTA de novembre 2026, la ligne
+ * « Chef cuisine du dîner » a ses colonnes POLE et Groupe vides et le dépivotage l'oublie
+ * (35 lignes « déjeuner », 0 « dîner »). Lecture via l'API Google Sheets, en lecture seule.
  */
 class ChefsRota
 {
+    /** Cases qui ne désignent personne : le service reste « chef manquant ». */
+    public const PAS_UN_CHEF = ['', 'N/A', 'À remplir', 'Bénévole'];
+
     public const MISSIONS = [
         'chef cuisine du déjeuner' => 'midi',
         'chef cuisine du dîner'    => 'soir',
@@ -31,13 +37,54 @@ class ChefsRota
         foreach ($lignes as $l) {
             $moment = self::MISSIONS[mb_strtolower(trim($l['mission']))] ?? null;
             $nom = trim($l['benevole']);
-            if ($moment === null || $nom === '' || in_array($nom, ['N/A', 'À remplir'], true)) {
+            if ($moment === null || in_array($nom, self::PAS_UN_CHEF, true)) {
                 continue;
             }
             $chefs[$l['date']][$moment] = $nom;
         }
         ksort($chefs);
         return $chefs;
+    }
+
+    /**
+     * Lit l'onglet « Tableau Rotation » tel qu'il est : ligne d'en-tête « POLE | Groupe | Liste des
+     * missions | Créneaux | Durée | dim. 01 | lun. 02 … », puis une ligne par mission. Le numéro
+     * du jour suffit : le mois et l'année sont ceux du fichier ROTA (la dernière colonne peut
+     * déborder sur le mois suivant, « mar. 01 » → elle est rattachée au mois suivant).
+     * @param array<array<string>> $lignes  valeurs brutes de l'onglet
+     * @return array<string,array{midi?:string,soir?:string}>  date Y-m-d => chefs
+     */
+    public function lireTableau(array $lignes, int $annee, int $mois): array
+    {
+        $entete = null;
+        foreach ($lignes as $i => $l) {
+            if (isset($l[0], $l[2]) && trim($l[0]) === 'POLE' && trim($l[2]) === 'Liste des missions') { $entete = $i; break; }
+        }
+        if ($entete === null) {
+            throw new \RuntimeException('Onglet « Tableau Rotation » : ligne d\'en-tête POLE / Liste des missions introuvable.');
+        }
+        $dates = [];
+        $precedent = 0; $m = $mois; $a = $annee;
+        foreach ($lignes[$entete] as $col => $titre) {
+            if (!preg_match('/^\s*\S+\s+(\d{1,2})\s*$/u', (string) $titre, $x) || $col < 5) {
+                continue;
+            }
+            $jour = (int) $x[1];
+            if ($jour < $precedent) { $m++; if ($m > 12) { $m = 1; $a++; } }
+            $precedent = $jour;
+            $dates[$col] = sprintf('%04d-%02d-%02d', $a, $m, $jour);
+        }
+        $plat = [];
+        foreach (array_slice($lignes, $entete + 1) as $l) {
+            $mission = $l[2] ?? '';
+            if (!isset(self::MISSIONS[mb_strtolower(trim($mission))])) {
+                continue;
+            }
+            foreach ($dates as $col => $date) {
+                $plat[] = ['mission' => $mission, 'date' => $date, 'benevole' => (string) ($l[$col] ?? '')];
+            }
+        }
+        return $this->extraire($plat);
     }
 
     /**

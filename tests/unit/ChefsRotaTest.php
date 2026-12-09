@@ -17,6 +17,32 @@ final class ChefsRotaTest extends TestCase
         $this->assertArrayNotHasKey('2026-10-03', $r);
     }
 
+    public function testBenevoleNEstPasUnChef(): void
+    {
+        $r = (new ChefsRota())->extraire([
+            ['mission' => 'Chef cuisine du déjeuner ', 'date' => '2026-11-16', 'benevole' => 'Bénévole'],
+            ['mission' => 'Chef cuisine du dîner ',    'date' => '2026-11-16', 'benevole' => 'Noé (fictif)'],
+        ]);
+        $this->assertSame(['soir' => 'Noé (fictif)'], $r['2026-11-16']);
+    }
+
+    /** Forme réelle de l'onglet « Tableau Rotation » (nov. 2026) : la ligne du dîner n'a ni POLE ni Groupe. */
+    public function testLitLeTableauRotationAvecLaLigneDuDinerSansPole(): void
+    {
+        $t = [
+            ['', '', 'Evénement 1'],
+            ['POLE', 'Groupe', 'Liste des missions', 'Créneaux', 'Durée', 'dim. 01', 'lun. 02', 'lun. 30', 'mar. 01'],
+            ['Cuisine', 'Chef cuisine', 'Petit-déjeuner (Réassort, rangement + Cafeteria)', '7h45 - 9h00', '75', 'Sacha (fictif)', 'Sacha (fictif)', 'N/A', 'N/A'],
+            ['Cuisine', 'Chef cuisine', 'Chef cuisine du déjeuner ', '10h00 - 14h00', '240', 'Alix (fictif)', 'Bénévole', 'N/A', 'Robin (fictif)'],
+            ['', '', 'Chef cuisine du dîner ', '16h00 - 20h00', '240', 'Noé (fictif)', 'Charlie (fictif)', 'À remplir', ''],
+        ];
+        $r = (new ChefsRota())->lireTableau($t, 2026, 11);
+        $this->assertSame(['midi' => 'Alix (fictif)', 'soir' => 'Noé (fictif)'], $r['2026-11-01']);
+        $this->assertSame(['soir' => 'Charlie (fictif)'], $r['2026-11-02']);
+        $this->assertArrayNotHasKey('2026-11-30', $r);
+        $this->assertSame(['midi' => 'Robin (fictif)'], $r['2026-12-01']);
+    }
+
     public function testIdentifiantDepuisLeLienColle(): void
     {
         $c = new ChefsRota();

@@ -225,7 +225,9 @@
     const cur = P.semaine().num;
     const sem = P.semaines().map(s => `<option value="${P.h(s.num)}"${s.num === cur ? ' selected' : ''}>${P.h(s.num)}</option>`).join('');
     etat.navOuverts = etat.navOuverts || {};
-    const lien = i => `<a class="lien${i[0] === actif ? ' actif' : ''}" href="#/${i[0]}"${i[0] === actif ? ' aria-current="page"' : ''}>${i[1]}</a>`;
+    const lien0 = i => `<a class="lien${i[0] === actif ? ' actif' : ''}" href="#/${i[0]}"${i[0] === actif ? ' aria-current="page"' : ''}>${i[1]}</a>`;
+    /* « + » encadré à côté de Menu : ouvre la page Semaines pour créer une nouvelle semaine. */
+    const lien = i => i[0] !== 'menu' ? lien0(i) : `<div class="ligne-menu">${lien0(i)}<a class="plus-semaine" href="#/semaine" title="Créer une nouvelle semaine" aria-label="Créer une nouvelle semaine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></div>`;
     const groupes = MENU.map((g, k) => {
       if (!g[0]) return g[1].map(lien).join('');
       const choisi = etat.navOuverts[g[0]];

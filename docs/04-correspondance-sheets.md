@@ -62,7 +62,7 @@
 
 | Outil actuel | Outil cible |
 |---|---|
-| ROTA mensuelle (un fichier par mois, rota@) | `sources_rota` (un lien par mois) ; lecture seule |
+| ROTA mensuelle (un fichier par mois, rota@) | `sources_rota` (un lien par mois) ; lecture seule de l'onglet « Tableau Rotation » (le tableau dépivoté de la configuration perd la ligne « Chef cuisine du dîner », sans POLE ni Groupe) |
 | Satellite « Pôle Restaurant — Bénévoles » | Hors périmètre (projet bénévolat) |
 | Menus types | N'existent pas : nouveau (`menus_types`, ADR-008) |
 | Étiquettes de rayonnage | N'existent pas : nouveau (`zones`, `emplacements`) |

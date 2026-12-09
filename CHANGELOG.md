@@ -1,5 +1,15 @@
 # Journal des changements
 
+## 2026-12-09 (midi, 3) — ROTA de novembre, menu latéral
+
+- **ROTA** : `ChefsRota::lireTableau()` lit l'onglet « Tableau Rotation » (missions en lignes, jours en
+  colonnes). Le tableau dépivoté de « NE-PAS-MODIFIER-CONFIGURATION » oublie « Chef cuisine du
+  dîner » (ligne sans POLE ni Groupe dans la ROTA de novembre 2026 : 35 déjeuners, 0 dîner).
+  « Bénévole » n'est plus pris pour un nom de chef (même traitement que « N/A » et « À remplir »).
+  Essai sur le vrai fichier de novembre : 24 déjeuners et 22 dîners avec un chef.
+- **Menu latéral** : « + » encadré à côté de Menu pour aller créer une nouvelle semaine ; plus de
+  barre de défilement visible quand Bibliothèque et Système sont ouverts (on peut toujours défiler).
+
 ## 2026-12-09 (midi, suite) — La marge en % fonctionne
 
 - Repas et chefs : la marge en % est enregistrée avec la semaine ; sous chaque service, « → 59 prévus ».
