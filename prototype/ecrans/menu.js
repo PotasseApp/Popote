@@ -83,8 +83,8 @@
     v[Number(pos)] = nom; sem.menu[m][j] = v;
   }
 
-  const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
-  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 12px"><span style="color: #7A6A62">${s.repas}</span><span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></div>`;
+  const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; gap: 0; line-height: 1.25"><span style="font-size: 10.5px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
+  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 11.5px; line-height: 1.3"><span style="color: #7A6A62">${s.repas}</span><span style="font-weight: 600; color: ${s.chefC}">${s.chef === 'manquant' ? 'chef manquant' : 'Chef : ' + h(s.chef)}</span></div>`;
 
   Popote.ecran('menu', {
     titre: 'Menu',
@@ -98,14 +98,17 @@
         <div style="display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); overflow-wrap: anywhere; hyphens: auto">
           <span style="padding: 12px; background: #FBF7F1; border-bottom: 1px solid #EDE3D8"></span>
           ${jours.map((j, i) => `
-          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 10px 6px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
-            <button type="button" data-action="ouvrirJour" data-i="${i}" style="text-align: left; cursor: pointer; background: none; border: 0; padding: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">${h(j)}</span><span style="font-size: 12px; color: #7A6A62">${h(sem.themes[i])}</span><span style="font-size: 12px; font-weight: 600; text-decoration: underline">Voir la journée</span></button>
-            <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; min-width: 44px; min-height: 36px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">${IMPRIMANTE}</button>
+          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 6px 6px; display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px">
+              <span style="font-weight: 700; white-space: nowrap">${h(j)}</span>
+              <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" title="Imprimer la journée" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none">${IMPRIMANTE}</button>
+            </div>
+            <span style="display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 12px"><button type="button" data-action="ouvrirJour" data-i="${i}" style="cursor: pointer; background: none; border: 0; padding: 0; font-weight: 600; text-decoration: underline; color: inherit">Voir la journée</button>${sem.themes[i] ? `<span style="color: #A15C00">${h(sem.themes[i])}</span>` : ''}</span>
           </div>`).join('')}
           <span style="padding: 12px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-bottom: 1px solid #EDE3D8">Midi</span>
-          ${midi.map(s => `<div style="padding: 8px 6px; min-height: 140px; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          ${midi.map(s => `<div style="padding: 6px 5px; min-height: 0; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
           <span style="padding: 12px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62">Soir</span>
-          ${soir.map(s => `<div style="padding: 8px 6px; min-height: 140px; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          ${soir.map(s => `<div style="padding: 6px 5px; min-height: 0; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
         </div>
       </div>`;
 
@@ -152,12 +155,11 @@
       return `
       <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; align-content: flex-start">
         <section style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-          <div class="tete" style="align-items: center">
-            <h1>Menu · semaine ${h(P.semaine().num)}</h1>
-            <div class="actions">
+          <div class="tete en-ligne" style="align-items: center">
+            <h1 style="white-space: nowrap">Menu · semaine ${h(P.semaine().num)}</h1>
+            <div class="actions" style="justify-content: flex-end">
               <button type="button" class="btn" data-action="ouvrir" data-f="charger" aria-haspopup="dialog">Charger un menu type</button>
               <button type="button" class="btn" data-action="ouvrir" data-f="enregistrer" aria-haspopup="dialog">Enregistrer comme menu type</button>
-              <button type="button" class="btn" data-action="hasard">Compléter au hasard</button>
               <button type="button" class="btn btn-accent" data-action="valider">Valider le menu</button>
             </div>
           </div>
