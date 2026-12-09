@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-09 (soir, 2) — Flèches de semaine
+
+- Flèches **‹ Menu ›** : passent à la semaine précédente ou suivante (désactivées aux bouts).
+
 ## 2026-12-09 (soir) — Petit déjeuner et Menu
 
 - L'import KBS garde aussi le **petit déjeuner** de chaque jour. Le Menu affiche une ligne

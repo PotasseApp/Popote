@@ -247,11 +247,12 @@
       }
 
 
+      const _l = P.semaines(), _k = _l.indexOf(P.semaine()), premiere = _k <= 0, derniere = _k >= _l.length - 1;
       return `
       <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; align-content: flex-start">
         <section style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
           <div class="tete en-ligne" style="align-items: center">
-            <h1 style="white-space: nowrap">Menu</h1>
+            <div style="display: flex; align-items: center; gap: 10px"><button type="button" class="btn" data-action="changerSemaine" data-sens="-1" aria-label="Semaine précédente" title="Semaine précédente"${premiere ? ' disabled' : ''} style="padding: 6px 10px; display: inline-flex; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h1 style="white-space: nowrap">Menu</h1><button type="button" class="btn" data-action="changerSemaine" data-sens="1" aria-label="Semaine suivante" title="Semaine suivante"${derniere ? ' disabled' : ''} style="padding: 6px 10px; display: inline-flex; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
             <div class="actions" style="justify-content: flex-end; flex-wrap: nowrap; flex: none">
               <button type="button" class="btn" data-action="ouvrir" data-f="charger" aria-haspopup="dialog">Charger un menu type</button>
               <button type="button" class="btn" data-action="ouvrir" data-f="enregistrer" aria-haspopup="dialog">Enregistrer comme menu type</button>
@@ -268,6 +269,7 @@
       retour(e) { e.jour = null; e.edit = null; },
       cliquerPlat(e, d) { e.plat = { cle: d.cle, nom: d.nom, role: d.role || 'Plat', service: d.service }; e.fenetre = 'choixPlat'; },
       /* « Voir la recette » ouvre directement la fiche de la recette (pas d'autre fenêtre). */
+      changerSemaine(e, d, el, ev, P) { const l = P.semaines(), k = l.indexOf(P.semaine()) + Number(el.dataset.sens); if (l[k]) P.choisirSemaine(l[k].num); return false; },
       voirRecette(e, d, el, ev, P) { const R = window.POPOTE_RECETTES, nom = e.plat && e.plat.nom; e.fenetre = null; if (R && nom) P.aller('recette/' + R.slug(nom)); return false; },
       cliquerPlatRetour(e) { e.fenetre = 'choixPlat'; },
       changerDepuisChoix(e) { const p = e.plat; e.edit = { cle: p.cle, nom: p.nom, role: p.role, service: p.service }; e.filtre = ''; e.typeListe = null; e.choixRecette = null; e.fenetre = 'recette'; },
