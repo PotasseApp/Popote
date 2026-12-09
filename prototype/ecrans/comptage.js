@@ -5,7 +5,7 @@
     ['Lait de coco', 'besoin 46 boîtes · dernier 9', '12', 'manque'], ['Ricotta', 'besoin 2,9 kg · dernier 3 kg', '3', 'ok'], ['Tofu ferme', 'besoin 4 kg · non compté', '—', 'vide'], ['Tofu soyeux', 'besoin 0,4 kg · épuisé', '0', 'manque']];
   const BORD = { ok: 'var(--vert)', manque: 'var(--rouge)', vide: 'var(--trait-fort)' };
   const BESOIN = 46, KG_PAR_BOITE = 0.4;
-  const COUL = { ok: ['var(--vert-fond)', 'var(--vert)'], accent: ['#FDEBDD', '#A14B12'], attention: ['var(--orange-fond)', '#7A5600'], '': ['#EEF0F2', '#4A535C'] };
+  const COUL = { ok: ['var(--vert-fond)', 'var(--vert)'], accent: ['#FDEBDD', '#7E3424'], attention: ['var(--orange-fond)', '#7A5600'], '': ['#F1E9DF', '#5A4A41'] };
 
   Popote.ecran('comptage', {
     titre: 'Comptage',
@@ -46,13 +46,13 @@
       const verdict = manque > 0
         ? `<div style="background: #FDECEA; color: var(--rouge); border-radius: 6px; padding: 8px 10px; font-weight: 700; text-align: center">Manque ${manque} boîtes</div>`
         : `<div style="background: var(--vert-fond); color: var(--vert); border-radius: 6px; padding: 8px 10px; font-weight: 700; text-align: center">Couvre le besoin</div>`;
-      const btnRond = (act, lib, signe) => `<button type="button" data-action="${act}" aria-label="${lib}" style="width: 52px; height: 52px; border-radius: 8px; border: 1.5px solid var(--ardoise); background: #fff; font-size: 26px; font-weight: 700; cursor: pointer">${signe}</button>`;
+      const btnRond = (act, lib, signe) => `<button type="button" data-action="${act}" aria-label="${lib}" style="width: 52px; height: 52px; border-radius: 8px; border: 1.5px solid var(--ardoise); background: var(--carte); font-size: 26px; font-weight: 700; cursor: pointer">${signe}</button>`;
 
       const corpsScan = `<div style="flex: 1; min-height: 0; padding: 14px; display: flex; flex-direction: column; gap: 12px">
-        <div style="background: #fff; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--accent)">
+        <div style="background: var(--carte); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--accent)">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
             <span style="font-family: var(--titre); font-weight: 700; font-size: 22px">Lait de coco</span>
-            <button type="button" data-action="note" aria-label="Ajouter une note" style="width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--trait-fort); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+            <button type="button" data-action="note" aria-label="Ajouter une note" style="width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--trait-fort); background: var(--carte); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
           </div>
           <span style="font-size: 13px; color: var(--gris)">besoin ${BESOIN} boîtes · dernier comptage 9 boîtes</span>
           <div style="display: flex; align-items: center; justify-content: center; gap: 14px">
@@ -61,22 +61,22 @@
             ${btnRond('plus', 'Plus un', '+')}
           </div>
           ${verdict}
-          <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="background: #FDE7D3; color: var(--orange); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">DLC courte</span><span style="background: #EEF0F2; color: #3C444C; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">Carton entamé</span>${e.epuise ? '<span style="background: #FDECEA; color: var(--rouge); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">Épuisé</span>' : ''}</div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="background: #FDE7D3; color: var(--orange); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">DLC courte</span><span style="background: #F1E9DF; color: #4A3A32; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">Carton entamé</span>${e.epuise ? '<span style="background: #FDECEA; color: var(--rouge); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">Épuisé</span>' : ''}</div>
           <div style="display: flex; gap: 8px">
-            <button type="button" data-action="epuise" style="flex: 1; min-height: 48px; border-radius: 8px; border: 1.5px solid var(--rouge); background: #fff; color: var(--rouge); font-weight: 700; cursor: pointer">Épuisé</button>
-            <button type="button" data-action="enregistrer" style="flex: 2; min-height: 48px; border-radius: 8px; border: 0; background: var(--ardoise); color: #fff; font-weight: 700; cursor: pointer">Enregistrer</button>
+            <button type="button" data-action="epuise" style="flex: 1; min-height: 48px; border-radius: 8px; border: 1.5px solid var(--rouge); background: var(--carte); color: var(--rouge); font-weight: 700; cursor: pointer">Épuisé</button>
+            <button type="button" data-action="enregistrer" style="flex: 2; min-height: 48px; border-radius: 8px; border: 0; background: var(--safran); color: var(--encre); font-weight: 700; cursor: pointer">Enregistrer</button>
           </div>
         </div>
       </div>`;
 
       const corpsListe = `<div style="flex: 1; min-height: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto">${LISTE.map(l => `
-        <div style="background: #fff; border-left: 4px solid ${BORD[l[3]]}; border-radius: 8px; padding: 9px 12px; display: grid; grid-template-columns: minmax(0, 1fr) 74px; gap: 8px; align-items: center">
+        <div style="background: var(--carte); border-left: 4px solid ${BORD[l[3]]}; border-radius: 8px; padding: 9px 12px; display: grid; grid-template-columns: minmax(0, 1fr) 74px; gap: 8px; align-items: center">
           <div style="display: flex; flex-direction: column"><span style="font-weight: 600">${h(l[0])}</span><span style="font-size: 12px; color: var(--gris)">${h(l[1])}</span></div>
           <span style="text-align: center; font-family: var(--titre); font-size: 20px; font-weight: 700; border-bottom: 2px solid var(--trait-fort)">${h(l[0] === 'Lait de coco' ? String(e.qte) : l[2])}</span>
         </div>`).join('')}</div>`;
 
       const popup = e.popup ? `<div style="position: absolute; inset: 0; background: rgba(30, 35, 41, .6); display: flex; align-items: flex-end">
-        <section role="dialog" aria-modal="true" aria-labelledby="titre-semaine" style="width: 100%; background: #fff; border-radius: 16px 16px 0 0; padding: 20px 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <section role="dialog" aria-modal="true" aria-labelledby="titre-semaine" style="width: 100%; background: var(--carte); border-radius: 16px 16px 0 0; padding: 20px 16px 18px; display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; flex-direction: column; gap: 2px">
             <h2 id="titre-semaine" style="font-size: 20px">Quelle semaine comptes-tu ?</h2>
             <span style="font-size: 13px; color: var(--gris)">Le comptage sert à calculer les besoins de cette semaine.</span>
@@ -90,7 +90,7 @@
               <span style="font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: ${c[0]}; color: ${c[1]}; white-space: nowrap">${h(et[0])}</span>
             </button>`;
           }).join('')}</div>
-          <button type="button" data-action="fermer" style="min-height: 50px; background: var(--ardoise); color: #fff; border: 0; border-radius: 8px; font-weight: 700; cursor: pointer">Compter la semaine ${h(sem.num)}</button>
+          <button type="button" data-action="fermer" style="min-height: 50px; background: var(--safran); color: var(--encre); border: 0; border-radius: 8px; font-weight: 700; cursor: pointer">Compter la semaine ${h(sem.num)}</button>
         </section>
       </div>` : '';
 
@@ -109,8 +109,8 @@
           }).join('')}</nav>
         </div>
         ${scan ? corpsScan : corpsListe}
-        <div style="background: #fff; border-top: 1px solid var(--trait); padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 4px">
-          <button type="button" data-action="synchroniser" style="min-height: 50px; background: var(--accent); color: var(--ardoise); border: 0; border-radius: 8px; font-weight: 700; cursor: pointer">Synchroniser (${e.attente} en attente)</button>
+        <div style="background: var(--carte); border-top: 1px solid var(--trait); padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 4px">
+          <button type="button" data-action="synchroniser" style="min-height: 50px; background: var(--safran); color: var(--encre); border: 0; border-radius: 8px; font-weight: 700; cursor: pointer">Synchroniser (${e.attente} en attente)</button>
           <span style="font-size: 12px; color: var(--gris); text-align: center">Hors ligne : les saisies restent sur le téléphone.</span>
         </div>
         ${popup}

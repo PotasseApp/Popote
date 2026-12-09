@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 2026-12-09 (nuit, suite) — Charte « Terre cuite » et logo définitif
+
+- Logo définitif en tête du menu latéral (`prototype/img/`), icône d'onglet bol + lotus.
+- Charte « Terre cuite » (`docs/charte-graphique.md`) : menu et bandeaux terre cuite `#9F4431`, texte crème ;
+  **boutons, sélecteurs et choix actifs couleur du lotus** (safran `#F4BE4A`) ; gris chauds ; titres en Fraunces.
+  Remplace la direction « Ardoise ».
+
 ## 2026-12-09 (nuit) — Prototype : vraies semaines et vrai aperçu d'impression
 
 - **Créer une semaine** (écran Semaines) : propose les 3 semaines suivant la dernière, copie le menu de la

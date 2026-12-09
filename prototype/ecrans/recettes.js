@@ -53,13 +53,13 @@
           <td>${chipStatut(r.statut)}</td>
           <td class="muet">${P.h(r.validation)}</td></tr>`).join('');
       const vide = `<div class="carte muet">Aucune recette ne correspond à ces filtres.</div>`;
-      const tableau = res.length ? `<div class="defile" style="background:#fff;border-radius:8px">
+      const tableau = res.length ? `<div class="defile" style="background:var(--carte);border-radius:8px">
         <table class="t" style="min-width:900px">
           <thead><tr><th scope="col" style="width:34%">Recette</th><th scope="col" style="width:12%">Type</th><th scope="col" style="width:15%">Allergènes</th><th scope="col" style="width:14%">Version VSG</th><th scope="col" style="width:10%">Statut</th><th scope="col" style="width:15%">Dernière validation</th></tr></thead>
           <tbody>${lignes}</tbody></table></div>` : vide;
       const cartes = res.length ? `<div class="grille-3">${res.map(r => {
           const bord = r.statut === 'Validée' ? 'var(--vert)' : 'var(--orange)';
-          return `<a href="${lien(r)}" style="background:#fff;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--encre);border-top:3px solid ${bord}">
+          return `<a href="${lien(r)}" style="background:var(--carte);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--encre);border-top:3px solid ${bord}">
             <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:12px;color:var(--gris)">${P.h(r.type)}</span><span style="font-size:12px;font-weight:700;color:${bord}">${r.statut}</span></div>
             <span style="font-family:var(--titre);font-weight:700;font-size:17px">${P.h(r.titre)}</span>
             <span style="font-size:13px;color:${r.allergenesAlerte ? 'var(--rouge)' : 'var(--gris)'}">Allergènes : ${P.h(r.allergenes)}</span>

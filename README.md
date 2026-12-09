@@ -45,7 +45,7 @@ app/Views/                  Écrans (squelettes)
 tests/unit/                 Tests des règles de gestion
 outils/migration-sheets/    Reprise des données depuis la Bibliothèque (spécification d'export.gs)
 outils/appli-comptage-actuelle/  Copie de référence du code de l'appli de comptage v3 (à ne pas déployer)
-index.html, prototype/      Prototype cliquable Popote (style « Ardoise »), publié sur GitHub Pages :
+index.html, prototype/      Prototype cliquable Popote (charte « Terre cuite », docs/charte-graphique.md), publié sur GitHub Pages :
                             un fichier par écran dans prototype/ecrans/, données fictives dans
                             prototype/donnees.js
 ```

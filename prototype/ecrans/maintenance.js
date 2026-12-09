@@ -37,7 +37,7 @@
       const cols = P.forme('maintenance') === 'une' ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))';
       const filtre = NIVEAUX[e.niveau];
       const lignes = JOURNAL.filter(j => !filtre || j[0] === filtre);
-      const envBtn = (v, lib) => `<button type="button" data-action="env" data-v="${v}" aria-pressed="${e.env === v}" style="font-weight:${e.env === v ? 700 : 600};background:${e.env === v ? 'var(--ardoise)' : 'transparent'};color:${e.env === v ? '#fff' : 'var(--encre)'};border:0;border-radius:6px;padding:8px 14px;cursor:pointer">${lib}</button>`;
+      const envBtn = (v, lib) => `<button type="button" data-action="env" data-v="${v}" aria-pressed="${e.env === v}" style="font-weight:${e.env === v ? 700 : 600};background:${e.env === v ? 'var(--safran)' : 'transparent'};color:var(--encre);border:0;border-radius:6px;padding:8px 14px;cursor:pointer">${lib}</button>`;
 
       return `
       <div class="tete">
@@ -45,7 +45,7 @@
           <span class="sur-titre">Réservé au développeur · rien ici ne sert au quotidien de la cuisine</span>
           <h1>Maintenance / Dev</h1>
         </div>
-        <div role="group" aria-label="Environnement" style="display:flex;background:#fff;border:1px solid var(--trait-fort);border-radius:8px;padding:3px">
+        <div role="group" aria-label="Environnement" style="display:flex;background:var(--carte);border:1px solid var(--trait-fort);border-radius:8px;padding:3px">
           ${envBtn('prod', 'Production')}${envBtn('test', 'Test')}
         </div>
       </div>

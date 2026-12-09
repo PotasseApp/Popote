@@ -46,7 +46,7 @@
         <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 90px; gap: 12px; align-items: center">
           <span style="font-weight: 600">${h(x.nom)}</span>
           <div style="height: 10px; border-radius: 5px; background: var(--trait); overflow: hidden" role="progressbar" aria-label="${h(x.nom)}" aria-valuenow="${parseInt(x.pct, 10)}" aria-valuemin="0" aria-valuemax="100"><div style="height: 10px; width: ${x.pct}; background: ${x.couleur}"></div></div>
-          <span style="text-align: right; color: #3C444C">${h(x.fait)}</span>
+          <span style="text-align: right; color: #4A3A32">${h(x.fait)}</span>
         </div>`).join('')}</div>`;
       const cartes = `<div class="grille-5" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">${z.map(x => `
         <div style="border: 1px solid var(--trait); border-top: 4px solid ${x.couleur}; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px">

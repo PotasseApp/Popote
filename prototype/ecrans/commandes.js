@@ -3,10 +3,10 @@
   const DRIVE = [['Pain burger sans gluten — 2 paquets', true], ['Tortillas sans gluten — 3 paquets', true], ['Levure chimique — 4 sachets', false]];
   const SMS = 'Bonjour Madame Ledru,\npour la livraison du vendredi 18/12 :\n- Epinards 7,1 kg\n- Pommes de terre 10,5 kg\n- Poireaux 6 kg\nMerci ! Prénom — Centre de Méditation Kadampa';
   const CADENCIER = [['Lait de coco 400 ml', 'carton de 12', 4], ['Oignons jaunes', 'filet de 12 kg', 1], ['Carottes vrac', 'colis de 10 kg', 2]];
-  const QR = '<svg width="112" height="112" viewBox="0 0 21 21" role="img" aria-label="QR code SMS à scanner" style="background: #fff; border: 1px solid var(--trait)"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#1E2329"/><rect x="3" y="3" width="2" height="2" fill="#1E2329"/><rect x="14" y="1" width="6" height="6" fill="none" stroke="#1E2329"/><rect x="16" y="3" width="2" height="2" fill="#1E2329"/><rect x="1" y="14" width="6" height="6" fill="none" stroke="#1E2329"/><rect x="3" y="16" width="2" height="2" fill="#1E2329"/><path d="M9 2h2v2H9zM10 6h2v2h-2zM9 9h3v1H9zM13 9h2v3h-2zM16 10h3v2h-3zM9 12h2v3H9zM12 14h3v2h-3zM16 14h2v4h-2zM10 17h4v2h-4zM18 18h2v2h-2z" fill="#1E2329"/></svg>';
+  const QR = '<svg width="112" height="112" viewBox="0 0 21 21" role="img" aria-label="QR code SMS à scanner" style="background: var(--carte); border: 1px solid var(--trait)"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#2B1D17"/><rect x="3" y="3" width="2" height="2" fill="#2B1D17"/><rect x="14" y="1" width="6" height="6" fill="none" stroke="#2B1D17"/><rect x="16" y="3" width="2" height="2" fill="#2B1D17"/><rect x="1" y="14" width="6" height="6" fill="none" stroke="#2B1D17"/><rect x="3" y="16" width="2" height="2" fill="#2B1D17"/><path d="M9 2h2v2H9zM10 6h2v2h-2zM9 9h3v1H9zM13 9h2v3h-2zM16 10h3v2h-3zM9 12h2v3H9zM12 14h3v2h-3zM16 14h2v4h-2zM10 17h4v2h-4zM18 18h2v2h-2z" fill="#2B1D17"/></svg>';
 
   const chip = (txt, fond, coul) => `<span style="background: ${fond}; color: ${coul}; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap">${txt}</span>`;
-  const section = (bord, contenu, label) => `<section ${label ? `aria-label="${label}" ` : ''}style="background: #fff; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; border-left: 4px solid ${bord}">${contenu}</section>`;
+  const section = (bord, contenu, label) => `<section ${label ? `aria-label="${label}" ` : ''}style="background: var(--carte); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; border-left: 4px solid ${bord}">${contenu}</section>`;
   const entete = (titre, badge) => `<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2>${titre}</h2>${badge}</div>`;
 
   Popote.ecran('commandes', {
@@ -27,7 +27,7 @@
     },
     rendu(e, P) {
       const h = P.h, col = P.forme('commandes') === 'empile' ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))';
-      const neutre = t => chip(t, '#EEF0F2', '#3C444C');
+      const neutre = t => chip(t, '#F1E9DF', '#4A3A32');
 
       const drive = section('var(--vert)', entete('5 · Drive Hyper U', chip('Passée · jeu. 21:05', 'var(--vert-fond)', 'var(--vert)')) + `
         <div style="display: flex; flex-direction: column; gap: 4px">${DRIVE.map((l, i) =>
@@ -53,12 +53,12 @@
           ${neutre('À faire')}
           <button type="button" class="btn" style="padding: 8px 12px" data-action="pdf" data-quoi="commande ${nom}">Bon PDF</button>
         </div>`;
-      const autres = section('#8A939C', `<h2>Autres fournisseurs</h2>
+      const autres = section('#9C8C83', `<h2>Autres fournisseurs</h2>
         ${autre('Promocash', '6 lignes · bon PDF · commande à la main')}
         ${autre('Manjushri', '2 lignes · bon PDF')}
         <div style="background: #FDE7D3; color: var(--orange); border-radius: 6px; padding: 8px 12px; font-weight: 600">2 lignes « À classer » ne partent dans aucune commande. <a href="#/besoins" style="color: inherit">Les classer</a></div>`);
 
-      const sans = section('#8A939C', entete('Sans fournisseur', neutre('Vide')) + `
+      const sans = section('#9C8C83', entete('Sans fournisseur', neutre('Vide')) + `
         <span style="font-size: 13px; color: var(--gris)">Lignes rattachées à aucun fournisseur · aucune ligne pour l'instant</span>
         <div class="actions"><button type="button" class="btn" data-action="pdf" data-quoi="liste Sans fournisseur">Bon PDF</button></div>`);
 

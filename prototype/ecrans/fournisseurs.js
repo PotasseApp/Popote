@@ -35,12 +35,12 @@
       const bord = i => i === e.sel ? 'var(--accent)' : 'var(--trait)';
 
       const enListe = `<div style="flex: 0 0 280px; display: flex; flex-direction: column; gap: 8px">${F.map((f, i) => `
-        <button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.sel}" style="text-align: left; cursor: pointer; background: #fff; border: 1.5px solid ${bord(i)}; border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: center">
+        <button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.sel}" style="text-align: left; cursor: pointer; background: var(--carte); border: 1.5px solid ${bord(i)}; border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: center">
           <span style="font-family: var(--titre); font-weight: 700; color: var(--gris)">${h(f.ordre)}</span>
           <span style="display: flex; flex-direction: column"><b>${h(f.nom)}</b><span style="font-size: 12px; color: var(--gris)">${h(f.mode)}</span></span>
         </button>`).join('')}</div>`;
       const enCartes = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; width: 100%">${F.map((f, i) => `
-        <button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.sel}" style="text-align: left; cursor: pointer; background: #fff; border: 1.5px solid ${bord(i)}; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><b>${h(f.ordre)} ${h(f.nom)}</b><span style="font-size: 12px; color: var(--gris)">${h(f.mode)} · ${h(f.limite)}</span></button>`).join('')}</div>`;
+        <button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.sel}" style="text-align: left; cursor: pointer; background: var(--carte); border: 1.5px solid ${bord(i)}; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><b>${h(f.ordre)} ${h(f.nom)}</b><span style="font-size: 12px; color: var(--gris)">${h(f.mode)} · ${h(f.limite)}</span></button>`).join('')}</div>`;
 
       const champ = (id, lib, val) => `<div class="champ"><label for="f-${id}">${lib}</label><input id="f-${id}" value="${h(val)}" data-change="champ" data-champ="${id}"></div>`;
       const produits = s.produits.length ? s.produits.map(p => `<tr><td>${h(p.d)}</td><td style="font-weight: 600; color: ${p.i ? 'var(--encre)' : 'var(--rouge)'}">${h(p.i || 'à relier')}</td><td>${h(p.k)}</td><td class="nb">${h(p.prix)}</td></tr>`).join('')

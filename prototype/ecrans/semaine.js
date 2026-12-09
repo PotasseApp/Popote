@@ -3,8 +3,8 @@
 (function () {
   const ETAPES = [['0', 'Nouvelle'], ['1', 'Listes'], ['2b', 'Repas'], ['2c', 'Inventaire'], ['3', 'Besoins'], ['4', 'Courses'], ['8', 'Imprimer']];
   const ETATS = {
-    service: ['Semaine en cours', '#E3F1E8', '#2E7D4F'], prepa: ['En préparation', '#FDEBDD', '#A14B12'],
-    menu: ['Menu en cours', '#FFF4D6', '#7A5600'], vide: ['Pas commencée', '#EEF0F2', '#4A535C']
+    service: ['Semaine en cours', '#E3F1E8', '#2E7D4F'], prepa: ['En préparation', '#FDEBDD', '#7E3424'],
+    menu: ['Menu en cours', '#FFF4D6', '#7A5600'], vide: ['Pas commencée', '#F1E9DF', '#5A4A41']
   };
   const VERT = '#2E7D4F', ORANGE = '#A15C00', ROUGE = '#B42318';
 
@@ -40,10 +40,10 @@
         const on = s.num === cur.num;
         const pct = Math.round(Math.min(s.fait, ETAPES.length) / ETAPES.length * 100) + '%';
         return `
-        <button type="button" data-action="choisir" data-num="${h(s.num)}" aria-pressed="${on}" style="text-align: left; cursor: pointer; background: #fff; border: 2px solid ${on ? 'var(--accent)' : 'transparent'}; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%"><span style="font-family: var(--titre); font-weight: 700; font-size: 20px">${h(s.num)}</span><span style="font-size: 12px; color: #6B747D">${h(s.dates)}</span></div>
+        <button type="button" data-action="choisir" data-num="${h(s.num)}" aria-pressed="${on}" style="text-align: left; cursor: pointer; background: var(--carte); border: 2px solid ${on ? 'var(--accent)' : 'transparent'}; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%"><span style="font-family: var(--titre); font-weight: 700; font-size: 20px">${h(s.num)}</span><span style="font-size: 12px; color: #7A6A62">${h(s.dates)}</span></div>
           <span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: ${et[1]}; color: ${et[2]}">${h(et[0])}</span>
-          <div style="height: 6px; width: 100%; border-radius: 3px; background: #E6E8EB; overflow: hidden"><div style="height: 6px; width: ${pct}; background: ${s.etat === 'service' ? VERT : 'var(--accent)'}"></div></div>
+          <div style="height: 6px; width: 100%; border-radius: 3px; background: #EDE3D8; overflow: hidden"><div style="height: 6px; width: ${pct}; background: ${s.etat === 'service' ? VERT : 'var(--accent)'}"></div></div>
         </button>`;
       }).join('')}</div>`;
 
@@ -54,9 +54,9 @@
         <h2>Cycle de la semaine ${h(cur.num)}</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 12px 6px">${ETAPES.map((n, i) => `
           <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
-            <div style="height: 6px; width: 100%; border-radius: 3px; background: ${i < cur.fait ? VERT : (i === cur.fait ? 'var(--accent)' : '#E6E8EB')}"></div>
-            <span style="font-family: var(--titre); font-weight: 700; font-size: 15px; color: ${i <= cur.fait ? '#1E2329' : '#8A939C'}">${h(n[0])}</span>
-            <span style="font-size: 12px; line-height: 1.3; color: #3C444C">${h(n[1])}</span>
+            <div style="height: 6px; width: 100%; border-radius: 3px; background: ${i < cur.fait ? VERT : (i === cur.fait ? 'var(--accent)' : '#EDE3D8')}"></div>
+            <span style="font-family: var(--titre); font-weight: 700; font-size: 15px; color: ${i <= cur.fait ? '#2B1D17' : '#9C8C83'}">${h(n[0])}</span>
+            <span style="font-size: 12px; line-height: 1.3; color: #4A3A32">${h(n[1])}</span>
           </div>`).join('')}</div>
       </div>`;
 
@@ -74,7 +74,7 @@
       return `
       <div class="tete" style="align-items: center">
         <h1>Semaines</h1>
-        <form data-action="creer" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: #fff; border: 1px solid #C9CED4; border-radius: 8px; padding: 10px 14px">
+        <form data-action="creer" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 10px 14px">
           <label for="nouvelle-semaine" style="font-weight: 600">Préparer une nouvelle semaine</label>
           <select id="nouvelle-semaine" class="saisie" data-change="aCreer">${proposees.map(o => `<option value="${h(o.num)}"${o.num === e.aCreer ? ' selected' : ''}>${h(o.num)} · ${h(o.dates)}</option>`).join('')}</select>
           <label style="display: flex; gap: 6px; align-items: center; font-size: 13px"><input type="checkbox" data-change="copier"${e.copier ? ' checked' : ''}> Copier le menu de la semaine précédente</label>

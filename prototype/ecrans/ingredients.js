@@ -81,7 +81,7 @@
       </div>
 
       <div class="empile-tel" style="display:flex;flex-direction:${dessous ? 'column' : 'row'};gap:18px;align-items:flex-start">
-        <div style="flex:${dessous ? '0 0 auto' : '3 1 0'};width:100%;min-width:0;background:#fff;border-radius:8px" class="defile">
+        <div style="flex:${dessous ? '0 0 auto' : '3 1 0'};width:100%;min-width:0;background:var(--carte);border-radius:8px" class="defile">
           <table class="t" style="min-width:780px">
             <thead><tr>
               ${entete('nom', 'Ingrédient', '17%')}<th scope="col" style="width:7%">Unité</th><th scope="col" style="width:15%">Synonymes</th>
@@ -91,7 +91,7 @@
             <tbody>${corps}</tbody>
           </table>
         </div>
-        <aside style="flex:${dessous ? '0 0 auto' : '1 1 0'};width:100%;min-width:260px;background:#fff;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--accent)">
+        <aside style="flex:${dessous ? '0 0 auto' : '1 1 0'};width:100%;min-width:260px;background:var(--carte);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--accent)">
           <div style="display:flex;flex-direction:column;gap:2px">
             <h2>Nettoyage</h2>
             <span style="font-size:13px;color:var(--gris)">À faire avant d'attribuer les identifiants définitifs.</span>

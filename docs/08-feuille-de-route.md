@@ -126,7 +126,7 @@ Maquettes : canvas claude.ai « Restauration Segrais — maquettes de l'outil ci
 
 | Sujet | Décision | Répercuté le 08/12 (soir) |
 |---|---|---|
-| Nom, look | **Popote**, direction « Ardoise » (menu latéral sombre, accent orange du logo) | fait : README, docs 00/01, composer.json, vue `layout` |
+| Nom, look | **Popote**, direction « Ardoise » (menu latéral sombre, accent orange du logo) — **remplacée le 09/12 par la charte « Terre cuite »** (logo définitif, `docs/charte-graphique.md`) | fait : README, docs 00/01, composer.json, vue `layout` ; prototype passé en terre cuite le 09/12 |
 | Semaines | Plusieurs semaines préparées en parallèle, sélecteur « Semaine travaillée » | fait : docs/01 |
 | Origine / pays | **Supprimés partout** (menu, recettes, tirage). Les thèmes libres (« Réveillon ») restent | fait : migration, modèle, seeds, docs 02/03/04/05/06, spécification d'`export.gs` (`outils/migration-sheets/README.md`) |
 | Dérivation SG / vegan | **Pas de texte de dérivation** sur la fiche : seulement le bon calcul des quantités par base (tous / végétariens / VSG) | fait : R12, ADR-005, `recette_phases.derivation` supprimé |

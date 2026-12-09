@@ -31,15 +31,15 @@
       const liste = P.forme('sante') === 'liste';
       const tuiles = SOURCES.map(s => {
         const x = E[s[1]];
-        return `<div style="background:#fff;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border-top:${liste ? '0' : '4px solid ' + x[3]};border-bottom:${liste ? '1px solid var(--trait)' : '0'}">
+        return `<div style="background:var(--carte);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border-top:${liste ? '0' : '4px solid ' + x[3]};border-bottom:${liste ? '1px solid var(--trait)' : '0'}">
           <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
             <span style="font-weight:700">${P.h(s[0])}</span>
             <span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:${x[1]};color:${x[2]}">${x[0]}</span>
           </div>
-          <span style="font-size:13px;color:#3C444C">${P.h(s[2])}</span>
+          <span style="font-size:13px;color:#4A3A32">${P.h(s[2])}</span>
           <span style="font-size:12px;color:var(--gris)">${P.h(s[3])}</span></div>`;
       }).join('');
-      const envBtn = (v, lib) => `<button type="button" data-action="env" data-v="${v}" aria-pressed="${e.env === v}" style="background:${e.env === v ? 'var(--ardoise)' : 'transparent'};color:${e.env === v ? '#fff' : 'var(--encre)'};border:0;border-radius:6px;padding:9px 14px;font-weight:${e.env === v ? 700 : 600};cursor:pointer">${lib}</button>`;
+      const envBtn = (v, lib) => `<button type="button" data-action="env" data-v="${v}" aria-pressed="${e.env === v}" style="background:${e.env === v ? 'var(--safran)' : 'transparent'};color:var(--encre);border:0;border-radius:6px;padding:9px 14px;font-weight:${e.env === v ? 700 : 600};cursor:pointer">${lib}</button>`;
 
       return `
       <div class="tete" style="align-items:center">
@@ -47,7 +47,7 @@
           <span class="sur-titre">Vérifié il y a 3 min · prochaine vérification automatique dans 12 min</span>
           <h1 style="font-size:28px">Santé du système</h1>
         </div>
-        <div role="group" aria-label="Environnement" style="display:flex;background:#fff;border:1px solid var(--trait-fort);border-radius:8px;padding:3px">
+        <div role="group" aria-label="Environnement" style="display:flex;background:var(--carte);border:1px solid var(--trait-fort);border-radius:8px;padding:3px">
           ${envBtn('prod', 'Production')}${envBtn('test', 'Test (copie des données)')}
         </div>
       </div>
@@ -64,7 +64,7 @@
           ${INCIDENTS.map((i, k) => `<div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;${k < INCIDENTS.length - 1 ? 'border-bottom:1px solid var(--trait)' : ''}"><span class="muet">${P.h(i[0])}</span><span><b>${P.h(i[1])}</b> — ${P.h(i[2])}</span></div>`).join('')}
         </section>
         <aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
-          <div style="background:var(--ardoise);color:#E6E8EB;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px">
+          <div style="background:var(--ardoise);color:#EDE3D8;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px">
             <h2 style="font-size:17px;color:#fff">Règle : inconnu ≠ 0</h2>
             <span>Quand une donnée manque, Popote affiche <b style="color:#FFB49C">inconnu</b> et bloque le calcul concerné. Un 0 affiché est toujours un vrai zéro : stock épuisé, aucun repas.</span>
           </div>

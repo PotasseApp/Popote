@@ -26,25 +26,25 @@
       const h = P.h;
       const forme = P.forme('menus-types');
       const sel = MENUS[e.choix];
-      const bouton = p => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : (p.absent ? '#FCEDEB' : '#fff')}; border: 1.5px solid ${p.on ? 'var(--accent)' : (p.absent ? '#F3B8B0' : '#E6E8EB')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #6B747D">${h(p.role)}</span><span style="font-size: 12px; font-weight: 600; color: ${p.absent ? '#B42318' : '#1E2329'}">${h(p.nom)}</span></button>`;
-      const rangee = plats => plats.map(c => `<div style="padding: 6px; border-top: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; display: flex; flex-direction: column; gap: 4px; min-height: 70px">${c.map(bouton).join('')}</div>`).join('');
+      const bouton = p => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : (p.absent ? '#FCEDEB' : '#fff')}; border: 1.5px solid ${p.on ? 'var(--accent)' : (p.absent ? '#F3B8B0' : '#EDE3D8')}; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #7A6A62">${h(p.role)}</span><span style="font-size: 12px; font-weight: 600; color: ${p.absent ? '#B42318' : '#2B1D17'}">${h(p.nom)}</span></button>`;
+      const rangee = plats => plats.map(c => `<div style="padding: 6px; border-top: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 4px; min-height: 70px">${c.map(bouton).join('')}</div>`).join('');
 
       const liste = forme === 'onglets'
-        ? `<div style="display: flex; flex-wrap: wrap; gap: 6px; width: 100%">${MENUS.map((m, i) => `<button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.choix}" style="background: ${i === e.choix ? '#1E2329' : '#fff'}; color: ${i === e.choix ? '#fff' : '#1E2329'}; border: 1px solid #C9CED4; border-radius: 999px; padding: 9px 14px; font-weight: 600; cursor: pointer">${h(m[0])}</button>`).join('')}</div>`
-        : `<div style="flex: 0 0 260px; display: flex; flex-direction: column; gap: 8px">${MENUS.map((m, i) => `<button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.choix}" style="text-align: left; background: #fff; border: 1.5px solid ${i === e.choix ? 'var(--accent)' : '#E6E8EB'}; border-radius: 8px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">${h(m[0])}</span><span style="font-size: 12px; color: #6B747D">${h(m[1])}</span></button>`).join('')}</div>`;
+        ? `<div style="display: flex; flex-wrap: wrap; gap: 6px; width: 100%">${MENUS.map((m, i) => `<button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.choix}" style="background: ${i === e.choix ? 'var(--safran)' : 'var(--carte)'}; color: var(--encre); border: 1px solid #D9CBBE; border-radius: 999px; padding: 9px 14px; font-weight: 600; cursor: pointer">${h(m[0])}</button>`).join('')}</div>`
+        : `<div style="flex: 0 0 260px; display: flex; flex-direction: column; gap: 8px">${MENUS.map((m, i) => `<button type="button" data-action="choisir" data-i="${i}" aria-pressed="${i === e.choix}" style="text-align: left; background: var(--carte); border: 1.5px solid ${i === e.choix ? 'var(--accent)' : '#EDE3D8'}; border-radius: 8px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">${h(m[0])}</span><span style="font-size: 12px; color: #7A6A62">${h(m[1])}</span></button>`).join('')}</div>`;
 
       let panneau = '';
       if (e.edit) {
         const f = e.filtre.trim().toLowerCase();
         const choix = P.D.recettesValidees.filter(r => !f || r.toLowerCase().includes(f));
         panneau = `
-        <aside style="flex: 1 1 260px; min-width: 0; background: #fff; border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; color: #6B747D">${h(e.edit.service)}</span>
+        <aside style="flex: 1 1 260px; min-width: 0; background: var(--carte); border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; color: #7A6A62">${h(e.edit.service)}</span>
           <h2 style="font-size: 17px">Changer : ${h(e.edit.nom)}</h2>
-          <label for="cherche-mt" style="font-size: 12px; color: #6B747D">Recettes validées</label>
+          <label for="cherche-mt" style="font-size: 12px; color: #7A6A62">Recettes validées</label>
           <input id="cherche-mt" class="saisie" placeholder="Chercher une recette…" value="${h(e.filtre)}" data-change="filtrer">
-          ${choix.length ? choix.map(r => `<button type="button" data-action="choisirRecette" data-nom="${h(r)}" style="text-align: left; cursor: pointer; background: #fff; border: 1px solid #E6E8EB; border-radius: 6px; padding: 8px 10px; font-weight: 600">${h(r)}</button>`).join('') : '<span class="muet">Aucune recette validée ne correspond.</span>'}
-          <button type="button" data-action="annuler" style="margin-top: 4px; background: none; border: 0; color: #6B747D; text-decoration: underline; cursor: pointer; align-self: flex-start">Annuler</button>
+          ${choix.length ? choix.map(r => `<button type="button" data-action="choisirRecette" data-nom="${h(r)}" style="text-align: left; cursor: pointer; background: var(--carte); border: 1px solid #EDE3D8; border-radius: 6px; padding: 8px 10px; font-weight: 600">${h(r)}</button>`).join('') : '<span class="muet">Aucune recette validée ne correspond.</span>'}
+          <button type="button" data-action="annuler" style="margin-top: 4px; background: none; border: 0; color: #7A6A62; text-decoration: underline; cursor: pointer; align-self: flex-start">Annuler</button>
         </aside>`;
       }
 
@@ -62,15 +62,15 @@
       <div class="empile-tel" style="display: flex; flex-direction: ${forme === 'onglets' ? 'column' : 'row'}; flex-wrap: wrap; gap: 18px; align-items: flex-start">
         ${liste}
         <div style="flex: 1 1 0; width: 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
-          <section style="flex: 999 1 560px; min-width: 0; background: #fff; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-            <div style="display: flex; flex-direction: column"><h2 style="font-size: 20px">${h(sel[0])}</h2><span style="font-size: 13px; color: #6B747D">${h(sel[1])} · entrée et plat seulement · clique une recette pour la changer · le chargement se fait depuis l'écran <a href="#/menu">Menu</a></span></div>
+          <section style="flex: 999 1 560px; min-width: 0; background: var(--carte); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column"><h2 style="font-size: 20px">${h(sel[0])}</h2><span style="font-size: 13px; color: #7A6A62">${h(sel[1])} · entrée et plat seulement · clique une recette pour la changer · le chargement se fait depuis l'écran <a href="#/menu">Menu</a></span></div>
             <div class="defile">
-              <div style="display: grid; grid-template-columns: 56px repeat(7, minmax(104px, 1fr)); min-width: 800px; border: 1px solid #E6E8EB; border-radius: 6px">
+              <div style="display: grid; grid-template-columns: 56px repeat(7, minmax(104px, 1fr)); min-width: 800px; border: 1px solid #EDE3D8; border-radius: 6px">
                 <span style="padding: 8px; background: var(--accent-doux)"></span>
-                ${JOURS.map(j => `<span style="padding: 8px; font-weight: 700; border-left: 1px solid #E6E8EB; background: var(--accent-doux)">${h(j)}</span>`).join('')}
-                <span style="padding: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #6B747D; border-top: 1px solid #E6E8EB">Midi</span>
+                ${JOURS.map(j => `<span style="padding: 8px; font-weight: 700; border-left: 1px solid #EDE3D8; background: var(--accent-doux)">${h(j)}</span>`).join('')}
+                <span style="padding: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-top: 1px solid #EDE3D8">Midi</span>
                 ${rangee(cellules(e, 'midi', MIDI))}
-                <span style="padding: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #6B747D; border-top: 1px solid #E6E8EB">Soir</span>
+                <span style="padding: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-top: 1px solid #EDE3D8">Soir</span>
                 ${rangee(cellules(e, 'soir', SOIR))}
               </div>
             </div>

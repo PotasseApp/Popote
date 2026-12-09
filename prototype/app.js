@@ -162,14 +162,13 @@
     ['Bibliothèque', [['recettes', 'Recettes'], ['ingredients', 'Ingrédients'], ['menus-types', 'Menus types']]],
     ['Système', [['sante', 'Santé du système'], ['maintenance', 'Maintenance / Dev']]]
   ];
-  const LOGO = '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20"/><path d="M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg>';
 
   function rendreNav(actif) {
     const nav = document.getElementById('nav');
     const cur = P.semaine().num;
     const sem = P.semaines().map(s => `<option value="${P.h(s.num)}"${s.num === cur ? ' selected' : ''}>${P.h(s.num)}</option>`).join('');
     nav.innerHTML = `
-      <a class="logo" href="#/semaine">${LOGO}<span><b>Popote</b><small>Cuisine de Segrais</small></span></a>
+      <a class="logo" href="#/semaine"><img src="prototype/img/logo-popote.png" alt="Popote" width="200" height="68"><small>Cuisine de Segrais</small></a>
       <button type="button" class="burger" data-global="burger" aria-expanded="${nav.classList.contains('ouvert')}">Menu</button>
       <div class="liens">
         <div style="display:flex;flex-direction:column;gap:6px;padding:0 4px 8px">

@@ -53,14 +53,14 @@
   /* ---------- pages A4 ---------- */
   const STYLE = `<style>
     @page{size:A4 portrait;margin:0}
-    .feuille{width:210mm;height:297mm;box-sizing:border-box;padding:11mm 13mm;background:#fff;color:#1E2329;font-size:10.5pt;line-height:1.3;display:flex;flex-direction:column;gap:3.2mm;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.14);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .feuille{width:210mm;height:297mm;box-sizing:border-box;padding:11mm 13mm;background:var(--carte);color:#2B1D17;font-size:10.5pt;line-height:1.3;display:flex;flex-direction:column;gap:3.2mm;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.14);-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .feuille .vertical{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
     .feuille h1{font-family:var(--titre);font-size:24pt;line-height:1.05;margin:0}
     .feuille .tb{border-collapse:collapse;width:100%}
-    .feuille .tb th,.feuille .tb td{border-bottom:.3mm solid #C9CED4;padding:1.1mm 2mm;text-align:left;vertical-align:top}
-    .feuille .tb thead th{border-bottom:.6mm solid #1E2329;font-size:8.5pt;text-transform:uppercase;letter-spacing:.03em}
+    .feuille .tb th,.feuille .tb td{border-bottom:.3mm solid #D9CBBE;padding:1.1mm 2mm;text-align:left;vertical-align:top}
+    .feuille .tb thead th{border-bottom:.6mm solid #2B1D17;font-size:8.5pt;text-transform:uppercase;letter-spacing:.03em}
     .feuille .nb{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .feuille .pastille{border:.4mm solid #1E2329;border-radius:1mm;padding:.3mm 1.6mm;font-weight:700;font-size:9pt}
+    .feuille .pastille{border:.4mm solid #2B1D17;border-radius:1mm;padding:.3mm 1.6mm;font-weight:700;font-size:9pt}
     .feuille .alerte{background:#FCEDEB;color:#B42318;border:.4mm solid #B42318;border-radius:1.5mm;padding:1.6mm 3mm;font-weight:700;font-size:9.5pt}
     .feuille .inconnu{color:#B42318;font-weight:700}
     .pages{display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -80,13 +80,13 @@
     const chef = x.m ? sem.chefs[x.m][x.i] : '';
     const nStd = c ? c.std : null, nVsg = c ? c.vsg : null;
     const tete = `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:5mm;padding-bottom:3mm;border-bottom:1mm solid #1E2329">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:5mm;padding-bottom:3mm;border-bottom:1mm solid #2B1D17">
         <div style="display:flex;flex-direction:column;gap:1mm;min-width:0">
-          <span style="font-size:9.5pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A14B12">${h(x.service || 'Hors menu')}${x.role ? ' · ' + h(x.role) : ''}</span>
+          <span style="font-size:9.5pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7E3424">${h(x.service || 'Hors menu')}${x.role ? ' · ' + h(x.role) : ''}</span>
           <h1>${h(x.nom)}</h1>
-          <span style="font-size:9pt;color:#4A535C">Semaine ${h(sem.num)} · ${f && f.valide ? 'recette validée' : '<b style="color:#B42318">recette non validée</b>'} · imprimée le ${h(auj())}</span>
+          <span style="font-size:9pt;color:#5A4A41">Semaine ${h(sem.num)} · ${f && f.valide ? 'recette validée' : '<b style="color:#B42318">recette non validée</b>'} · imprimée le ${h(auj())}</span>
         </div>
-        <div style="border:.6mm solid #1E2329;border-radius:2mm;padding:2mm 3mm;display:flex;flex-direction:column;align-items:flex-end;min-width:46mm;flex:none">
+        <div style="border:.6mm solid #2B1D17;border-radius:2mm;padding:2mm 3mm;display:flex;flex-direction:column;align-items:flex-end;min-width:46mm;flex:none">
           ${c ? `<span style="font-family:var(--titre);font-weight:700;font-size:18pt">${c.total} couverts</span>
             <span>${nStd == null ? '<span class="inconnu">VSG inconnu</span>' : `${nStd} standard · ${nVsg} VSG`}</span>`
             : `<span style="font-family:var(--titre);font-weight:700;font-size:15pt" class="inconnu">couverts inconnus</span><span style="font-size:8.5pt">à saisir dans Repas et chefs</span>`}
@@ -97,12 +97,12 @@
 
     const aS = allergenesDe(f, 'S'), aG = allergenesDe(f, 'G');
     const sansVsg = f.ing.some(l => l[3] === 'S') && !f.ing.some(l => l[3] === 'G');
-    const cell = (v, gras) => v == null ? '<td class="nb"><span class="inconnu">inconnu</span></td>' : `<td class="nb" style="${gras && v !== '—' ? 'font-weight:700' : 'color:#6B747D'}">${h(v)}</td>`;
+    const cell = (v, gras) => v == null ? '<td class="nb"><span class="inconnu">inconnu</span></td>' : `<td class="nb" style="${gras && v !== '—' ? 'font-weight:700' : 'color:#7A6A62'}">${h(v)}</td>`;
     const lignes = f.ing.map(l => {
       const [nom, q, u, base] = l;
       const std = base === 'G' ? '—' : quantite(q, u, nStd);
       const vsg = base === 'S' ? '—' : quantite(q, u, nVsg);
-      return `<tr><th scope="row" style="font-weight:600">${h(nom)}${base === 'G' ? ' <span style="font-size:8pt;color:#A14B12;font-weight:700">VSG</span>' : ''}</th><td class="nb">${h(parPersonne(q, u))}</td>${cell(std, base !== 'G')}${cell(vsg, base !== 'S')}</tr>`;
+      return `<tr><th scope="row" style="font-weight:600">${h(nom)}${base === 'G' ? ' <span style="font-size:8pt;color:#7E3424;font-weight:700">VSG</span>' : ''}</th><td class="nb">${h(parPersonne(q, u))}</td>${cell(std, base !== 'G')}${cell(vsg, base !== 'S')}</tr>`;
     }).join('');
 
     return `<article class="feuille" aria-label="Fiche ${h(x.nom)}">
@@ -122,8 +122,8 @@
         ${f.phases.map((p, i) => `<span><b>${i + 1}.</b> ${h(p)}</span>`).join('')}
       </div>
       <div style="margin-top:auto;display:flex;flex-direction:column;gap:2.5mm">
-        <div style="border:.5mm dashed #1E2329;border-radius:2mm;padding:2mm 3.5mm"><b>Reste(s) à passer :</b> ____________________________________________</div>
-        ${hygiene ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 4mm;border-top:.6mm solid #1E2329;padding-top:2mm">
+        <div style="border:.5mm dashed #2B1D17;border-radius:2mm;padding:2mm 3.5mm"><b>Reste(s) à passer :</b> ____________________________________________</div>
+        ${hygiene ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 4mm;border-top:.6mm solid #2B1D17;padding-top:2mm">
           <span>Plat témoin ☐</span><span>T° à cœur : ___ °C</span><span>Sortie four : ___ h ___</span><span>Refroid. : ______</span><span>Initiales : ____</span></div>` : ''}
       </div>
     </article>`;
@@ -134,12 +134,12 @@
     const cellule = x => !x ? '<span class="inconnu">à compléter</span>'
       : (x[0] === 'Repas complet' ? `<b style="font-size:12.5pt">${h(x[1] || '')}</b>` : `<span>${h(x[0] || '…')}</span><br><b style="font-size:12.5pt">${h(x[1] || '…')}</b>`);
     return `<article class="feuille" aria-label="Menu de la semaine">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2mm;border-bottom:1mm solid #1E2329;padding-bottom:3mm">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2mm;border-bottom:1mm solid #2B1D17;padding-bottom:3mm">
         <h1>Menu de la semaine</h1><span style="font-size:11pt;font-weight:600">${h(sem.num)} · du ${h(jours[0])} au ${h(jours[6])}</span>
       </div>
       <table class="tb" style="table-layout:fixed;font-size:11pt">
         <thead><tr><th style="width:34mm"></th><th>Déjeuner</th><th>Dîner</th></tr></thead>
-        <tbody>${jours.map((j, i) => `<tr style="height:30mm"><th scope="row" style="font-family:var(--titre);font-size:12pt">${h(j)}${sem.themes[i] ? `<br><span style="color:#A14B12;font-size:10pt">${h(sem.themes[i])}</span>` : ''}</th><td>${cellule(sem.menu.midi[i])}</td><td>${cellule(sem.menu.soir[i])}</td></tr>`).join('')}</tbody>
+        <tbody>${jours.map((j, i) => `<tr style="height:30mm"><th scope="row" style="font-family:var(--titre);font-size:12pt">${h(j)}${sem.themes[i] ? `<br><span style="color:#7E3424;font-size:10pt">${h(sem.themes[i])}</span>` : ''}</th><td>${cellule(sem.menu.midi[i])}</td><td>${cellule(sem.menu.soir[i])}</td></tr>`).join('')}</tbody>
       </table>
       <p style="margin:auto 0 0;font-size:10pt">Cuisine 100 % végétarienne. À chaque service : une version végétalienne sans gluten (VSG). Allergènes : voir le tableau affiché ou demander en cuisine.</p>
     </article>`;
@@ -151,7 +151,7 @@
     const PAR_PAGE = 24, pages = [];
     for (let k = 0; k < Math.max(1, lignes.length); k += PAR_PAGE) pages.push(lignes.slice(k, k + PAR_PAGE));
     return pages.map((bloc, n) => `<article class="feuille" aria-label="Tableau des allergènes">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1mm solid #1E2329;padding-bottom:2.5mm">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1mm solid #2B1D17;padding-bottom:2.5mm">
         <h1 style="font-size:20pt">Allergènes · semaine ${h(sem.num)}</h1>
         <span style="font-size:8.5pt;text-align:right"><b>S</b> = présent dans la version standard · <b>V</b> = présent dans la version VSG${pages.length > 1 ? ` · page ${n + 1}/${pages.length}` : ''}</span>
       </div>
@@ -162,7 +162,7 @@
           const s = f ? allergenesDe(f, 'S') : [], v = f ? allergenesDe(f, 'G') : [];
           return `<tr><td style="font-size:7.5pt">${h(x.service)}</td><th scope="row">${h(x.nom)}${f && !f.valide ? ' <span class="inconnu">(à vérifier)</span>' : ''}${!f ? ' <span class="inconnu">(fiche absente)</span>' : ''}</th>${A.map(a => {
             const t = (s.includes(a) ? 'S' : '') + (v.includes(a) ? (s.includes(a) ? ' ' : '') + 'V' : '');
-            return `<td style="text-align:center;font-weight:700;padding:1mm 0;${t ? 'background:#FDEFE4' : ''}">${t}</td>`;
+            return `<td style="text-align:center;font-weight:700;padding:1mm 0;${t ? 'background:#FDF3DC' : ''}">${t}</td>`;
           }).join('')}</tr>`;
         }).join('') : `<tr><td colspan="${A.length + 2}" class="inconnu">Menu vide.</td></tr>`}</tbody>
       </table>
@@ -186,7 +186,7 @@
 
   const ligneCase = (cle, coche, titre, detail) => `<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--trait)">
       <input type="checkbox" data-change="cocher" data-cle="${cle}"${coche ? ' checked' : ''} style="margin-top:3px"><span style="display:flex;flex-direction:column"><b>${titre}</b><span style="font-size:13px;color:var(--gris)">${detail}</span></span></label>`;
-  const pastille = (on, action, lib, extra) => `<button type="button" data-action="${action}" ${extra || ''} aria-pressed="${on}" style="border:1.5px solid ${on ? 'var(--ardoise)' : 'var(--trait-fort)'};background:${on ? 'var(--ardoise)' : '#fff'};color:${on ? '#fff' : 'var(--encre)'};border-radius:999px;padding:7px 14px;font-weight:${on ? 600 : 400};cursor:pointer">${lib}</button>`;
+  const pastille = (on, action, lib, extra) => `<button type="button" data-action="${action}" ${extra || ''} aria-pressed="${on}" style="border:1.5px solid ${on ? 'var(--safran-fonce)' : 'var(--trait-fort)'};background:${on ? 'var(--safran)' : 'var(--carte)'};color:var(--encre);border-radius:999px;padding:7px 14px;font-weight:${on ? 600 : 400};cursor:pointer">${lib}</button>`;
 
   function vueApercu(e, P, liste, retour) {
     const sem = P.semaine();
@@ -264,11 +264,11 @@
         </section>
       </div>
 
-      <section style="background:var(--ardoise);color:#E6E8EB;border-radius:8px;padding:20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">
+      <section style="background:var(--ardoise);color:#EDE3D8;border-radius:8px;padding:20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">
         <div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:4px">
           <h2 style="color:#fff">Dossier de secours</h2>
           <span>Généré automatiquement à chaque validation du menu et enregistré sur le Drive : menu, tableau des allergènes, fiches des 14 services, en un seul PDF. Si Popote tombe, la semaine se tient avec ce dossier.</span>
-          <span style="font-size:13px;color:#C9CED4">Dans ce prototype : l'aperçu ci-dessus produit le même PDF (tout coché, « Toutes »).</span>
+          <span style="font-size:13px;color:#D9CBBE">Dans ce prototype : l'aperçu ci-dessus produit le même PDF (tout coché, « Toutes »).</span>
         </div>
       </section>`;
     },

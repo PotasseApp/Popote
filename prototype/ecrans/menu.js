@@ -19,7 +19,7 @@
       });
       const chef = sem.chefs[moment][i];
       const c = P.couverts(sem, moment, i);
-      return { moment: moment === 'midi' ? 'Déjeuner' : 'Dîner', plats, chef: chef || 'manquant', chefC: chef ? '#3C444C' : '#B42318',
+      return { moment: moment === 'midi' ? 'Déjeuner' : 'Dîner', plats, chef: chef || 'manquant', chefC: chef ? '#4A3A32' : '#B42318',
         repas: c ? c.total + ' repas' : '<span class="inconnu">repas inconnus</span>' };
     };
     const l = m => [0, 1, 2, 3, 4, 5, 6].map(i => svc(m, i));
@@ -35,8 +35,8 @@
     v[Number(pos)] = nom; sem.menu[m][j] = v;
   }
 
-  const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#E6E8EB')}; border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #6B747D">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
-  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 12px"><span style="color: #6B747D">${s.repas}</span><span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></div>`;
+  const bouton = (p, h) => `<button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" style="text-align: left; cursor: pointer; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border: 1.5px ${p.vide ? 'dashed var(--accent)' : 'solid ' + (p.on ? 'var(--accent)' : '#EDE3D8')}; border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 11px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-size: 13px; font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></button>`;
+  const pied = (s, h) => `<div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 12px"><span style="color: #7A6A62">${s.repas}</span><span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></div>`;
 
   Popote.ecran('menu', {
     titre: 'Menu',
@@ -46,18 +46,18 @@
       const { midi, soir, jours, sem } = services(e, P);
 
       const grille = `
-      <div class="defile" style="background: #fff; border-radius: 8px">
+      <div class="defile" style="background: var(--carte); border-radius: 8px">
         <div style="display: grid; grid-template-columns: 80px repeat(7, minmax(120px, 1fr)); min-width: 980px">
-          <span style="padding: 12px; background: #FAFAFB; border-bottom: 1px solid #E6E8EB"></span>
+          <span style="padding: 12px; background: #FBF7F1; border-bottom: 1px solid #EDE3D8"></span>
           ${jours.map((j, i) => `
-          <div style="background: #FAFAFB; border-bottom: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
-            <button type="button" data-action="ouvrirJour" data-i="${i}" style="text-align: left; cursor: pointer; background: none; border: 0; padding: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">${h(j)}</span><span style="font-size: 12px; color: #6B747D">${h(sem.themes[i])}</span><span style="font-size: 12px; font-weight: 600; text-decoration: underline">Voir la journée</span></button>
-            <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" style="background: #fff; border: 1px solid #C9CED4; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; gap: 6px; align-items: center">${IMPRIMANTE}Imprimer</button>
+          <div style="background: #FBF7F1; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+            <button type="button" data-action="ouvrirJour" data-i="${i}" style="text-align: left; cursor: pointer; background: none; border: 0; padding: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">${h(j)}</span><span style="font-size: 12px; color: #7A6A62">${h(sem.themes[i])}</span><span style="font-size: 12px; font-weight: 600; text-decoration: underline">Voir la journée</span></button>
+            <button type="button" data-action="imprimerJour" data-i="${i}" aria-label="Imprimer la journée du ${h(j)}" style="background: var(--carte); border: 1px solid #D9CBBE; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; gap: 6px; align-items: center">${IMPRIMANTE}Imprimer</button>
           </div>`).join('')}
-          <span style="padding: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D; border-bottom: 1px solid #E6E8EB">Midi</span>
-          ${midi.map(s => `<div style="padding: 10px; min-height: 140px; border-bottom: 1px solid #E6E8EB; border-left: 1px solid #E6E8EB; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
-          <span style="padding: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6B747D">Soir</span>
-          ${soir.map(s => `<div style="padding: 10px; min-height: 140px; border-left: 1px solid #E6E8EB; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          <span style="padding: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62; border-bottom: 1px solid #EDE3D8">Midi</span>
+          ${midi.map(s => `<div style="padding: 10px; min-height: 140px; border-bottom: 1px solid #EDE3D8; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
+          <span style="padding: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #7A6A62">Soir</span>
+          ${soir.map(s => `<div style="padding: 10px; min-height: 140px; border-left: 1px solid #EDE3D8; display: flex; flex-direction: column; gap: 6px">${s.plats.map(p => bouton(p, h)).join('')}${pied(s, h)}</div>`).join('')}
         </div>
       </div>`;
 
@@ -73,11 +73,11 @@
           </div>
           <div class="grille-2" style="gap: 12px">
             ${[midi[i], soir[i]].map(s => `
-            <div style="background: #fff; border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 10px">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: var(--titre); font-weight: 700; font-size: 18px">${h(s.moment)}</span><span style="font-size: 13px; color: #6B747D">${s.repas} · <span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></span></div>
+            <div style="background: var(--carte); border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: var(--titre); font-weight: 700; font-size: 18px">${h(s.moment)}</span><span style="font-size: 13px; color: #7A6A62">${s.repas} · <span style="font-weight: 600; color: ${s.chefC}">Chef : ${h(s.chef)}</span></span></div>
               ${s.plats.map(p => `
-              <div style="border: 1.5px solid ${p.on ? 'var(--accent)' : '#E6E8EB'}; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center">
-                <div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #6B747D">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></div>
+              <div style="border: 1.5px solid ${p.on ? 'var(--accent)' : '#EDE3D8'}; background: ${p.on ? 'var(--accent-doux)' : '#fff'}; border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center">
+                <div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #7A6A62">${h(p.role)}${p.brouillon ? ' · <b style="color: #B42318">brouillon</b>' : ''}</span><span style="font-weight: 600; color: ${p.vide ? '#A15C00' : 'inherit'}">${p.vide ? 'à choisir' : h(p.nom)}</span></div>
                 ${p.vide ? '<span></span>' : `<a href="#/recette/${h(slug(p.nom))}" style="font-size: 13px; font-weight: 600">Voir la recette</a>`}
                 <button type="button" data-action="changer" data-cle="${h(p.cle)}" data-nom="${h(p.nom)}" data-role="${h(p.role)}" data-service="${h(p.service)}" class="btn" style="padding: 6px 10px; font-size: 13px">${p.vide ? 'Choisir' : 'Changer'}</button>
               </div>`).join('')}
@@ -91,13 +91,13 @@
         const f = e.filtre.trim().toLowerCase();
         const choix = P.recettesValidees(e.edit.role).filter(r => !f || r.toLowerCase().includes(f));
         panneau = `
-        <aside style="flex: 1 1 280px; min-width: 0; background: #fff; border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; color: #6B747D">${h(e.edit.service)}</span>
+        <aside style="flex: 1 1 280px; min-width: 0; background: var(--carte); border-radius: 8px; border-top: 3px solid var(--accent); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; color: #7A6A62">${h(e.edit.service)}</span>
           <h2 style="font-size: 17px">${e.edit.nom ? 'Changer : ' + h(e.edit.nom) : h(e.edit.role) + ' à choisir'}</h2>
-          <label for="cherche-recette" style="font-size: 12px; color: #6B747D">Recettes validées · ${h(e.edit.role.toLowerCase())}</label>
+          <label for="cherche-recette" style="font-size: 12px; color: #7A6A62">Recettes validées · ${h(e.edit.role.toLowerCase())}</label>
           <input id="cherche-recette" class="saisie" placeholder="Chercher une recette…" value="${h(e.filtre)}" data-change="filtrer">
-          ${choix.length ? choix.map(r => `<button type="button" data-action="choisirRecette" data-nom="${h(r)}" style="text-align: left; cursor: pointer; background: #fff; border: 1px solid #E6E8EB; border-radius: 6px; padding: 8px 10px; font-weight: 600">${h(r)}</button>`).join('') : '<span class="muet">Aucune recette validée ne correspond.</span>'}
-          <button type="button" data-action="annuler" style="margin-top: 4px; background: none; border: 0; color: #6B747D; text-decoration: underline; cursor: pointer; align-self: flex-start">Annuler</button>
+          ${choix.length ? choix.map(r => `<button type="button" data-action="choisirRecette" data-nom="${h(r)}" style="text-align: left; cursor: pointer; background: var(--carte); border: 1px solid #EDE3D8; border-radius: 6px; padding: 8px 10px; font-weight: 600">${h(r)}</button>`).join('') : '<span class="muet">Aucune recette validée ne correspond.</span>'}
+          <button type="button" data-action="annuler" style="margin-top: 4px; background: none; border: 0; color: #7A6A62; text-decoration: underline; cursor: pointer; align-self: flex-start">Annuler</button>
         </aside>`;
       }
 
@@ -112,12 +112,12 @@
             </div>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 12px">
-            <form data-action="chargerMT" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #C9CED4; border-radius: 8px; padding: 10px 14px">
+            <form data-action="chargerMT" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 10px 14px">
               <label for="mt-charger" style="font-weight: 600">Charger un menu type</label>
               <select id="mt-charger" class="saisie" data-change="mtCharger" style="flex: 1 1 160px; min-width: 0">${MENUS_TYPES.map(m => `<option${m === e.mtCharger ? ' selected' : ''}>${h(m)}</option>`).join('')}</select>
               <button type="submit" class="btn">Charger</button>
             </form>
-            <form data-action="enregistrerMT" style="flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid #C9CED4; border-radius: 8px; padding: 10px 14px">
+            <form data-action="enregistrerMT" style="flex: 1 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--carte); border: 1px solid #D9CBBE; border-radius: 8px; padding: 10px 14px">
               <label for="mt-enregistrer" style="font-weight: 600">Enregistrer ce menu comme menu type</label>
               <select id="mt-enregistrer" class="saisie" data-change="mtEnregistrer" style="flex: 1 1 200px; min-width: 0">${['Nouveau menu type…'].concat(MENUS_TYPES.map(m => 'Mettre à jour « ' + m + ' »')).map(o => `<option${o === e.mtEnregistrer ? ' selected' : ''}>${h(o)}</option>`).join('')}</select>
               <label for="mt-nom" style="position: absolute; left: -9999px">Nom du nouveau menu type</label>
