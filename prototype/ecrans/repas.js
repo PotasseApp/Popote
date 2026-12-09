@@ -1,16 +1,31 @@
 /* Popote — écran « Repas et chefs » : nombre de repas (KBS), marge de sécurité, chefs lus dans la ROTA. */
 (function () {
-  const MOIS = [
-    ['Décembre', 'décembre', 'docs.google.com/spreadsheets/d/…/ROTA MENSUELLE DÉCEMBRE 2026', 'lue 17/12'],
-    ['Janvier', 'janvier', '', 'à coller'],
-    ['Février', 'février', '', 'à coller']
-  ];
+  const NOMS_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const libMois = cle => { const [a, m] = cle.split('-'); return NOMS_MOIS[+m - 1] + ' ' + a; };
+  /* Mois proposés : ceux des semaines (une semaine vendredi → jeudi peut toucher deux mois), plus ceux déjà lus. */
+  function moisDisponibles(e, P) {
+    const set = new Set(Object.keys(e.rota || {}));
+    P.semaines().forEach(s => [0, 6].forEach(k => { const d = new Date(s.debut + 'T12:00:00'); d.setDate(d.getDate() + k); set.add(Popote.rota.iso(d).slice(0, 7)); }));
+    return [...set].sort();
+  }
   const MARGES = [['aucune', 'Aucune'], ['pct', 'Pourcentage']];
   const champ = 'font-size: 14px; padding: 7px 8px; border: 1px solid #D9CBBE; border-radius: 6px; text-align: right; background: #fff';
 
+  /* Chefs lus : rangés dans les semaines, mois de la ROTA retenu (même s'il ne correspond pas à l'onglet choisi). */
+  function enregistrer(e, P, res, lien) {
+    const k = Popote.rota.iso(res.mois).slice(0, 7);
+    const n = Popote.rota.appliquer(P, res);
+    const maintenant = new Date();
+    e.rota[k] = Object.assign(e.rota[k] || {}, { lien: lien || (e.rota[k] || {}).lien || '', lu: maintenant.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' ' + maintenant.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+    e.moisCle = k; e.rotaErreur = '';
+    const jours = Object.keys(res.chefs).length;
+    P.sauver(); P.rendre();
+    P.message('ROTA de ' + libMois(k) + ' lue : ' + jours + ' jours avec un chef' + (n ? ', ' + n + ' services remplis dans les semaines.' : ' (aucune semaine de Popote sur ce mois pour l’instant).') + (res.manque ? ' Attention : aucune ligne « Chef cuisine du ' + res.manque + ' ».' : ''));
+  }
+
   Popote.ecran('repas', {
     titre: 'Repas et chefs',
-    etat: () => ({ chefsOuvert: false, suppMois: false, mois: 0, parTranche: '', tranche: '', liens: MOIS.map(m => m[2]), }),
+    etat: () => ({ chefsOuvert: false, suppMois: false, moisCle: '', rota: {}, rotaErreur: '', parTranche: '', tranche: '' }),
     rendu(e, P) {
       const h = P.h;
       const sem = P.semaine();
@@ -61,8 +76,11 @@
         </div>`).join('')}
       </div>`;
 
-      const m = MOIS[e.mois];
-      const lien = e.liens[e.mois];
+      const mois = moisDisponibles(e, P);
+      if (!mois.includes(e.moisCle)) { const s0 = Popote.rota.iso(new Date(sem.debut + 'T12:00:00')).slice(0, 7); e.moisCle = mois.includes(s0) ? s0 : mois[0]; }
+      const m = [null, libMois(e.moisCle)];
+      const fiche = (e.rota || {})[e.moisCle] || {};
+      const lien = fiche.lien || '';
       const chefs = P.jours(sem).map((j, i) => {
         const f = v => v ? `<span style="color: #2B1D17">${h(v)}</span>` : '<span style="color: #B42318; font-weight: 700">chef manquant</span>';
         return `<div style="border: 1px solid #EDE3D8; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px">
@@ -98,16 +116,22 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div role="tablist" aria-label="Mois de la ROTA" style="display: flex; flex-wrap: wrap; gap: 6px">
-            ${MOIS.map((x, i) => { const on = i === e.mois; const lu = !!e.liens[i]; return `<button type="button" role="tab" aria-selected="${on}" data-action="mois" data-i="${i}" style="background: ${on ? 'var(--safran)' : 'var(--carte)'}; color: var(--encre); border: 1px solid ${on ? '#2B1D17' : '#D9CBBE'}; border-radius: 999px; padding: 9px 14px; font-weight: 600; cursor: pointer; display: flex; gap: 8px; align-items: baseline">${x[0]}<span style="font-size: 12px; font-weight: 700; color: ${on ? '#D9CBBE' : (lu ? '#2E7D4F' : '#A15C00')}">${lu ? (x[3] === 'à coller' ? 'collée' : x[3]) : 'à coller'}</span></button>`; }).join('')}
+            ${mois.map(k => { const on = k === e.moisCle, lu = (e.rota[k] || {}).lu; return `<button type="button" role="tab" aria-selected="${on}" data-action="mois" data-cle="${k}" style="background: ${on ? 'var(--safran)' : 'var(--carte)'}; color: var(--encre); border: 1px solid ${on ? 'var(--safran-fonce)' : '#D9CBBE'}; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start"><b style="text-transform: capitalize">${h(libMois(k))}</b><span style="font-size: 12px; color: ${lu ? 'var(--vert)' : 'var(--orange)'}">${lu ? 'lue ' + h(lu) : 'à lire'}</span></button>`; }).join('')}
           </div>
           <form data-action="lire" style="display: flex; flex-direction: column; gap: 6px">
             <label for="rota-lien" style="font-weight: 600">ROTA de ${h(m[1])}</label>
             <div style="display: flex; gap: 8px">
               <input id="rota-lien" value="${h(lien)}" placeholder="Coller le lien de la ROTA du mois" data-change="lien" style="flex: 1; min-width: 0; padding: 10px 12px; border: 1px ${lien ? 'solid #D9CBBE' : 'dashed var(--accent)'}; border-radius: 6px; background: ${lien ? '#F7F1E8' : '#fff'}">
               <button type="submit" class="btn btn-sombre">${lien ? 'Relire' : 'Lire'}</button>
-              ${lien ? `<button type="button" data-action="demanderSuppMois" aria-label="Supprimer le mois de ${h(m[1])}" title="Supprimer le mois" style="width: 44px; height: 44px; flex: none; border: 1px solid #D9CBBE; border-radius: 6px; background: #FFFFFF; color: #B3261E; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>` : ''}
+              ${lien || fiche.lu ? `<button type="button" data-action="demanderSuppMois" aria-label="Supprimer le mois de ${h(m[1])}" title="Supprimer le mois" style="width: 44px; height: 44px; flex: none; border: 1px solid #D9CBBE; border-radius: 6px; background: #FFFFFF; color: #B3261E; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>` : ''}
             </div>
-            ${e.suppMois && lien ? `<div role="alert" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FDECEA; border-radius: 6px; padding: 8px 12px">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--gris)">
+              <span>ou</span>
+              <label class="btn" style="padding: 6px 12px; cursor: pointer">Importer le fichier ROTA (.csv)<input type="file" accept=".csv,text/csv,text/plain" data-change="fichierRota" style="position: absolute; left: -9999px"></label>
+              <span>onglet « Tableau Rotation » : Fichier › Télécharger › CSV</span>
+            </div>
+            ${e.rotaErreur ? `<div role="alert" style="background: #FDECEA; border-radius: 6px; padding: 8px 12px; color: #7A1F17; font-size: 13px; display: flex; flex-direction: column; gap: 4px">${e.rotaErreur}</div>` : ''}
+            ${e.suppMois && (lien || fiche.lu) ? `<div role="alert" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FDECEA; border-radius: 6px; padding: 8px 12px">
               <span style="color: var(--rouge); font-weight: 600">Supprimer la ROTA de ${h(m[1])} et les chefs lus pour ce mois ?</span>
               <button type="button" class="btn btn-danger" style="padding: 6px 10px" data-action="supprimerMois">Supprimer</button>
               <button type="button" class="btn" style="padding: 6px 10px" data-action="annulerSuppMois">Annuler</button>
@@ -140,15 +164,32 @@
         sem.repas[d.m][+d.i] = r.total == null && r.vsg == null ? null : r;
       },
       champ(e, d) { e[d.nom] = d.valeur; },
-      mois(e, d) { e.mois = Number(d.i); e.suppMois = false; },
+      mois(e, d) { e.moisCle = d.cle; e.suppMois = false; e.rotaErreur = ''; },
       demanderSuppMois(e) { e.suppMois = true; },
       annulerSuppMois(e) { e.suppMois = false; },
-      supprimerMois(e, d, el, ev, P) { e.liens[e.mois] = ''; e.suppMois = false; P.message('ROTA de ' + MOIS[e.mois][1] + ' supprimée : le mois est à recoller.'); },
-      lien(e, d) { e.liens[e.mois] = d.valeur.trim(); },
+      supprimerMois(e, d, el, ev, P) {
+        const k = e.moisCle; delete e.rota[k]; e.suppMois = false;
+        P.semaines(true).forEach(s => { for (let i = 0; i < 7; i++) { const dt = new Date(s.debut + 'T12:00:00'); dt.setDate(dt.getDate() + i); if (Popote.rota.iso(dt).slice(0, 7) === k) { s.chefs.midi[i] = ''; s.chefs.soir[i] = ''; } } });
+        P.sauver(); P.message('ROTA de ' + libMois(k) + ' supprimée : les chefs de ce mois sont effacés.');
+      },
+      lien(e, d) { e.rota[e.moisCle] = Object.assign(e.rota[e.moisCle] || {}, { lien: d.valeur.trim() }); },
       lire(e, d, el, ev, P) {
-        const champ = el.querySelector('#rota-lien');
-        if (champ) e.liens[e.mois] = champ.value.trim();
-        P.message(e.liens[e.mois] ? 'Démo : ROTA de ' + MOIS[e.mois][1] + ' relue, chefs mis à jour.' : 'Colle d’abord le lien de la ROTA.');
+        const champ = el.querySelector('#rota-lien'), lien = champ ? champ.value.trim() : '';
+        if (!lien) { P.message('Colle d’abord le lien de la ROTA.'); return; }
+        e.rota[e.moisCle] = Object.assign(e.rota[e.moisCle] || {}, { lien });
+        e.rotaErreur = ''; P.message('Lecture de la ROTA…');
+        Popote.rota.depuisLien(lien).then(res => enregistrer(e, P, res, lien)).catch(err => {
+          e.rotaErreur = err.prive
+            ? '<b>Google refuse de donner ce fichier à Popote.</b><span>Le site de démo ne peut lire que si la ROTA est partagée « Tous les utilisateurs disposant du lien » (lecteur). Sinon, importe le fichier CSV de l’onglet « Tableau Rotation » ci-dessus. La vraie version lira la ROTA avec un compte de service Google, sans la rendre publique.</span>'
+            : P.h(err.message);
+          P.rendre();
+        });
+        return false;
+      },
+      fichierRota(e, d, el, ev, P) {
+        const f = el.files && el.files[0]; if (!f) return false;
+        f.text().then(t => enregistrer(e, P, Popote.rota.depuisTexte(t), '')).catch(err => { e.rotaErreur = P.h(err.message); P.rendre(); });
+        return false;
       },
       importer(e, d, el, ev, P) { P.message('Démo : import du PDF KBS — le chiffre importé reste affiché tel quel.'); return false; }
     }

@@ -1,5 +1,16 @@
 # Journal des changements
 
+## 2026-12-09 (après-midi, 2) — La ROTA se lit vraiment dans le prototype
+
+- Fenêtre « Chefs de cuisine (ROTA) » : onglets par mois calculés à partir des semaines (et des
+  ROTA déjà lues) ; **Lire** essaie de lire le lien collé (possible seulement si le classeur est
+  partagé « Tous les utilisateurs disposant du lien ») et explique clairement le refus de Google
+  sinon ; **Importer le fichier ROTA (.csv)** lit l'onglet « Tableau Rotation » téléchargé en CSV.
+- Même règle que `ChefsRota.php` : onglet « Tableau Rotation », déjeuner et dîner, « N/A »,
+  « À remplir » et « Bénévole » ne sont pas des chefs ; le mois est reconnu tout seul (jour de la
+  semaine du 1er et nombre de jours). Les chefs sont rangés dans toutes les semaines concernées.
+- Les prénoms restent dans le navigateur : rien n'est envoyé ni enregistré dans le dépôt.
+
 ## 2026-12-09 (après-midi) — Validation du menu : copie de secours
 
 - « Valider et imprimer » affiche un récapitulatif : PDF téléchargé ; sauvegarde sur le Drive
