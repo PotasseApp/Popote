@@ -41,11 +41,11 @@
   }
   function nouvelleSemaine(num, debut) {
     return { num, debut, cree: false, etat: 'vide', fait: 0, themes: vide7(''), menu: { midi: vide7(null), soir: vide7(null) },
-      chefs: { midi: vide7(''), soir: vide7('') }, repas: { midi: vide7(null), soir: vide7(null) } };
+      chefs: { midi: vide7(''), soir: vide7('') }, repas: { pd: vide7(null), midi: vide7(null), soir: vide7(null) } };
   }
   /* Nombres de repas fictifs, stables d'une ouverture à l'autre. */
   function repasFictifs(graine, nbJours) {
-    return ['midi', 'soir'].reduce((o, m, k) => {
+    return ['pd', 'midi', 'soir'].reduce((o, m, k) => {
       o[m] = vide7(null).map((x, i) => i < nbJours ? { total: 42 + ((graine + i * 7 + k * 5) % 17), vsg: 5 + ((graine + i + k) % 3) } : null);
       return o;
     }, {});
@@ -81,6 +81,7 @@
     if (!Array.isArray(etat.semaines) || !etat.semaines.length) etat.semaines = semainesInitiales();
     if (!etat.menusTypes || typeof etat.menusTypes !== 'object') etat.menusTypes = menusTypesInitiaux();
     /* Plus de « repas complet » : l'ancienne case devient entrée à choisir + plat. */
+    etat.semaines.forEach(s => { s.repas = s.repas || {}; if (!s.repas.pd) s.repas.pd = vide7(null); });
     etat.semaines.forEach(s => ['midi', 'soir'].forEach(m => ((s.menu || {})[m] || []).forEach((x, i, l) => { if (x && x[0] === 'Repas complet') l[i] = ['', x[1]]; })));
   }
   function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* navigation privée */ } }
@@ -157,6 +158,22 @@
       sauver(); return true;
     },
     /* Couverts d'un service : { total, vsg, std } ou null si inconnu (jamais de zéro silencieux). */
+    /* Petit-déjeuner du jour i de la semaine s (i = 7 → vendredi de la semaine suivante), marge comprise. */
+    petitDej(s, i) {
+      s = s || P.semaine();
+      let sem = s, k = i;
+      if (i > 6) {
+        const d = new Date(s.debut + 'T12:00:00'); d.setDate(d.getDate() + 7);
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        sem = etat.semaines.find(x => x.debut === iso); k = 0;
+        if (!sem) return null;
+      }
+      const r = ((sem.repas || {}).pd || [])[k];
+      if (!r || r.total == null || r.total === '') return null;
+      const kk = 1 + P.marge(s) / 100, haut = n => Math.ceil(n * kk - 1e-9);
+      const total = haut(Number(r.total)), vsg = r.vsg == null || r.vsg === '' ? null : haut(Number(r.vsg));
+      return { total, vsg, std: vsg == null ? null : total - vsg, brut: Number(r.total) };
+    },
     /* Marge de sécurité de la semaine, en % (0 = aucune). */
     marge(s) { const m = (s || P.semaine()).marge; return m && m.mode === 'pct' && Number(m.pct) > 0 ? Number(m.pct) : 0; },
     /* Couverts PRÉVUS d'un service, marge comprise (arrondi au-dessus) : c'est ce que calculent les fiches et les besoins.
@@ -176,7 +193,8 @@
     accompagnements(s, moment, i) {
       const c = P.couverts(s || P.semaine(), moment, i), out = {};
       if ((i % 2 === 0) === (moment === 'soir')) out.salade = c ? Math.ceil(c.total / 12) : null;
-      if (moment === 'soir') out.oeufs = c && c.std != null ? Math.ceil(c.std * 0.7 - 1e-9) : null;
+      /* Œufs durs : 0,7 par personne au petit-déjeuner du LENDEMAIN (hors VSG), d'après le vrai nombre KBS. */
+      if (moment === 'soir') { const pd = P.petitDej(s || P.semaine(), i + 1); out.oeufs = pd && pd.std != null ? Math.ceil(pd.std * 0.7 - 1e-9) : null; }
       return out;
     },
     fiche(nom) { return (window.POPOTE_FICHES || {})[nom] || null; },

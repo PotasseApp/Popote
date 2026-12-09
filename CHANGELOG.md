@@ -1,5 +1,14 @@
 # Journal des changements
 
+## 2026-12-09 (soir) — Petit déjeuner et Menu
+
+- L'import KBS garde aussi le **petit déjeuner** de chaque jour. Le Menu affiche une ligne
+  **PETIT DÉJ.** avec le nombre de personnes (marge comprise).
+- Œufs du dîner : 0,7 × le petit déjeuner réel du lendemain (hors VSG, marge comprise) ;
+  le jeudi soir lit le vendredi de la semaine suivante.
+- Pied « 44 — Prénom » sur une seule ligne, plus petit : les cadres restent alignés.
+- « Voir la recette » ouvre directement la fiche recette, sans fenêtre intermédiaire.
+
 ## 2026-12-09 (après-midi, 6) — Import KBS réel
 
 - **Importer depuis KBS** lit pour de vrai un ou plusieurs PDF « Nombre de repas entre deux dates »,

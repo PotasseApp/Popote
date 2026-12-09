@@ -96,7 +96,8 @@
       for (let i = 0; i < 7; i++) {
         const d = new Date(s.debut + 'T12:00:00'); d.setDate(d.getDate() + i);
         const j = res.jours[iso(d)]; if (!j) continue;
-        ['midi', 'soir'].forEach(m => { if (j[m]) { s.repas[m][i] = { total: j[m].total, vsg: j[m].vsg }; n++; } });
+        if (!s.repas.pd) s.repas.pd = Array(7).fill(null);
+        ['pd', 'midi', 'soir'].forEach(m => { if (j[m]) { s.repas[m][i] = { total: j[m].total, vsg: j[m].vsg }; if (m !== 'pd') n++; } });
       }
     });
     P.sauver();
