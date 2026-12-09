@@ -1,43 +1,20 @@
 /* Popote — écran « Menu » : grille de la semaine, vue d'une journée, changement d'une recette, menus types. */
 (function () {
   const IMPRIMANTE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>';
-  /* « Valider et imprimer » : menu + tableau des allergènes, téléchargés en un PDF A4.
-     Les pages sont celles d'Impressions ; html2canvas et jsPDF (prototype/lib) ne sont chargés qu'au premier clic. */
-  const chargerScript = src => new Promise((ok, ko) => {
-    if (document.querySelector(`script[src="${src}"]`)) return ok();
-    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('chargement ' + src)); document.head.appendChild(s);
-  });
+  /* « Valider et imprimer » : menu + tableau des allergènes (A4 paysage), téléchargés en un PDF. */
   async function telechargerPDF(sem, P) {
-    let zone;
     try {
-      await chargerScript('prototype/lib/html2canvas.min.js');
-      await chargerScript('prototype/lib/jspdf.umd.min.js');
       const I = Popote.imprimables;
-      zone = document.createElement('div');
-      zone.setAttribute('aria-hidden', 'true');
-      zone.style.cssText = 'position: fixed; left: -10000px; top: 0; width: 794px; background: #fff';
-      zone.innerHTML = I.STYLE + [I.pageMenu(sem, P)].concat(I.pagesAllergenes(sem, P)).map(h => `<div>${h}</div>`).join('');
-      document.body.appendChild(zone);
-      if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-      const feuilles = [...zone.querySelectorAll('.feuille')];
-      for (let k = 0; k < feuilles.length; k++) {
-        feuilles[k].style.boxShadow = 'none';
-        const toile = await window.html2canvas(feuilles[k], { scale: 2, backgroundColor: '#ffffff', logging: false });
-        if (k) pdf.addPage();
-        pdf.addImage(toile.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
-      }
-      pdf.save('Menu ' + sem.num.replace('/', '-') + '.pdf');
-      P.message('Menu de la semaine ' + sem.num + ' validé et téléchargé en PDF (' + feuilles.length + ' pages).');
+      const liste = [{ html: I.pageMenu(sem, P) }].concat(I.pagesAllergenes(sem, P).map(html => ({ html })));
+      const n = await I.telechargerPDF(liste, 'Menu ' + sem.num.replace('/', '-') + '.pdf');
+      P.message('Menu de la semaine ' + sem.num + ' validé et téléchargé en PDF (' + n + ' pages).');
     } catch (err) {
       console.error(err);
-      P.message('Le PDF n’a pas pu être fabriqué ici : ouvre l’aperçu et choisis « Enregistrer au format PDF ».');
+      P.message('Le PDF n’a pas pu être fabriqué ici : ouvre l’aperçu et utilise Ctrl+P.');
       const imp = P.etatEcran('impressions');
       Object.assign(imp, { mode: 'toutes', page: 0 });
       Object.assign(imp.cases, { menu: true, allergenes: true, fiches: false });
       P.sauver(); P.aller('impressions/apercu');
-    } finally {
-      if (zone) zone.remove();
     }
   }
 

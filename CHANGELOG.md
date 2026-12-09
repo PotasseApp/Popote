@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 2026-12-09 (matin, suite) — Menu et allergènes en paysage
+
+- Menu affiché et tableau des allergènes imprimés en **A4 paysage** (jours en colonnes) ; fiches en portrait.
+- Thèmes de journée retirés du menu imprimé.
+- Impressions : « Télécharger le PDF » remplace l'impression du navigateur ; chaque page garde son
+  orientation dans le même fichier (le navigateur, lui, réduit tout dès qu'on mélange paysage et portrait).
+
 ## 2026-12-09 (matin) — Menu et Repas repris des maquettes, PDF du menu
 
 - **Menu** : boutons à côté du titre (« Compléter au hasard » retiré) ; en-tête de jour sur une ligne
